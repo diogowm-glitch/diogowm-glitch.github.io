@@ -40,7 +40,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;min-height:cal
 .barra b{color:var(--mute);font-size:12px;font-weight:600;margin-right:2px}
 aside{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column}
 .abas{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.abas button{flex:1 1 33%;border:0;border-radius:0;background:none;color:var(--mute);border-bottom:2px solid transparent;font-size:13px}
+.abas button{flex:1 1 25%;border:0;border-radius:0;background:none;color:var(--mute);border-bottom:2px solid transparent;font-size:13px}
 .abas button.on{color:var(--ink);border-bottom-color:var(--acc);background:none}
 .pg{display:none;padding:14px;overflow:auto}.pg.on{display:block}
 .medidor{height:8px;background:#0e1116;border-radius:4px;overflow:hidden;margin-top:6px}
@@ -105,11 +105,12 @@ body.so9 #t9{width:100%;max-width:calc(70vh*9/16);margin:auto}
     <button data-src="quadro" class="on">Quadro branco</button>
     <button data-src="slides">Slides</button>
     <button data-src="tela">Tela do PC</button>
+    <span class="row" id="sNav" hidden><button id="bAnt" aria-label="Slide anterior">◀</button><span id="sCont" style="font-variant-numeric:tabular-nums"></span><button id="bProx" aria-label="Próximo slide">▶</button></span>
     <span style="flex:1"></span>
     <button id="bDesenhar">✎ Desenhar (D)</button>
     <button id="bPrompter">Teleprompter (T)</button>
   </div>
-  <div class="dica atalhos">Atalhos: <kbd>R</kbd> gravar/parar · <kbd>1</kbd>–<kbd>4</kbd> cenas · <kbd>←</kbd> <kbd>→</kbd> slides · <kbd>Espaço</kbd> rola o teleprompter · <kbd>D</kbd> desenhar · <kbd>C</kbd> limpar desenho · <kbd>Ctrl+Z</kbd> desfazer traço</div>
+  <div class="dica atalhos">Atalhos: <kbd>R</kbd> gravar/parar · <kbd>1</kbd>–<kbd>4</kbd> cenas · <kbd>←</kbd> <kbd>→</kbd> slides · <kbd>Espaço</kbd> rola o teleprompter · <kbd>D</kbd> desenhar · <kbd>L</kbd> mostra/esconde o nome · <kbd>C</kbd> limpar desenho · <kbd>Ctrl+Z</kbd> desfazer traço</div>
 </section>
 
 <aside>
@@ -119,6 +120,7 @@ body.so9 #t9{width:100%;max-width:calc(70vh*9/16);margin:auto}
     <button data-pg="prom">Prompter</button>
     <button data-pg="sli">Slides</button>
     <button data-pg="des">Desenho</button>
+    <button data-pg="efe">Transições</button>
     <button data-pg="arq">Gravações</button>
   </div>
 
@@ -146,9 +148,11 @@ body.so9 #t9{width:100%;max-width:calc(70vh*9/16);margin:auto}
   </div>
 
   <div class="pg" id="pg-marca">
+    <label for="titulo">Título do vídeo (aparece no topo)</label><input type="text" id="titulo" value="" placeholder="Ex.: Aula 01 — Introdução">
     <label for="nome">Nome na tarja</label><input type="text" id="nome" value="Diogo Costa">
     <label for="sub">Subtítulo</label><input type="text" id="sub" value="Dinamus Informática e Papelaria">
-    <label class="row"><input type="checkbox" id="tarja" checked> Mostrar tarja com nome</label>
+    <label class="row"><input type="checkbox" id="tarja" checked> Mostrar tarja com nome (atalho <kbd>L</kbd>)</label>
+    <label class="row"><input type="checkbox" id="tarjaAnim" checked> Tarja entra deslizando a cada troca de cena</label>
     <label for="cor">Cor da marca</label><input type="color" id="cor" value="#1e88ff">
     <label for="logo">Logo (PNG)</label><input type="file" id="logo" accept="image/*">
     <div class="row" style="margin-top:8px"><button id="semLogo">Remover logo</button></div>
@@ -187,6 +191,21 @@ Aperte Espaço para começar a rolar e Espaço de novo para pausar.</textarea>
     <div class="cores" id="cores"></div>
     <label for="esp">Espessura</label><input type="range" id="esp" min="2" max="30" value="6">
     <div class="row" style="margin-top:10px"><button id="dDesf">Desfazer</button><button id="dLimpar">Limpar tudo</button></div>
+  </div>
+
+  <div class="pg" id="pg-efe">
+    <label for="trans">Transição ao trocar de cena</label>
+    <select id="trans">
+      <option value="fade">Dissolver (fade)</option><option value="deslizar">Deslizar</option><option value="zoom">Zoom</option>
+      <option value="cubo">Cubo 3D</option><option value="virar">Virar cartão</option><option value="pagina">Virar página</option>
+      <option value="cortina">Cortina</option><option value="iris">Íris (círculo)</option><option value="glitch">Glitch</option>
+      <option value="desfoque">Desfoque</option><option value="logo">Faixa com a logo</option><option value="corte">Corte seco (sem transição)</option>
+    </select>
+    <label for="tdur">Duração</label>
+    <select id="tdur"><option value="400">Rápida</option><option value="700" selected>Normal</option><option value="1100">Lenta</option></select>
+    <label class="row"><input type="checkbox" id="transSli" checked> Usar transição também ao trocar de slide</label>
+    <button id="bTestar" style="width:100%;margin-top:12px">▶ Testar (vai para a próxima cena)</button>
+    <p class="dica">A transição sai nas duas gravações. Troque de cena com os botões ou com as teclas <kbd>1</kbd> a <kbd>4</kbd> enquanto grava.</p>
   </div>
 
   <div class="pg" id="pg-arq">
@@ -263,11 +282,11 @@ let pref={}; try{pref=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
 if(pref.fmt==null&&matchMedia('(max-width:700px)').matches)pref.fmt='9';
 if(pref.tam==null&&matchMedia('(max-width:700px)').matches)pref.tam='22';
 function salvar(){try{localStorage.setItem(LS,JSON.stringify(pref))}catch(e){}}
-['nome','sub','cor','roteiro','vel','tam','fundo','qual','fmt'].forEach(id=>{
+['nome','sub','titulo','cor','roteiro','vel','tam','fundo','qual','fmt','trans','tdur'].forEach(id=>{
   const el=$('#'+id); if(pref[id]!=null) el.value=pref[id];
   el.addEventListener('input',()=>{pref[id]=el.value;salvar()});
 });
-['tarja','espelho','ruido','pEsp'].forEach(id=>{
+['tarja','tarjaAnim','espelho','ruido','pEsp','transSli'].forEach(id=>{
   const el=$('#'+id); if(pref[id]!=null) el.checked=pref[id];
   el.addEventListener('change',()=>{pref[id]=el.checked;salvar()});
 });
@@ -312,9 +331,13 @@ function camera(ctx,x,y,w,h){
   ctx.fillStyle='#1b2029';ctx.fillRect(x,y,w,h);ctx.fillStyle='#6b7480';ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.font=`600 ${Math.max(14,h*.06)|0}px Inter,Arial`;ctx.fillText('Câmera desligada',x+w/2,y+h/2);
 }
+let tarjaT0=performance.now();
+const suave=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function tarja(ctx,x,y,u){
   if(!$('#tarja').checked) return;
   const n=$('#nome').value, s=$('#sub').value; if(!n&&!s) return;
+  const p=$('#tarjaAnim').checked?Math.max(0,Math.min(1,(performance.now()-tarjaT0-300)/550)):1; if(p<=0)return;
+  ctx.save();ctx.globalAlpha=p;x-=(1-suave(p))*u*5;
   ctx.font=`800 ${u*1.1|0}px Inter,Arial`; const wn=ctx.measureText(n).width;
   ctx.font=`500 ${u*.62|0}px Inter,Arial`; const ws=ctx.measureText(s).width;
   const w=Math.max(wn,ws)+u*1.6, h=u*2.3;
@@ -322,6 +345,14 @@ function tarja(ctx,x,y,u){
   ctx.fillStyle=cor();ctx.fillRect(x,y,u*.28,h);
   ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#fff';ctx.font=`800 ${u*1.1|0}px Inter,Arial`;ctx.fillText(n,x+u*.8,y+u*1.25);
   ctx.fillStyle='#c9d1db';ctx.font=`500 ${u*.62|0}px Inter,Arial`;ctx.fillText(s,x+u*.8,y+u*1.95);
+  ctx.restore();
+}
+function cabecalho(ctx,x,y,u,maxW){
+  const t=$('#titulo').value, n=$('#nome').value; if(!t)return false;
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.font=`800 ${u*.5|0}px Inter,Arial`;
+  const pill=(n||'').toUpperCase(),pw=ctx.measureText(pill).width+u*.8;
+  if(pill){ctx.fillStyle=cor();rr(ctx,x,y,pw,u*.85,u*.42);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(pill,x+u*.4,y+u*.44,maxW)}
+  ctx.fillStyle='#fff';ctx.font=`800 ${u*1.1|0}px Inter,Arial`;ctx.fillText(t,x,y+u*(pill?1.75:.6),maxW);return true;
 }
 function marca(ctx,w,u){ if(logo){const [lw,lh]=dims(logo),hh=u*2.2,ww=lw/lh*hh;ctx.drawImage(logo,w-ww-u,u,ww,hh)} }
 
@@ -351,19 +382,51 @@ function render(){
   else if(lay==='lado'){fundo(x16,W,H);const [rx,ry,rw,rh]=rect16();
     x16.save();rr(x16,rx,ry,rw,rh,u*.4);x16.clip();x16.drawImage(cont,rx,ry,rw,rh);x16.restore();
     const cx=W*.725,cw=W*.25;x16.save();rr(x16,cx,ry,cw,rh,u*.4);x16.clip();camera(x16,cx,ry,cw,rh);x16.restore();
-    tarja(x16,cx-u*.2,ry+rh-u*2.8,u*.72);marca(x16,W,u*.8)}
+    cabecalho(x16,rx,ry-u*2.2,u*.9,rw);tarja(x16,cx-u*.2,ry+rh-u*2.8,u*.72);marca(x16,W,u*.8)}
   else{x16.drawImage(cont,0,0);marca(x16,W,u)}
   // 9:16
   const w9=H,h9=W,v=w9/22;
   if(lay==='camera'){camera(x9,0,0,w9,h9);tarja(x9,v*1.2,h9*.76,v*1.1);marca(x9,w9,v)}
   else{fundo(x9,w9,h9);const ch=w9*9/16,top=h9*.11;
     if(logo)marca(x9,w9,v*1.2);
-    x9.fillStyle='#fff';x9.textAlign='left';x9.textBaseline='middle';x9.font=`800 ${v*1.15|0}px Inter,Arial`;x9.fillText($('#sub').value||$('#nome').value,v,top/2+v*.3,w9*.62);
+    if(!cabecalho(x9,v,top/2-v*1.1,v*1.05,w9*.62)){x9.fillStyle='#fff';x9.textAlign='left';x9.textBaseline='middle';x9.font=`800 ${v*1.15|0}px Inter,Arial`;x9.fillText($('#sub').value||$('#nome').value,v,top/2+v*.3,w9*.62)}
     if(lay==='conteudo'){x9.drawImage(cont,0,(h9-ch)/2,w9,ch)}
     else{x9.drawImage(cont,0,top,w9,ch);const cy=top+ch+v*.6;
       x9.save();rr(x9,v*.6,cy,w9-v*1.2,h9-cy-v*.6,v*.6);x9.clip();camera(x9,v*.6,cy,w9-v*1.2,h9-cy-v*.6);x9.restore();
       tarja(x9,v*1.2,h9-v*4.2,v*1.05)}}
+  if(trans){const p=(performance.now()-trans.t0)/trans.dur;if(p>=1)trans=null;else{efeito(x16,c16,trans.a,p,trans.tipo);efeito(x9,c9,trans.b,p,trans.tipo)}}
   if(gravando&&!pausado) $('#tempo').textContent=fmtT(acum+performance.now()-t0);
+}
+// ---------- transições ----------
+let trans=null;const tmp=document.createElement('canvas'),xt=tmp.getContext('2d');
+function foto(cv){const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);return c}
+function transicao(){tarjaT0=performance.now();const tipo=$('#trans').value;if(tipo==='corte'){trans=null;return}
+  trans={t0:performance.now(),dur:+$('#tdur').value,tipo,a:foto(c16),b:foto(c9)}}
+function efeito(ctx,cv,A,p,tipo){
+  const w=cv.width,h=cv.height,e=suave(p);if(A.width!==w||A.height!==h)return;
+  tmp.width=w;tmp.height=h;xt.drawImage(cv,0,0);const B=tmp;
+  ctx.save();ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);
+  if(tipo==='fade'){ctx.drawImage(A,0,0);ctx.globalAlpha=e;ctx.drawImage(B,0,0)}
+  else if(tipo==='deslizar'){ctx.drawImage(A,-e*w,0);ctx.drawImage(B,w-e*w,0)}
+  else if(tipo==='zoom'){ctx.drawImage(A,0,0);const s=.55+.45*e;ctx.globalAlpha=e;ctx.drawImage(B,w*(1-s)/2,h*(1-s)/2,w*s,h*s)}
+  else if(tipo==='cortina'){ctx.drawImage(A,0,0);ctx.beginPath();ctx.rect(0,0,e*w,h);ctx.clip();ctx.drawImage(B,0,0)}
+  else if(tipo==='iris'){ctx.drawImage(A,0,0);ctx.beginPath();ctx.arc(w/2,h/2,e*Math.hypot(w,h)/2,0,7);ctx.clip();ctx.drawImage(B,0,0)}
+  else if(tipo==='cubo'){const wa=(1-e)*w;ctx.drawImage(A,0,0,wa,h);ctx.fillStyle=`rgba(0,0,0,${e*.6})`;ctx.fillRect(0,0,wa,h);
+    ctx.drawImage(B,wa,0,w-wa,h);ctx.fillStyle=`rgba(0,0,0,${(1-e)*.6})`;ctx.fillRect(wa,0,w-wa,h)}
+  else if(tipo==='virar'){const s=Math.abs(1-2*e),img=e<.5?A:B;ctx.drawImage(img,w*(1-s)/2,0,w*s,h)}
+  else if(tipo==='pagina'){ctx.drawImage(B,0,0);const x=(1-e)*w;ctx.save();ctx.beginPath();ctx.rect(0,0,x,h);ctx.clip();ctx.drawImage(A,0,0);ctx.restore();
+    const g=ctx.createLinearGradient(x,0,x+w*.06,0);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x,0,w*.06,h);
+    ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(x-2,0,2,h)}
+  else if(tipo==='glitch'){const img=p<.5?A:B,f=1-Math.abs(2*p-1);ctx.drawImage(img,0,0);
+    for(let i=0;i<10;i++){const y=Math.random()*h,bh=h*(.02+Math.random()*.08),dx=(Math.random()-.5)*w*.12*f;ctx.drawImage(img,0,y,w,bh,dx,y,w,bh)}
+    ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.35*f;ctx.drawImage(img,w*.012*f,0);ctx.globalCompositeOperation='source-over';
+    ctx.globalAlpha=.25*f;ctx.fillStyle=cor();ctx.fillRect(0,Math.random()*h,w,h*.03)}
+  else if(tipo==='desfoque'){const img=e<.5?A:B;ctx.filter=`blur(${(1-Math.abs(2*e-1))*h*.03}px)`;ctx.drawImage(img,0,0);ctx.filter='none'}
+  else if(tipo==='logo'){const s=e*2;ctx.drawImage(e<.5?A:B,0,0);const L=(s-1)*w*1.1,Rt=s*w*1.1;ctx.fillStyle=cor();ctx.fillRect(L,0,Rt-L,h);
+    const cx=(L+Rt)/2;if(logo){const [lw,lh]=dims(logo),hh=h*.25,ww=lw/lh*hh;ctx.drawImage(logo,cx-ww/2,h/2-hh/2,ww,hh)}
+    else{ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`800 ${h*.08|0}px Inter,Arial`;ctx.fillText($('#nome').value||'Dinamus',cx,h/2)}}
+  else ctx.drawImage(B,0,0);
+  ctx.restore();
 }
 // relógio que continua mesmo com a aba em segundo plano (para gravar a tela)
 let tick;
@@ -445,7 +508,7 @@ $('#ganho').oninput=e=>{if(ganhoN)ganhoN.gain.value=+e.target.value};
 if(MOVEL)$('#bVirar').hidden=false;
 
 // ---------- cenas e conteúdo ----------
-function setLay(l){lay=l;$$('[data-lay]').forEach(b=>b.classList.toggle('on',b.dataset.lay===l))}
+function setLay(l){if(l!==lay)transicao();lay=l;$$('[data-lay]').forEach(b=>b.classList.toggle('on',b.dataset.lay===l))}
 $$('[data-lay]').forEach(b=>b.onclick=()=>setLay(b.dataset.lay));
 async function setSrc(s){
   if(s==='tela'&&!navigator.mediaDevices?.getDisplayMedia){status('O celular não permite mostrar a tela. Use slides ou o quadro branco.');return}
@@ -453,7 +516,7 @@ async function setSrc(s){
       vTela.srcObject=telaStream;vTela.play().catch(()=>{});
       telaStream.getVideoTracks()[0].onended=()=>{telaStream=null;status('Compartilhamento de tela encerrado.')}}
     catch(e){status('Compartilhamento de tela cancelado.');return}}
-  src=s;$$('[data-src]').forEach(b=>b.classList.toggle('on',b.dataset.src===s));
+  if(s!==src)transicao();src=s;$$('[data-src]').forEach(b=>b.classList.toggle('on',b.dataset.src===s));
   if(lay==='camera')setLay('pip');
 }
 $$('[data-src]').forEach(b=>b.onclick=()=>setSrc(b.dataset.src));
@@ -484,8 +547,9 @@ $('#arqSli').onchange=async e=>{
 function miniaturas(){const t=$('#thumbs');t.innerHTML='';
   slides.forEach((s,i)=>{const c=document.createElement('canvas');c.width=192;c.height=108;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,192,108);caber(x,s,0,0,192,108);
     c.className=i===sIdx?'sel':'';c.title='Slide '+(i+1);c.onclick=()=>irSlide(i);t.appendChild(c)});
-  $('#sInfo').textContent=slides.length?`Slide ${sIdx+1} de ${slides.length}`:'Nenhum slide.'}
-function irSlide(i){if(!slides.length)return;sIdx=Math.max(0,Math.min(slides.length-1,i));miniaturas()}
+  $('#sInfo').textContent=slides.length?`Slide ${sIdx+1} de ${slides.length}`:'Nenhum slide.';$('#sNav').hidden=!slides.length;$('#sCont').textContent=`${sIdx+1} / ${slides.length}`}
+function irSlide(i){if(!slides.length)return;const n=Math.max(0,Math.min(slides.length-1,i));if(n!==sIdx&&src==='slides'&&$('#transSli').checked){const k=tarjaT0;transicao();tarjaT0=k}sIdx=n;miniaturas()}
+$('#bAnt').onclick=()=>irSlide(sIdx-1);$('#bProx').onclick=()=>irSlide(sIdx+1);
 $('#sAnt').onclick=()=>irSlide(sIdx-1);$('#sProx').onclick=()=>irSlide(sIdx+1);
 $('#sLimpar').onclick=()=>{slides=[];sIdx=0;miniaturas()};
 
@@ -498,6 +562,7 @@ $$('[data-fer]').forEach(b=>b.onclick=()=>{fer=b.dataset.fer;$$('[data-fer]').fo
 function togDes(){desenhar=!desenhar;$('#bDesenhar').classList.toggle('on',desenhar);c16.classList.toggle('desenhar',desenhar);c9.classList.toggle('desenhar',desenhar);
   if(desenhar&&lay==='camera')setLay('pip');}
 $('#bDesenhar').onclick=togDes;
+$('#bTestar').onclick=()=>{const o=['camera','pip','lado','conteudo'];setLay(o[(o.indexOf(lay)+1)%4])};
 function rect9(){const w9=H,h9=W,ch=w9*9/16;return lay==='conteudo'?[0,(h9-ch)/2,w9,ch]:[0,h9*.11,w9,ch]}
 function ponto(e,cv){const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*cv.width/r.width,py=(e.clientY-r.top)*cv.height/r.height,[rx,ry,rw,rh]=cv===c9?rect9():rect16();
   return [(px-rx)*W/rw,(py-ry)*H/rh]}
@@ -579,6 +644,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='r')$('#rec').click();
   else if('1234'.includes(k)&&k)setLay(['camera','pip','lado','conteudo'][+k-1]);
   else if(k==='arrowright')irSlide(sIdx+1);else if(k==='arrowleft')irSlide(sIdx-1);
+  else if(k==='l'){$('#tarja').checked=!$('#tarja').checked;pref.tarja=$('#tarja').checked;salvar();tarjaT0=performance.now()}
   else if(k==='d')togDes();else if(k==='t')$('#bPrompter').click();
   else if(k==='c')limpar();else if(k==='z'&&(e.ctrlKey||e.metaKey)){e.preventDefault();desfazer()}
 });
