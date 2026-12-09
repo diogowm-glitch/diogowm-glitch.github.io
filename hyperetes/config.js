@@ -1,0 +1,14 @@
+// Hypērétēs — configuração da versão comercial. Só este arquivo muda de um projeto para outro.
+window.HYP_CFG = {
+  firebase: {
+    apiKey: "AIzaSyDK080h7MbJZmXRRzjZhCoZE3XpQ_E4GtM",
+    authDomain: "hyperetes-a410e.firebaseapp.com",
+    projectId: "hyperetes-a410e",
+    storageBucket: "hyperetes-a410e.firebasestorage.app",
+    messagingSenderId: "122354245621",
+    appId: "1:122354245621:web:74e1951c5ad9166a540abc"
+  },
+  servidor: "https://hyperetes.SEU-USUARIO.workers.dev", // endereço do Worker da Cloudflare (Doulos e Eduzz)
+  checkout: "https://COLE-AQUI-O-LINK-DE-VENDA-DA-EDUZZ",  // onde a pessoa assina
+  suporte: "https://wa.me/55DDDNUMERO"                    // seu WhatsApp de suporte (troque pelo seu número)
+};

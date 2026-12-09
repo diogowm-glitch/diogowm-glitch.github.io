@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypērétēs · Painel</title>
+<meta name="robots" content="noindex">
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1EA;--panel:#EAE4D7;--line:#DAD2C2;--ink:#14232A;--soft:#5B6A6C;--sea:#0E4A52;--wood:#B5813A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+header{background:var(--sea);color:#F4F1EA;padding:16px max(4vw,16px);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font:600 24px Fraunces,Georgia,serif;margin:0}
+main{max-width:1100px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpis div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpis b{display:block;font:600 30px Fraunces,serif;color:var(--sea)}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.box h2{font:600 19px Fraunces,serif;margin:0 0 10px}
+input,select,button{font:inherit;min-height:42px;border-radius:10px;border:1px solid var(--line);padding:8px 12px;background:#fff;color:var(--ink)}
+button{cursor:pointer}.pri{background:var(--sea);color:#fff;border-color:var(--sea)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input[type=email]{flex:2;min-width:220px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--soft)}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--panel)}
+.tag.ativa{background:#cfe9dc;color:#1f4a36}.tag.venc{background:#f6d9cf;color:#5a2e22}
+.scroll{overflow-x:auto}
+.muted{color:var(--soft)}.small{font-size:13px}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--panel);padding:8px;border-radius:8px;font-size:12px;max-height:160px;overflow:auto}
+#login{max-width:380px;margin:60px auto;display:grid;gap:10px}
+</style>
+</head>
+<body>
+<header><h1>Hypērétēs · Painel</h1><span id="who" class="small"></span></header>
+<main>
+ <section id="login" hidden>
+  <h2 style="font:600 26px Fraunces,serif;margin:0">Entrar como administrador</h2>
+  <input type="email" id="le" placeholder="seu e-mail"><input type="password" id="ls" placeholder="senha">
+  <button class="pri" id="lb">Entrar</button><p id="lx" class="muted small"></p>
+ </section>
+ <section id="semAdmin" hidden class="box">
+  <h2>Falta só um passo</h2>
+  <p>Esta conta ainda não é administradora. No console do Firebase, abra <b>Firestore Database</b>, crie a coleção <b>admins</b> e um documento com o ID abaixo (pode deixar sem campos, ou um campo <i>nome</i>).</p>
+  <p><b>Seu UID:</b> <code id="uid"></code> <button id="cp">Copiar</button></p>
+  <button id="sair1">Sair</button>
+ </section>
+ <section id="painel" hidden>
+  <div class="kpis"><div><b id="kA">0</b>assinantes ativos</div><div><b id="kV">0</b>vencem em 7 dias</div><div><b id="kI">0</b>inativos</div><div><b id="kT">0</b>no total</div></div>
+  <div class="box"><h2>Liberar ou renovar acesso</h2>
+   <div class="row"><input type="email" id="ne" placeholder="e-mail do assinante"><select id="nd"><option value="35">Mensal (35 dias)</option><option value="370">Anual (370 dias)</option><option value="7">Teste (7 dias)</option><option value="3650">Cortesia (10 anos)</option></select><button class="pri" id="nb">Liberar</button></div>
+   <p class="small muted">Use para cortesias, pastores, testes ou para corrigir algo. As vendas da Eduzz são liberadas sozinhas.</p></div>
+  <div class="box"><h2>Assinantes</h2><div class="row" style="margin-bottom:8px"><input type="search" id="q" placeholder="Buscar e-mail" style="flex:1"></div>
+   <div class="scroll"><table><thead><tr><th>E-mail</th><th>Situação</th><th>Válido até</th><th>Plano</th><th>Origem</th><th></th></tr></thead><tbody id="lista"></tbody></table></div></div>
+  <div class="box"><h2>Últimos avisos da Eduzz</h2><div id="log" class="small muted">Nenhum aviso recebido ainda.</div></div>
+  <button id="sair2">Sair</button>
+ </section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+firebase.initializeApp(window.HYP_CFG.firebase);
+const fs=firebase.firestore(),auth=firebase.auth();
+const show=id=>['login','semAdmin','painel'].forEach(x=>$('#'+x).hidden=x!==id);
+$('#lb').onclick=()=>auth.signInWithEmailAndPassword($('#le').value.trim(),$('#ls').value).catch(e=>$('#lx').textContent='Não foi possível entrar: confira e-mail e senha.');
+[$('#sair1'),$('#sair2')].forEach(b=>b.onclick=()=>auth.signOut());
+$('#cp').onclick=()=>navigator.clipboard.writeText($('#uid').textContent).then(()=>$('#cp').textContent='Copiado');
+let ALL=[];
+auth.onAuthStateChanged(async u=>{
+ if(!u){show('login');$('#who').textContent='';return}
+ $('#who').textContent=u.email;
+ const a=await fs.collection('admins').doc(u.uid).get().catch(()=>null);
+ if(!a||!a.exists){$('#uid').textContent=u.uid;show('semAdmin');return}
+ show('painel');carregar();
+});
+async function carregar(){
+ const q=await fs.collection('assinaturas').get();
+ ALL=q.docs.map(d=>({email:d.id,...d.data()}));
+ const now=Date.now(),sem=now+7*864e5;
+ const ativo=x=>x.status==='ativa'&&x.validade&&x.validade.toMillis()>now;
+ $('#kA').textContent=ALL.filter(ativo).length;
+ $('#kV').textContent=ALL.filter(x=>ativo(x)&&x.validade.toMillis()<sem).length;
+ $('#kI').textContent=ALL.filter(x=>!ativo(x)).length;$('#kT').textContent=ALL.length;
+ desenhar();
+ const lg=await fs.collection('eduzz_log').orderBy('quando','desc').limit(15).get().catch(()=>null);
+ if(lg&&!lg.empty)$('#log').innerHTML=lg.docs.map(d=>{const x=d.data();return `<details style="margin-bottom:6px"><summary>${x.quando?esc(x.quando.toDate().toLocaleString('pt-BR')):''} · ${esc(x.email||'sem e-mail')} · <b>${esc(x.resultado)}</b></summary><pre>${esc(x.bruto)}</pre></details>`}).join('');
+}
+function desenhar(){
+ const nq=$('#q').value.trim().toLowerCase(),now=Date.now();
+ $('#lista').innerHTML=ALL.filter(x=>!nq||x.email.includes(nq)).sort((a,b)=>(b.validade?.toMillis()||0)-(a.validade?.toMillis()||0)).map(x=>{const v=x.validade?.toMillis()||0,ok=x.status==='ativa'&&v>now;return `<tr><td>${esc(x.email)}</td><td><span class="tag ${ok?'ativa':'venc'}">${ok?'ativa':esc(x.status==='ativa'?'vencida':x.status||'—')}</span></td><td>${v?new Date(v).toLocaleDateString('pt-BR'):'—'}</td><td>${esc(x.plano||'—')}</td><td>${esc(x.origem||'—')}</td><td class="row"><button data-ren="${esc(x.email)}">+35 dias</button><button data-blq="${esc(x.email)}">${ok?'Bloquear':'Reativar'}</button></td></tr>`}).join('')||'<tr><td colspan="6" class="muted">Nenhum assinante ainda.</td></tr>';
+}
+$('#q').oninput=desenhar;
+async function liberar(email,dias,plano){
+ email=email.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return alert('E-mail inválido');
+ const ref=fs.collection('assinaturas').doc(email);const cur=(await ref.get()).data();
+ const base=Math.max(Date.now(),cur&&cur.status==='ativa'&&cur.validade?cur.validade.toMillis():0);
+ await ref.set({status:'ativa',validade:firebase.firestore.Timestamp.fromMillis(base+dias*864e5),plano:plano||(dias>=365?'anual':dias<=7?'teste':'mensal'),origem:cur?.origem==='eduzz'?'eduzz':'manual',atualizado:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+ carregar();
+}
+$('#nb').onclick=()=>{const d=+$('#nd').value;liberar($('#ne').value,d,d===3650?'cortesia':null).then(()=>$('#ne').value='')};
+$('#lista').onclick=async e=>{
+ const r=e.target.closest('[data-ren]');if(r)return liberar(r.dataset.ren,35);
+ const b=e.target.closest('[data-blq]');if(b){const x=ALL.find(y=>y.email===b.dataset.blq);const ok=x.status==='ativa'&&x.validade?.toMillis()>Date.now();if(ok){if(!confirm('Bloquear o acesso de '+x.email+'?'))return;await fs.collection('assinaturas').doc(x.email).set({status:'bloqueada',atualizado:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});carregar()}else liberar(x.email,35)}
+};
+}
+</script>
+</body>
+</html>
