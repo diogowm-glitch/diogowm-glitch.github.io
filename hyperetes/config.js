@@ -8,7 +8,7 @@ window.HYP_CFG = {
     messagingSenderId: "122354245621",
     appId: "1:122354245621:web:74e1951c5ad9166a540abc"
   },
-  servidor: "https://hyperetes.SEU-USUARIO.workers.dev", // endereço do Worker da Cloudflare (Doulos e Eduzz)
+  servidor: "https://hyperetes.informaticadinamus.workers.dev", // endereço do Worker da Cloudflare (Doulos e Eduzz)
   checkout: "https://COLE-AQUI-O-LINK-DE-VENDA-DA-EDUZZ",  // onde a pessoa assina
   suporte: "https://wa.me/55DDDNUMERO"                    // seu WhatsApp de suporte (troque pelo seu número)
 };
