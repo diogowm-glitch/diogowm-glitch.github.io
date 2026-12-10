@@ -113,7 +113,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.5}
 .v .nt{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:3px;vertical-align:.25em}
 .ch-nav{display:flex;justify-content:space-between;gap:10px;margin-top:30px}
 .vbar{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;z-index:40;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:8px;display:none;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(560px,94vw)}
-.vbar.on{display:flex}
+.vbar.on{display:flex}.owrap{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ow{display:inline-flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 10px;min-width:64px;cursor:pointer}.ow[aria-pressed="true"]{border-color:var(--wine);box-shadow:0 0 0 2px color-mix(in srgb,var(--wine) 25%,transparent)}.ow .o{font:400 24px/1.3 'SBL Hebrew','Noto Serif Hebrew','Times New Roman',var(--serif)}.ow .o.gr{font-family:'Gentium Plus','Noto Serif',var(--serif);font-size:21px}.ow .tr{font-size:12px;color:var(--soft);font-style:italic}.ow .g{font-size:13px;font-weight:600;color:var(--wine);text-align:center;max-width:140px}.lx{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:6px 0 12px;background:var(--panel)}.lx .big{font:400 34px/1.2 'SBL Hebrew','Noto Serif Hebrew',var(--serif)}.lx .big.gr{font-family:'Gentium Plus','Noto Serif',var(--serif);font-size:30px}.wz{max-width:720px}.wz .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 18px}.wz .bar i{display:block;height:100%;background:var(--wine);border-radius:9px;transition:width .25s}.wz .step{font:600 12px Manrope;letter-spacing:.08em;color:var(--wine);text-transform:uppercase}.wz h2{font-size:28px;margin:4px 0 8px}.wz .guide{color:var(--ink);line-height:1.6}.wz details{border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--panel)}.wz details summary{cursor:pointer;font-weight:600;color:var(--wine)}.wz details .model{margin-top:8px;font-size:15px}.wz .nav{display:flex;gap:8px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}.wz .tcard{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;margin-bottom:10px}.wz .tcard b{font:600 20px var(--serif)}.wz .tcard span{display:block;font-size:14px;color:var(--soft);margin-top:4px}.wz .wpt{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg)}.wz .wpt .ph{display:flex;gap:8px;align-items:center}.wz .wpt .ph b{color:var(--wine);min-width:18px}.wz textarea{min-height:90px}.wz .aiout{margin-top:10px}.mydoc{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--bg)}.mydoc .tt{flex:1;min-width:0}.mydoc .tt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mydoc .tt span{font-size:13px;color:var(--soft)}.hit mark,.pgtxt mark{background:var(--hl1);color:inherit;border-radius:3px;padding:0 2px}.pgtxt{white-space:pre-wrap;font-family:var(--serif);font-size:16px;line-height:1.7}.upl{display:inline-flex;align-items:center;gap:8px;cursor:pointer}.upl input{position:absolute;width:1px;height:1px;opacity:0}
 @media(min-width:900px){.vbar{bottom:24px;left:calc(50% + 110px)}}
 .sw{width:30px;height:30px;border-radius:50%;border:1px solid var(--line)}
 .conx-strip{margin:26px 0 0;border-top:1px solid var(--line);padding-top:16px}
@@ -209,6 +209,8 @@ mark{background:var(--hl1);color:inherit;padding:0 1px}
   <button class="btn" id="vbCopy">Copiar</button>
   <button class="btn" id="vbFav" aria-label="Favoritar">☆</button>
   <button class="btn" id="vbSermon">Ao sermão</button>
+  <button class="btn" id="vbX">Ligações</button>
+  <button class="btn" id="vbO">Original</button>
   <button class="btn ai-only" id="vbAI" hidden>Doulos</button>
   <button class="btn ghost" id="vbClose" aria-label="Fechar">✕</button>
  </div>
@@ -315,7 +317,7 @@ mark{background:var(--hl1);color:inherit;padding:0 1px}
   <div class="menu"><button data-goto="notas"><span>Notas e destaques</span><em id="mNotes"></em>›</button><button id="mFav"><span>Versículos favoritos</span><em id="mFavN"></em>›</button><button id="mPray"><span>Diário de bordo (orações)</span><em id="mPrayN"></em>›</button></div>
   <p class="mh">CONFIGURAÇÕES</p>
   <div class="menu"><button id="mName"><span>Seu nome</span><em id="mNameV"></em>›</button><button id="mLook"><span>Aparência</span>›</button><button id="mSync"><span>Sincronização</span><em id="mSyncV">Só neste aparelho</em>›</button><button id="mBk"><span>Cópia de segurança</span>›</button><button id="mAbout"><span>Sobre o Hypērétēs</span>›</button><button id="mConta"><span>Minha conta</span><em id="mContaV"></em>›</button></div>
-  <p class="small muted">Texto bíblico: Bíblia Livre, licença Creative Commons Atribuição 3.0 Brasil. <span id="aboutExtra"></span></p>
+  <p class="small muted">Texto bíblico: Bíblia Livre, licença Creative Commons Atribuição 3.0 Brasil. Referências cruzadas: OpenBible.info (CC BY), com base no Treasury of Scripture Knowledge. Texto hebraico e grego e dicionário: STEPBible.org, Tyndale House, Cambridge (CC BY 4.0); significados traduzidos para o português pelo Hypērétēs. <span id="aboutExtra"></span></p>
  </div>
 </section>
 
@@ -367,7 +369,7 @@ function splitRefText(s){const i=s.indexOf(' — ');return i<0?[s,'']:[s.slice(0
 
 /* ---------- armazenamento ---------- */
 const SK='hyperetes-v1';
-let S={notes:{},hl:{},sermons:[],devo:{},last:{b:42,c:1},fs:19,stab:'conexoes',name:'',theme:'auto',fav:{},recent:[],pray:{goal:30,days:{},reqs:[]},rem:{},plan:{b:0,c:1},chats:[],del:[],coreTs:0,pushed:{}};
+let S={notes:{},hl:{},sermons:[],devo:{},last:{b:42,c:1},fs:19,stab:'conexoes',name:'',theme:'auto',fav:{},recent:[],pray:{goal:30,days:{},reqs:[]},rem:{},plan:{b:0,c:1},wiz:null,chats:[],del:[],coreTs:0,pushed:{}};
 try{const x=JSON.parse(localStorage.getItem(SK)||'null');if(x)S=Object.assign(S,x)}catch(e){}
 let DB=null,UCOL=null,syncState='',pushQ=Promise.resolve(),pushT=null;
 let saveT;function save(core=true){if(core)S.coreTs=Date.now();queuePush();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){toast('Não foi possível salvar neste navegador')}},250)}
@@ -494,14 +496,14 @@ document.addEventListener('click',e=>{
 
 /* ---------- Estudos ---------- */
 function studyTabs(){
- const t=[];if(CONX)t.push(['conexoes','Conexões bíblicas']);if(DISC)t.push(['devocional','Discipulado']);if(PLATES)t.push(['pranchas','Pranchas ilustradas']);t.push(['pregacao','Como pregar']);if(MODELS)t.push(['modelos','Sermões-modelo']);if(LIB)t.push(['biblioteca','Biblioteca de esboços']);
+ const t=[];if(CONX)t.push(['conexoes','Conexões bíblicas']);if(DISC)t.push(['devocional','Discipulado']);if(PLATES)t.push(['pranchas','Pranchas ilustradas']);t.push(['pregacao','Como pregar']);t.push(['meus','Meus materiais']);if(MODELS)t.push(['modelos','Sermões-modelo']);if(LIB)t.push(['biblioteca','Biblioteca de esboços']);
  return t;
 }
 function renderStudies(){
  const t=studyTabs();if(!t.some(x=>x[0]===S.stab))S.stab=t[0][0];
  $('#stTabs').innerHTML=t.map(([k,n])=>`<button class="chip" aria-pressed="${k===S.stab}" data-st="${k}">${n}</button>`).join('');
  document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{S.stab=b.dataset.st;save();renderStudies()});
- ({conexoes:stConx,devocional:stDevo,pranchas:stPlates,pregacao:stPreach,modelos:stModels,biblioteca:stLib})[S.stab]();
+ ({conexoes:stConx,devocional:stDevo,pranchas:stPlates,pregacao:stPreach,modelos:stModels,biblioteca:stLib,meus:stMy})[S.stab]();
 }
 let cxF={b:'',k:'',q:'',n:40};
 function stConx(){
@@ -579,8 +581,8 @@ function stPreach(){
  <div class="prose"><h3>Narrar ou ensinar</h3><p>Antes de escolher a forma, pergunte o que o texto faz. Narrativas, histórias de personagens e relatos de Atos pedem um sermão que conta e explica o que Deus fez. Cartas, palavras de Jesus e mandamentos pedem um sermão que ensina o que crer e como viver hoje. Os dois caminhos levam à aplicação, mas a força de cada um está em lugares diferentes.</p>
  <h3>O caminho de preparo</h3><p>1. Leia o texto várias vezes, em voz alta, e anote o que salta aos olhos. 2. Descubra o contexto: quem escreveu, para quem, quando e por quê. 3. Escreva em uma frase a ideia central. 4. Divida em três ou quatro pontos que sirvam a essa frase. 5. Para cada ponto, explique, ilustre e aplique. 6. Escreva a introdução e a conclusão por último, quando já souber aonde quer chegar.</p>
  <h3>Cuidados</h3><p>Não force o texto a dizer o que ele não diz. Use ilustrações que esclareçam, não que roubem a atenção. Aplique com amor e coragem: a Palavra consola e também confronta. E ore antes, durante e depois do preparo.</p></div>
- <button class="btn pri" id="goNew">Começar um sermão</button>`;
- $('#goNew').onclick=()=>{go('sermoes');newSermon()};
+ <div class="flt"><button class="btn pri" id="goWz">Montar passo a passo</button><button class="btn" id="goNew">Começar um sermão em branco</button></div>`;
+ $('#goNew').onclick=()=>{go('sermoes');newSermon()};$('#goWz').onclick=wzStart;
 }
 function stModels(){
  $('#stBody').innerHTML=`<h2 style="font-size:30px;margin-bottom:6px">Sermões-modelo</h2><p class="muted" style="margin-top:0">${MODELS.length} esboços do mini-curso de pregação, em grupos de três: o mesmo texto pregado de forma temática, textual e expositiva.</p><div class="flt"><button class="chip" aria-pressed="true" data-mk="">Todos</button>${TYPES.map(t=>`<button class="chip" aria-pressed="false" data-mk="${t.k}">${t.k}</button>`).join('')}</div><div id="mdList"></div>`;
@@ -616,9 +618,9 @@ function pickSermonFor(r,pt={}){
 function renderSermons(){
  const s=editId&&S.sermons.find(x=>x.id===editId);
  if(s)return editSermon(s);
- $('#smTitle').textContent='Sermões';$('#smTop').innerHTML='<button class="btn pri" id="smNew">Novo sermão</button>';
+ $('#smTitle').textContent='Sermões';$('#smTop').innerHTML=`<button class="btn" id="smWz">${S.wiz&&S.wiz.ty?'Continuar montagem':'Passo a passo'}</button><button class="btn pri" id="smNew">Novo sermão</button>`;$('#smWz').onclick=wzStart;
  $('#smNew').onclick=()=>newSermon();
- $('#smBody').innerHTML=S.sermons.length?`<input type="search" id="smQ" placeholder="Buscar nos seus sermões" style="margin-bottom:12px"><div class="sl" id="smList"></div>`:`<div class="empty"><p style="font:600 22px var(--serif);color:var(--ink)">Nenhum sermão ainda</p><p>Comece um sermão aqui, ou toque num versículo da Bíblia e escolha “Ao sermão”.</p><button class="btn pri" id="smNew2">Começar o primeiro sermão</button></div>`;
+ $('#smBody').innerHTML=S.sermons.length?`<input type="search" id="smQ" placeholder="Buscar nos seus sermões" style="margin-bottom:12px"><div class="sl" id="smList"></div>`:`<div class="empty"><p style="font:600 22px var(--serif);color:var(--ink)">Nenhum sermão ainda</p><p>Comece um sermão aqui, ou toque num versículo da Bíblia e escolha “Ao sermão”.</p><div class="flt" style="justify-content:center"><button class="btn pri" id="smWz2">Montar passo a passo</button><button class="btn" id="smNew2">Começar em branco</button></div><p class="small">No passo a passo, o app faz uma pergunta por vez, com explicação e exemplo.</p></div>`;const w2=$('#smWz2');if(w2)w2.onclick=wzStart;
  const n2=$('#smNew2');if(n2)n2.onclick=()=>newSermon();
  const draw=q=>{const nq=norm(q||'');$('#smList').innerHTML=S.sermons.filter(x=>!nq||norm(JSON.stringify(x)).includes(nq)).map(x=>`<button class="sc" data-ed="${x.id}"><span style="flex:1"><span class="ty">${esc(x.type)}${x.base?' · '+esc(x.base):''}</span><b>${esc(x.title||'Sermão sem título')}</b><span>${x.points.filter(p=>p.t).length} pontos · editado em ${new Date(x.ts).toLocaleDateString('pt-BR')}</span></span></button>`).join('');document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{editId=b.dataset.ed;renderSermons();scrollTo(0,0)})};
  if($('#smList')){draw('');$('#smQ').oninput=e=>draw(e.target.value)}
@@ -916,9 +918,224 @@ async function syncPull(){
 }
 (async()=>{try{if(!window.claude)return;const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;DB=db;UCOL=db.collection('data/users/'+id);syncState='Sincronizando…';await syncPull();renderMais()}catch(e){syncState='Não foi possível sincronizar agora'}})();
 
+
+/* ---------- ligações (referências cruzadas) e texto original ---------- */
+const XR={},OR={};let LEX=null,lexP=null;
+const getXR=b=>XR[b]||(XR[b]=getJSON('data/xref/'+b+'.json').catch(()=>{delete XR[b];return null}));
+const getOR=b=>OR[b]||(OR[b]=getJSON('data/orig/'+b+'.json').catch(()=>{delete OR[b];return null}));
+const getLex=()=>lexP||(lexP=getJSON('data/lex.json').then(x=>LEX=x).catch(()=>{lexP=null;return null}));
+const refOf=s=>{const[b,c,v,v2]=s.split('.').map(Number);return{b,c,v,v2:v2||v}};
+const refSort=(x,y)=>{const a=x.split('.').map(Number),b=y.split('.').map(Number);return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]};
+async function showXref(b,c,v){
+ hideVbar();
+ const head=`<h3>Ligações · ${esc(BOOKS[b][0])} ${c}:${v}</h3><p style="font-family:var(--serif)">${esc(vtext(b,c,v))}</p>`;
+ openSheet(head+'<p class="muted">Procurando as ligações…</p>');
+ const d=await getXR(b);const L=(d&&d[c+'.'+v])||[];
+ const body=!d?'<p>Não foi possível carregar as ligações. Verifique a conexão.</p>':L.length?L.map(s=>{const r=refOf(s);const t=vtext(r.b,r.c,r.v,r.v2);return `<button class="sr" data-ref="${r.b}.${r.c}.${r.v}.${r.v2}"><b>${esc(refLabel(r))}</b><span>${esc(t.length>170?t.slice(0,170)+'…':t)}</span></button>`}).join(''):'<p class="muted">Nenhuma ligação registrada para este versículo.</p>';
+ openSheet(head+(L.length?'<p class="small muted">Versículos que falam do mesmo assunto, pessoa, promessa ou palavra. Os primeiros são os mais fortes. Toque para ler.</p>':'')+body+'<p class="small muted" style="margin-top:14px">Referências cruzadas: OpenBible.info (CC BY), com base no Treasury of Scripture Knowledge.</p>');
+}
+function glShort(s){const i=s.indexOf(': ');return i>0?s.slice(0,i):s}
+function glFull(s){const i=s.indexOf(': ');return i>0?`${esc(s.slice(0,i))} <span class="muted" style="font-weight:400">— no sentido de ${esc(s.slice(i+2))}</span>`:esc(s)}
+function posName(p){
+ const[l,t='']=(p||'').split(':');const u=t.toUpperCase();
+ if(l==='N'){const last=u.split('-').pop();return /L/.test(last)?'nome de lugar':/T/.test(last)?'nome de povo ou título':'nome de pessoa'}
+ const lang={H:'hebraico',A:'aramaico',G:'grego'}[l]||'';
+ const k=u.startsWith('N')?'substantivo'+(/-M(\/|$|-)/.test(u)&&!u.includes('/F')?' masculino':/-F/.test(u)?' feminino':/-N/.test(u)?' neutro':''):u.startsWith('V')?'verbo':u.startsWith('ADV')?'advérbio':u.startsWith('A')?'adjetivo':u.startsWith('PREP')?'preposição':u.startsWith('CONJ')?'conjunção':u.startsWith('INTJ')?'interjeição':u.startsWith('INTG')?'palavra interrogativa':/^(R|PRON|DEMP|PERP|RELP|P)/.test(u)?'pronome':/^(T|ART)/.test(u)?'artigo':'partícula';
+ return k+(lang?' · '+lang:'');
+}
+async function showOrig(b,c,v){
+ hideVbar();
+ const heb=b<39,lang=heb?'Hebraico':'Grego',ref=`${BOOKS[b][0]} ${c}:${v}`;
+ const head=`<h3>${lang} · ${esc(ref)}</h3><p style="font-family:var(--serif)">${esc(vtext(b,c,v))}</p>`;
+ openSheet(head+`<p class="muted">Carregando o texto ${lang.toLowerCase()}…</p>`);
+ const [d]=await Promise.all([getOR(b),getLex()]);
+ const W=(d&&d[c+'.'+v])||[];
+ if(!d||!LEX){openSheet(head+'<p>Não foi possível carregar o texto original. Verifique a conexão e tente de novo.</p>');return}
+ if(!W.length){openSheet(head+'<p class="muted">Este versículo não tem correspondente no texto original usado aqui (a numeração pode ser diferente).</p>');return}
+ const cls=heb?'o':'o gr';
+ const words=W.map((w,i)=>{const e=w[2]&&LEX[w[2]];return `<button class="ow" data-ow="${i}" aria-pressed="false"><span class="${cls}" ${heb?'dir="rtl" lang="he"':'lang="grc"'}>${esc(w[0])}</span><span class="tr">${esc(w[1])}</span><span class="g">${esc(e?glShort(e[2]):'—')}</span></button>`}).join('');
+ openSheet(head+`<p class="small muted">${heb?'O hebraico se lê da direita para a esquerda. ':''}Toque numa palavra para ver o significado e onde mais ela aparece na Bíblia.</p><div class="owrap" ${heb?'dir="rtl"':''}>${words}</div><div id="owBox"></div><p class="small muted" style="margin-top:14px">Texto original e dicionário: STEPBible.org, Tyndale House, Cambridge (CC BY 4.0). Significados traduzidos para o português pelo Hypērétēs.</p>`);
+ document.querySelectorAll('[data-ow]').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('[data-ow]').forEach(x=>x.setAttribute('aria-pressed',x===btn));
+  const w=W[+btn.dataset.ow],k=w[2],e=k&&LEX[k];const box=$('#owBox');
+  if(!e){box.innerHTML='<div class="lx"><p class="muted">Sem verbete para esta palavra.</p></div>';return}
+  const refs=e[4].slice().sort(refSort).filter(s=>s!==`${b}.${c}.${v}`);
+  box.innerHTML=`<div class="lx"><div><span class="big${heb?'':' gr'}" ${heb?'dir="rtl" lang="he"':'lang="grc"'}>${esc(e[0])}</span> <span class="muted" style="font-style:italic">${esc(e[1])}</span></div>
+  <p style="margin:8px 0 4px;font-size:18px"><b>${glFull(e[2])}</b></p><p class="small muted" style="margin:0 0 10px">${esc(posName(e[5]))} · Strong ${esc(k.replace(/^([GH])0*/,'$1'))} · aparece ${e[3]} ${e[3]===1?'vez':'vezes'} na Bíblia</p>
+  ${w[0]!==e[0]?`<p class="small" style="margin:0 0 10px">Neste versículo aparece na forma <b ${heb?'dir="rtl"':''}>${esc(w[0])}</b> (${esc(w[1])}).</p>`:''}
+  ${refs.length?`<p class="small" style="font-weight:600;margin:0 0 6px">Outros lugares onde aparece</p><div class="flt">${refs.map(s=>{const r=refOf(s);return `<button class="chip" data-ref="${r.b}.${r.c}.${r.v}.${r.v}">${esc(refLabel(r))}</button>`}).join('')}</div>`:''}
+  ${SAMPLE?`<button class="btn" id="owAI">Estudar esta palavra com o Doulos</button>`:''}</div>`;
+  const ai=$('#owAI');if(ai)ai.onclick=()=>{closeSheet();doulosAsk(`Faça um estudo da palavra ${heb?'hebraica':'grega'} ${e[0]} (${e[1]}, Strong ${k}), que em @${BOOKS[b][1]} ${c}:${v} aparece como ${w[0]} e pode ser traduzida por "${glShort(e[2])}". Explique: 1. o sentido básico da palavra; 2. como ela é usada em outros textos da Bíblia (cite as referências); 3. o que ela acrescenta para entender e pregar este versículo.`,`Palavra: ${e[1]}`)};
+  box.scrollIntoView({block:'nearest',behavior:'smooth'});
+ });
+}
+$('#vbX').onclick=()=>showXref(cur.b,cur.c,selV);
+$('#vbO').onclick=()=>showOrig(cur.b,cur.c,selV);
+
+/* ---------- montador de sermão passo a passo ---------- */
+const WZ={
+ 'Expositivo':{d:'Explica um trecho maior seguindo a ordem dos versículos. A mensagem nasce do próprio texto.',quando:'Bom para histórias, parábolas, salmos e trechos de cartas.',steps:['texto','observar','contexto','ideia','divisoes','desenvolver','introducao','conclusao','titulo']},
+ 'Textual':{d:'Parte de um texto curto (1 a 3 versículos) e tira os pontos das palavras do próprio texto.',quando:'Bom para versículos marcantes e cheios de conteúdo.',steps:['texto','palavras','ideia','divisoes','desenvolver','introducao','conclusao','titulo']},
+ 'Temático':{d:'Parte de um assunto e reúne vários textos da Bíblia que o explicam.',quando:'Bom para datas especiais, séries e dúvidas da igreja.',steps:['tema','ideia','texto','divisoes','desenvolver','introducao','conclusao','titulo']}
+};
+const WEX={
+ 'Expositivo':{base:'Lucas 15:11-32',observar:'Personagens: o pai, o filho mais novo e o filho mais velho.\nAcontecimentos: o pedido da herança, a vida desregrada, a fome, o momento em que ele “cai em si”, a volta, a festa e a revolta do irmão.\nPalavras que se repetem: perdido/achado, morto/vivo (v. 24 e 32).',contexto:'Jesus conta esta parábola porque os fariseus murmuravam por Ele receber pecadores (Lucas 15:1-2). É a terceira de três histórias sobre o que se perdeu: a ovelha, a moeda e o filho.',ideia:'Deus corre ao encontro de quem volta e convida à festa quem nunca saiu de casa.',divisoes:'1. A distância de quem foge (v. 11-16)\n2. O caminho de volta (v. 17-20a)\n3. O abraço do Pai (v. 20b-24)\n4. O irmão que não entra na festa (v. 25-32)',desenvolver:'Ponto 2, O caminho de volta\nExplicação: “caindo em si” (v. 17) mostra que o arrependimento começa quando enxergamos a verdade sobre nós e sobre a casa do Pai.\nIlustração: como alguém que acorda de um sonho ruim e percebe onde está.\nAplicação: o que precisa ficar para trás hoje? Volte, mesmo sem discurso pronto.',introducao:'Comece com uma pergunta real: “Você já sentiu que foi longe demais para voltar?” Leia o texto e diga, em uma frase, aonde a mensagem vai chegar.',conclusao:'Retome a ideia central: o Pai ainda corre ao encontro.\nApelo: convide quem está longe a dar o primeiro passo hoje, e quem está perto a se alegrar com quem volta.',titulo:'O Pai que corre'},
+ 'Textual':{base:'João 3:16',palavras:'“Deus amou” · “o mundo” · “deu o seu Filho” · “todo aquele que nele crê” · “não pereça, mas tenha a vida eterna”',ideia:'O amor de Deus se prova no que Ele deu e se recebe pela fé.',divisoes:'1. A fonte: “Deus amou”\n2. O alcance: “o mundo”\n3. A prova: “deu o seu Filho”\n4. O convite: “todo aquele que nele crê”',desenvolver:'Ponto 3, A prova\nExplicação: “deu” fala de entrega real: Deus entregou o que tinha de mais precioso (Romanos 8:32).\nIlustração: quem ama de verdade paga o preço, como pais que abrem mão de tudo pelos filhos.\nAplicação: se Deus deu o Filho, você pode confiar que Ele cuida do resto.',introducao:'Fale de como dizemos “eu te amo” com facilidade, mas o amor se prova no que se dá.',conclusao:'Leia o versículo de novo, devagar.\nApelo: “todo aquele” inclui você. Creia hoje.',titulo:'O amor que dá'},
+ 'Temático':{tema:'Perdão',ideia:'Quem foi perdoado por Deus aprende a perdoar.',base:'Mateus 18:21-35',divisoes:'1. O tamanho da nossa dívida (Mateus 18:23-27)\n2. O perdão que recebemos em Cristo (Efésios 1:7)\n3. O perdão que liberamos ao irmão (Colossenses 3:13)\n4. O perdão que nos liberta (Mateus 6:14-15)',desenvolver:'Ponto 1, O tamanho da nossa dívida\nExplicação: dez mil talentos era uma dívida impagável. É assim que a Bíblia mostra o nosso pecado diante de Deus.\nIlustração: imagine receber a quitação de uma dívida que levaria mil vidas para pagar.\nAplicação: antes de cobrar alguém, lembre-se de quanto você já foi perdoado.',introducao:'Conte uma situação comum de mágoa (sem expor ninguém) e faça a pergunta de Pedro: “Até quantas vezes devo perdoar?”',conclusao:'Perdoar não é esquecer nem fingir: é entregar a Deus a cobrança.\nApelo: há alguém que você precisa liberar hoje?',titulo:'Perdoados para perdoar'}
+};
+function wzStep(k,ty){
+ const W=S.wiz;
+ const P={
+  texto:{h:ty==='Temático'?'Texto principal':ty==='Textual'?'Escolha o versículo':'Escolha o trecho',g:ty==='Expositivo'?'Escolha um trecho com começo e fim naturais: uma história, um parágrafo, um salmo. Escreva a referência, por exemplo Lucas 15:11-32.':ty==='Textual'?'Escolha de 1 a 3 versículos. Os pontos do sermão vão sair das palavras deste texto.':'Escolha o texto que melhor resume o tema. Ele será lido no começo da mensagem.',f:'base'},
+  observar:{h:'O que o texto diz?',g:'Antes de pensar no sermão, leia o trecho várias vezes, de preferência em voz alta. Anote personagens, acontecimentos, palavras que se repetem, contrastes e perguntas que surgirem. Ainda não é hora de aplicar: só observe.',f:'obs',ta:1},
+  contexto:{h:'Contexto',g:'Descubra quem escreveu, para quem, quando e por quê. Veja o que vem antes e depois do trecho. O contexto evita que o texto seja usado para dizer o que ele não diz.',f:'ctx',ta:1},
+  palavras:{h:'Palavras-chave do texto',g:'Leia o versículo devagar e marque as palavras ou frases que carregam o peso da mensagem. Cada uma pode virar um ponto. Use o botão “Original” na Bíblia para ver o sentido no grego ou hebraico.',f:'words',ta:1},
+  tema:{h:'Qual é o tema?',g:'Escreva o assunto em poucas palavras: perdão, ansiedade, chamado, família, Espírito Santo… Um tema bom é específico: “O perdão que liberta” funciona melhor que só “Amor”.',f:'tema'},
+  ideia:{h:'Ideia central',g:'Escreva em uma única frase o que esta mensagem quer deixar no coração das pessoas. Se não cabe numa frase, ainda não está claro. Todos os pontos vão servir a esta frase.',f:'ideia'},
+  divisoes:{h:ty==='Expositivo'?'Divisões do trecho':ty==='Textual'?'Pontos tirados do texto':'Pontos do tema',g:ty==='Expositivo'?'Divida o trecho em 3 ou 4 partes, na ordem dos versículos. Dê a cada parte um título curto e indique os versículos.':ty==='Textual'?'Transforme as palavras-chave em 3 ou 4 pontos, na ordem em que aparecem no versículo.':'Escolha 3 ou 4 pontos que expliquem o tema. Cada ponto precisa de pelo menos um texto bíblico de apoio, lido no seu contexto.',pts:1},
+  desenvolver:{h:'Desenvolva cada ponto',g:'Para cada ponto: explique o que o texto quer dizer, ilustre com algo do dia a dia e aplique à vida de quem vai ouvir. Não precisa escrever tudo: algumas linhas já guiam a pregação.',dev:1},
+  introducao:{h:'Introdução',g:'A introdução prepara o ouvido. Comece com uma pergunta, uma situação real ou uma notícia, ligue ao texto e diga aonde a mensagem vai chegar. Ela fica para o fim do preparo porque é mais fácil introduzir quando você já sabe aonde a mensagem vai chegar.',f:'intro',ta:1},
+  conclusao:{h:'Conclusão e apelo',g:'Retome a ideia central com outras palavras e deixe um desafio claro: o que a pessoa deve crer, decidir ou fazer a partir de hoje.',f:'concl',ta:1,f2:'apelo'},
+  titulo:{h:'Título',g:'Dê um título curto que desperte interesse e seja fiel à ideia central.',f:'title'}
+ };
+ return P[k];
+}
+function wzNew(ty){S.wiz={ty,i:0,base:'',obs:'',ctx:'',words:'',tema:'',ideia:'',pts:[{t:'',ref:'',exp:'',ilu:'',app:''},{t:'',ref:'',exp:'',ilu:'',app:''},{t:'',ref:'',exp:'',ilu:'',app:''}],intro:'',concl:'',apelo:'',title:''};save(false);wzRender()}
+function wzStart(){go('sermoes');editId=null;if(S.wiz&&S.wiz.ty)return wzRender();wzPick()}
+function wzPick(){
+ $('#smTitle').textContent='Montar sermão passo a passo';$('#smTop').innerHTML='<button class="btn" id="wzX">‹ Sermões</button>';$('#wzX').onclick=()=>renderSermons();
+ $('#smBody').innerHTML=`<div class="wz"><p class="guide">O montador faz uma pergunta por vez, com explicação e exemplo. No final, o esboço vai pronto para o editor de sermões, onde você pode ajustar tudo.</p><p class="small" style="font-weight:600">Que tipo de sermão você quer montar?</p>${Object.entries(WZ).map(([k,t])=>`<button class="tcard" data-wt="${k}"><b>${k}</b><span>${esc(t.d)}</span><span>${esc(t.quando)}</span></button>`).join('')}</div>`;
+ document.querySelectorAll('[data-wt]').forEach(b=>b.onclick=()=>wzNew(b.dataset.wt));scrollTo(0,0);
+}
+function wzRender(){
+ const W=S.wiz,T=WZ[W.ty],k=T.steps[W.i],st=wzStep(k,W.ty),ex=WEX[W.ty][k],n=T.steps.length;
+ $('#smTitle').textContent='Sermão '+W.ty.toLowerCase();
+ $('#smTop').innerHTML='<button class="btn" id="wzX">‹ Sermões</button>';$('#wzX').onclick=()=>{editId=null;renderSermons()};
+ const ptLabel=W.ty==='Expositivo'?'Versículos (ex.: v. 11-16)':W.ty==='Textual'?'Palavra ou frase do texto':'Texto bíblico de apoio';
+ let field='';
+ if(st.pts)field=`<div id="wzPts">${W.pts.map((p,i)=>`<div class="wpt"><div class="ph"><b>${i+1}</b><input type="text" data-wp="${i}" data-wk="t" value="${esc(p.t)}" placeholder="Título do ponto"><button class="btn ghost" data-wrm="${i}" aria-label="Remover ponto">✕</button></div><div class="fld" style="margin:8px 0 0"><input type="text" data-wp="${i}" data-wk="ref" value="${esc(p.ref)}" placeholder="${ptLabel}"></div></div>`).join('')}</div><button class="btn" id="wzAdd">+ Adicionar ponto</button>`;
+ else if(st.dev){const P=W.pts.filter(p=>p.t||p.ref);field=P.length?W.pts.map((p,i)=>!(p.t||p.ref)?'':`<div class="wpt"><div class="ph"><b>${i+1}</b><span style="font-weight:600">${esc(p.t||'Ponto '+(i+1))}</span><span class="small muted">${esc(p.ref)}</span></div>${[['exp','Explicação: o que o texto quer dizer?'],['ilu','Ilustração: um exemplo que ajude a entender'],['app','Aplicação: o que isso muda na vida de quem ouve?']].map(([kk,ph])=>`<div class="fld" style="margin:8px 0 0"><textarea data-wp="${i}" data-wk="${kk}" placeholder="${ph}" style="min-height:64px">${esc(p[kk])}</textarea></div>`).join('')}</div>`).join(''):'<p class="muted">Volte um passo e escreva pelo menos um ponto.</p>'}
+ else if(st.ta)field=`<textarea id="wzF" style="min-height:140px">${esc(W[st.f])}</textarea>`+(st.f2?`<div class="fld" style="margin-top:10px"><label for="wzF2">Apelo / desafio final</label><textarea id="wzF2" style="min-height:70px">${esc(W[st.f2])}</textarea></div>`:'');
+ else field=`<input type="text" id="wzF" value="${esc(W[st.f])}" placeholder="${k==='texto'?'Ex.: '+esc(WEX[W.ty].base):''}">`;
+ const r=k==='texto'||k==='palavras'||k==='observar'?parseRef(W.base):null;
+ const txt=r&&BIB?`<div class="basetxt" style="margin-top:10px">${esc(vtext(r.b,r.c,r.v,r.v2).slice(0,2400))}</div>`:'';
+ const exTxt=k==='texto'?WEX[W.ty].base:ex;
+ $('#smBody').innerHTML=`<div class="wz"><p class="step">Passo ${W.i+1} de ${n}</p><div class="bar"><i style="width:${Math.round((W.i+1)/n*100)}%"></i></div>
+ <h2>${esc(st.h)}</h2><p class="guide">${esc(st.g)}</p>
+ ${exTxt?`<details><summary>Ver um exemplo</summary><div class="model">${esc(exTxt)}</div></details>`:''}
+ ${field}<div id="wzTxt">${txt}</div>
+ ${SAMPLE?`<button class="btn" id="wzAI" style="margin-top:12px">Pedir ajuda ao Doulos neste passo</button>`:''}
+ <div class="nav"><button class="btn" id="wzPrev">${W.i?'‹ Voltar':'‹ Trocar tipo'}</button><span style="flex:1"></span><button class="btn ghost" id="wzReset">Recomeçar</button><button class="btn pri" id="wzNext">${W.i===n-1?'Montar o sermão':'Próximo ›'}</button></div></div>`;
+ const F=$('#wzF');if(F)F.oninput=e=>{W[st.f]=e.target.value;save(false);if(k==='texto'){const rr=parseRef(W.base);$('#wzTxt').innerHTML=rr&&BIB?`<div class="basetxt" style="margin-top:10px">${esc(vtext(rr.b,rr.c,rr.v,rr.v2).slice(0,2400))}</div>`:''}};
+ const F2=$('#wzF2');if(F2)F2.oninput=e=>{W[st.f2]=e.target.value;save(false)};
+ document.querySelectorAll('[data-wp]').forEach(el=>el.oninput=()=>{W.pts[+el.dataset.wp][el.dataset.wk]=el.value;save(false)});
+ document.querySelectorAll('[data-wrm]').forEach(b=>b.onclick=()=>{W.pts.splice(+b.dataset.wrm,1);if(!W.pts.length)W.pts.push({t:'',ref:'',exp:'',ilu:'',app:''});save(false);wzRender()});
+ const add=$('#wzAdd');if(add)add.onclick=()=>{W.pts.push({t:'',ref:'',exp:'',ilu:'',app:''});save(false);wzRender()};
+ $('#wzPrev').onclick=()=>{if(W.i){W.i--;save(false);wzRender()}else{S.wiz=null;save(false);wzPick()}scrollTo(0,0)};
+ $('#wzReset').onclick=()=>{if(confirm('Apagar o que foi escrito no montador e começar de novo?')){S.wiz=null;save(false);wzPick()}};
+ $('#wzNext').onclick=()=>{if(W.i<n-1){W.i++;save(false);wzRender();scrollTo(0,0)}else wzFinish()};
+ const ai=$('#wzAI');if(ai)ai.onclick=()=>doulosAsk(wzPrompt(k),`Montador: ${st.h}`);
+}
+function wzPrompt(k){
+ const W=S.wiz,ty=W.ty.toLowerCase(),b=W.base?`@${W.base}`:'(texto ainda não escolhido)';
+ const pts=W.pts.filter(p=>p.t).map((p,i)=>`${i+1}. ${p.t}${p.ref?' ('+p.ref+')':''}`).join('\n')||'(sem pontos ainda)';
+ const base=`Estou montando um sermão ${ty}${W.tema?' sobre o tema "'+W.tema+'"':''}, texto-base ${b}.${W.ideia?' Ideia central: '+W.ideia+'.':''}\n`;
+ return base+({
+  texto:W.ty==='Temático'?`Sugira 5 textos bíblicos que possam servir de texto principal para esse tema, com uma linha explicando cada um.`:`Sugira 5 trechos bíblicos adequados para um sermão ${ty}${W.tema?' sobre esse tema':''}, com uma linha explicando cada um.`,
+  observar:`Ajude-me a observar o texto, sem interpretar ainda: liste personagens, acontecimentos, palavras que se repetem, contrastes e perguntas que o texto levanta.`,
+  contexto:`Explique o contexto: autor, destinatários, época, motivo, e o que vem antes e depois do trecho. Até 250 palavras.`,
+  palavras:`Aponte as palavras-chave do texto, com o sentido no original quando ajudar, e diga por que cada uma é importante.`,
+  tema:`Sugira 5 formas de tornar o tema mais específico e pregável, cada uma com um texto bíblico.`,
+  ideia:`Sugira 3 opções de ideia central, cada uma em uma única frase, fiéis ao texto.`,
+  divisoes:`Sugira divisões (3 ou 4 pontos) para este sermão ${ty}, com título curto e ${W.ty==='Expositivo'?'os versículos de cada parte':W.ty==='Textual'?'a palavra do texto de onde sai cada ponto':'um texto bíblico de apoio para cada ponto'}.`,
+  desenvolver:`Para cada ponto abaixo, sugira em poucas linhas uma explicação, uma ilustração e uma aplicação.\n${pts}`,
+  introducao:`Sugira 3 formas de introduzir este sermão (pergunta, situação real ou fato conhecido), cada uma em até 4 linhas. Pontos:\n${pts}`,
+  conclusao:`Sugira uma conclusão que retome a ideia central e um apelo claro. Pontos:\n${pts}`,
+  titulo:`Sugira 5 títulos curtos e fiéis para este sermão. Pontos:\n${pts}`
+ })[k];
+}
+function wzFinish(){
+ const W=S.wiz;
+ const pts=W.pts.filter(p=>p.t||p.ref||p.exp).map(p=>({t:p.t,ref:p.ref,exp:p.exp,ilu:p.ilu,app:p.app}));
+ const intro=[W.intro,W.ctx&&('Contexto: '+W.ctx),W.obs&&('Observações do texto: '+W.obs),W.words&&('Palavras-chave: '+W.words)].filter(Boolean).join('\n\n');
+ const s=newSermon({title:W.title||(W.tema?W.tema:''),type:W.ty,base:W.base,intro,points:pts.length?pts:undefined});
+ s.theme=W.ideia;s.concl=W.concl;s.apelo=W.apelo;s.ts=Date.now();S.wiz=null;save();editId=s.id;renderSermons();scrollTo(0,0);toast('Sermão montado. Agora é só ajustar.');
+}
+
+/* ---------- meus materiais (PDF, Word, texto) ---------- */
+const MDB={p:null,open(){return this.p||(this.p=new Promise((ok,no)=>{const r=indexedDB.open('hyp-docs',1);r.onupgradeneeded=()=>r.result.createObjectStore('docs',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
+ async tx(mode,fn){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('docs',mode);const st=t.objectStore('docs');const q=fn(st);t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})},
+ all(){return this.tx('readonly',s=>s.getAll())},put(x){return this.tx('readwrite',s=>s.put(x))},del(id){return this.tx('readwrite',s=>s.delete(id))}};
+let MYDOCS=null,myQ='';
+async function loadMy(){try{MYDOCS=(await MDB.all()).sort((a,b)=>b.ts-a.ts)}catch(e){MYDOCS=[]}return MYDOCS}
+function chunkText(t,n=2600){t=t.replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();const out=[];while(t.length>n){let i=t.lastIndexOf('\n',n);if(i<n*.5)i=t.lastIndexOf(' ',n);if(i<1)i=n;out.push(t.slice(0,i).trim());t=t.slice(i).trim()}if(t)out.push(t);return out}
+async function zipEntry(buf,name){const dv=new DataView(buf);let e=buf.byteLength-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('zip');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);for(let i=0;i<n;i++){const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);const fn=new TextDecoder().decode(new Uint8Array(buf,p+46,nl));if(fn===name){const lnl=dv.getUint16(off+26,true),lxl=dv.getUint16(off+28,true);const data=new Uint8Array(buf,off+30+lnl+lxl,csz);if(meth===0)return new TextDecoder().decode(data);const ds=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(ds).text()}p+=46+nl+xl+cl}throw new Error('sem '+name)}
+const xmlText=x=>x.replace(/<w:tab\/>/g,'\t').replace(/<w:br[^>]*\/>/g,'\n').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+async function docxText(buf){const x=await zipEntry(buf,'word/document.xml');return x.split(/<\/w:p>/).map(xmlText).join('\n')}
+let pdfLib=null;
+function loadPdfJs(){return pdfLib||(pdfLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{try{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(window.pdfjsLib)}catch(e){no(e)}};s.onerror=()=>{pdfLib=null;no(new Error('pdfjs'))};document.head.appendChild(s)}))}
+async function pdfPages(buf,prog){const L=await loadPdfJs();const doc=await L.getDocument({data:buf}).promise;const out=[];for(let i=1;i<=doc.numPages;i++){const c=await doc.getPage(i).then(p=>p.getTextContent());out.push(c.items.map(it=>it.str+(it.hasEOL?'\n':' ')).join('').replace(/[ \t]+\n/g,'\n').trim());prog&&prog(i,doc.numPages)}return out}
+async function addMyFiles(files){
+ const st=$('#myStatus');
+ for(const f of files){
+  const ext=(f.name.split('.').pop()||'').toLowerCase();
+  if(f.size>80*1048576){toast(f.name+': arquivo grande demais (máx. 80 MB)');continue}
+  try{
+   st.textContent='Lendo '+f.name+'…';let pages,kind;
+   if(ext==='pdf'){kind='PDF';pages=await pdfPages(await f.arrayBuffer(),(i,n)=>{st.textContent=`Lendo ${f.name}: página ${i} de ${n}`})}
+   else if(ext==='docx'){kind='Word';pages=chunkText(await docxText(await f.arrayBuffer()))}
+   else if(['txt','md','text'].includes(ext)){kind='Texto';pages=chunkText(await f.text())}
+   else if(ext==='doc'){toast('Arquivos .doc antigos não são lidos. No Word, use “Salvar como” .docx ou PDF.');continue}
+   else{toast(f.name+': formato não aceito');continue}
+   const chars=pages.reduce((a,p)=>a+p.length,0);
+   if(chars<40){toast(f.name+': não encontrei texto. Se for PDF escaneado (foto), ele não pode ser pesquisado.');continue}
+   await MDB.put({id:uid(),name:f.name,kind,size:f.size,ts:Date.now(),pages});toast(f.name+' adicionado');
+  }catch(e){toast(ext==='pdf'&&String(e.message)==='pdfjs'?'Não foi possível carregar o leitor de PDF. Verifique a conexão.':'Não foi possível ler '+f.name)}
+ }
+ st.textContent='';await loadMy();stMy();
+}
+function hiRx(q){const w=norm(q).split(/\s+/).filter(x=>x.length>1);return w.length?w:null}
+function findHits(q,max=60){
+ const words=hiRx(q);if(!words||!MYDOCS)return[];const out=[];
+ for(const d of MYDOCS)d.pages.forEach((p,pi)=>{const np=norm(p);if(!words.every(w=>np.includes(w)))return;let i=np.indexOf(words[0]);let n=0;while(i>=0&&n<3&&out.length<max){out.push({d,pi,i});n++;i=np.indexOf(words[0],i+400)}});
+ return out;
+}
+function snip(p,i,len=260){const a=Math.max(0,i-90);let s=p.slice(a,a+len);return (a?'…':'')+s+(a+len<p.length?'…':'')}
+function markIn(text,q){const words=hiRx(q);let h=esc(text);if(!words)return h;const nt=norm(text);const marks=[];words.forEach(w=>{let i=nt.indexOf(w);while(i>=0){marks.push([i,i+w.length]);i=nt.indexOf(w,i+w.length)}});if(!marks.length)return h;marks.sort((a,b)=>a[0]-b[0]);let out='',last=0;for(const[s,e]of marks){if(s<last)continue;out+=esc(text.slice(last,s))+'<mark>'+esc(text.slice(s,e))+'</mark>';last=e}return out+esc(text.slice(last))}
+async function stMy(){
+ if(!MYDOCS)await loadMy();
+ const tot=MYDOCS.reduce((a,d)=>a+d.size,0);
+ $('#stBody').innerHTML=`<h2 style="font-size:30px;margin-bottom:6px">Meus materiais</h2><p class="muted" style="margin-top:0">Guarde aqui seus esboços, apostilas e livros em PDF ou Word e pesquise dentro de todos eles na hora de preparar a pregação.</p>
+ <div class="flt"><label class="btn pri upl">+ Adicionar PDF ou Word<input type="file" id="myIn" accept=".pdf,.docx,.txt,.md" multiple></label><span id="myStatus" class="small muted" style="align-self:center"></span></div>
+ <p class="small muted">Os arquivos ficam guardados só neste aparelho e neste navegador: não vão para a internet nem para outras pessoas. Em outro aparelho, adicione de novo.</p>
+ ${MYDOCS.length?`<input type="search" id="myQ" placeholder="Pesquisar nos meus materiais: graça, Abraão, família…" value="${esc(myQ)}"><div id="myRes" style="margin-top:10px"></div>`:''}
+ <h3 style="margin-top:22px">Arquivos (${MYDOCS.length})${MYDOCS.length?` <span class="small muted" style="font-weight:400">· ${(tot/1048576).toLocaleString('pt-BR',{maximumFractionDigits:1})} MB</span>`:''}</h3>
+ ${MYDOCS.length?MYDOCS.map(d=>`<div class="mydoc"><span class="tt"><b>${esc(d.name)}</b><span>${d.kind} · ${d.pages.length} ${d.kind==='PDF'?(d.pages.length>1?'páginas':'página'):(d.pages.length>1?'partes':'parte')} · ${new Date(d.ts).toLocaleDateString('pt-BR')}</span></span><button class="btn" data-myo="${d.id}">Abrir</button><button class="btn ghost" data-myd="${d.id}" aria-label="Remover ${esc(d.name)}">✕</button></div>`).join(''):'<p class="empty">Nenhum material ainda. Toque em “Adicionar PDF ou Word”.</p>'}`;
+ $('#myIn').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)addMyFiles(f)};
+ document.querySelectorAll('[data-myo]').forEach(b=>b.onclick=()=>openMyDoc(MYDOCS.find(d=>d.id===b.dataset.myo),0,''));
+ document.querySelectorAll('[data-myd]').forEach(b=>b.onclick=async()=>{const d=MYDOCS.find(x=>x.id===b.dataset.myd);if(!confirm('Remover “'+d.name+'” dos seus materiais?'))return;await MDB.del(d.id);await loadMy();stMy()});
+ const q=$('#myQ');if(q){let tm;const draw=()=>{const H=findHits(myQ);const R=$('#myRes');if(!hiRx(myQ)){R.innerHTML='';return}
+  R.innerHTML=(H.length?`<p class="small muted">${H.length>=60?'Mais de 60':H.length} trechos encontrados</p>`:'<p class="muted">Nada encontrado nos seus materiais.</p>')+(H.length&&SAMPLE?`<button class="btn" id="myAI" style="margin-bottom:10px">Perguntar ao Doulos com base nestes trechos</button>`:'')+H.map((h,k)=>`<button class="sr hit" data-myh="${k}"><b>${esc(h.d.name)} · ${h.d.kind==='PDF'?'pág.':'parte'} ${h.pi+1}</b><span>${markIn(snip(h.d.pages[h.pi],h.i),myQ)}</span></button>`).join('');
+  document.querySelectorAll('[data-myh]').forEach(b=>b.onclick=()=>{const h=H[+b.dataset.myh];openMyDoc(h.d,h.pi,myQ)});
+  const ai=$('#myAI');if(ai)ai.onclick=()=>{let ctx='',n=0;for(const h of H){const s=snip(h.d.pages[h.pi],h.i,900);if(ctx.length+s.length>9000)break;ctx+=`\n\n[${h.d.name}, ${h.d.kind==='PDF'?'pág.':'parte'} ${h.pi+1}]\n${s}`;n++}doulosAsk(`Pesquisei "${myQ}" nos meus materiais de estudo. Com base nestes ${n} trechos, faça um resumo organizado do que eles ensinam sobre o assunto, indique de qual material vem cada ideia e sugira como usar isso numa pregação. Confira tudo com a Bíblia e aponte se algum trecho precisar de cuidado.${ctx}`,`Meus materiais: ${myQ}`)}};
+  q.oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{myQ=e.target.value;draw()},250)};draw()}
+}
+function openMyDoc(d,pi,q){
+ if(!d)return;const n=d.pages.length;pi=Math.max(0,Math.min(n-1,pi));
+ openSheet(`<p class="small" style="color:var(--wine);font-weight:600;margin:0">${esc(d.kind)} · ${d.kind==='PDF'?'página':'parte'} ${pi+1} de ${n}</p><h3>${esc(d.name)}</h3>
+ <div class="flt"><button class="btn" id="mdPrev" ${pi?'':'disabled'}>‹ Anterior</button><button class="btn" id="mdNext" ${pi<n-1?'':'disabled'}>Próxima ›</button><button class="btn" id="mdUse">Levar ao sermão</button><button class="btn" id="mdCopy">Copiar</button></div>
+ <p class="small muted" style="margin:0 0 8px">Para levar só um trecho ao sermão, selecione-o antes de tocar em “Levar ao sermão”.</p>
+ <div class="pgtxt">${markIn(d.pages[pi],q)}</div>`);
+ $('#mdPrev').onclick=()=>openMyDoc(d,pi-1,q);$('#mdNext').onclick=()=>openMyDoc(d,pi+1,q);
+ const sel=()=>{const s=String(getSelection()||'').trim();return s||d.pages[pi]};
+ $('#mdCopy').onclick=()=>copyText(sel());
+ $('#mdUse').onclick=()=>{const t=sel().slice(0,4000);pickSermonFor(null,{t:'',exp:t+`\n(${d.name}, ${d.kind==='PDF'?'pág.':'parte'} ${pi+1})`})};
+ const m=$('.pgtxt mark');if(m)setTimeout(()=>m.scrollIntoView({block:'center'}),60);
+}
+
 /* ---------- carregamento ---------- */
 async function getJSON(url,prog){
- const r=await fetch(url);if(!r.ok)throw new Error(r.status);
+ const r=await fetch(/^https?:/.test(url)?url:((window.HYP_CFG&&HYP_CFG.dados)||'')+url);if(!r.ok)throw new Error(r.status);
  if(!prog||!r.body)return r.json();
  const rd=r.body.getReader();const parts=[];let n=0;
  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;prog(n)}
