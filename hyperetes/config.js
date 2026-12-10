@@ -9,7 +9,8 @@ window.HYP_CFG = {
     appId: "1:122354245621:web:74e1951c5ad9166a540abc"
   },
   servidor: "https://hyperetes.informaticadinamus.workers.dev", // endereço do Worker da Cloudflare (Doulos e Eduzz)
-  checkout: "https://COLE-AQUI-O-LINK-DE-VENDA-DA-EDUZZ",  // onde a pessoa assina
+  checkout: "https://chk.eduzz.com/60E21OJBW3",        // link de venda do plano mensal (Eduzz)
+  checkoutAnual: "https://chk.eduzz.com/E9OGQXKQWB",   // link de venda do plano anual (Eduzz)
   suporte: "https://wa.me/5574999718952",                   // seu WhatsApp de suporte
   dados: "https://diogowm-glitch.github.io/hyperetes/"     // de onde vêm a Bíblia e os dados de estudo (arquivos grandes ficam no GitHub)
 };

@@ -59,7 +59,7 @@
       <p class="msg err" id="gx" hidden></p>
       <button class="btn pri" type="submit">${modo === 'criar' ? 'Criar minha conta' : 'Entrar'}</button></form>
       <div class="row" style="margin-top:8px"><button class="lk" id="gm">${modo === 'criar' ? 'Já tenho conta: entrar' : 'Primeiro acesso: criar conta'}</button><button class="lk" id="gp">Esqueci a senha</button></div>
-      <p class="small muted" style="margin-top:18px">Ainda não é assinante? <a href="${esc(CFG.checkout)}" target="_blank" rel="noopener">Assine o Hypērétēs</a> · <a href="${esc(CFG.suporte)}" target="_blank" rel="noopener">Suporte</a></p>`);
+      <p class="small muted" style="margin-top:18px">Ainda não é assinante? Assine: <a href="${esc(CFG.checkout)}" target="_blank" rel="noopener">mensal R$ 30</a> ou <a href="${esc(CFG.checkoutAnual||CFG.checkout)}" target="_blank" rel="noopener">anual R$ 300</a> · <a href="${esc(CFG.suporte)}" target="_blank" rel="noopener">Suporte</a></p>`);
     const err = m => { const x = g.querySelector('#gx'); x.textContent = m; x.hidden = false; };
     g.querySelector('#gm').onclick = () => telaLogin(modo === 'criar' ? 'entrar' : 'criar');
     g.querySelector('#gp').onclick = async () => { const e = g.querySelector('#ge').value.trim(); if (!e) return err('Digite seu e-mail acima e toque de novo em "Esqueci a senha".'); try { await firebase.auth().sendPasswordResetEmail(e); telaLogin('entrar', 'Enviamos um e-mail para você criar uma nova senha. Confira também o spam.'); } catch (x) { err(traduz(x)); } };
@@ -81,7 +81,7 @@
   function alertar(m) { const g = document.getElementById('gate'); const p = document.createElement('p'); p.className = 'msg'; p.textContent = m; g.querySelector('.gb').appendChild(p); }
   function telaSemAssinatura(u, motivo) {
     tela(`<p class="msg">${motivo}</p><p>Conta: <b>${esc(u.email)}</b></p>
-      <div class="row" style="margin-top:12px"><a class="btn pri" href="${esc(CFG.checkout)}" target="_blank" rel="noopener">Assinar agora</a><button class="btn" id="gt">Já assinei: tentar de novo</button></div>
+      <div class="row" style="margin-top:12px"><a class="btn pri" href="${esc(CFG.checkout)}" target="_blank" rel="noopener">Assinar mensal (R$ 30)</a><a class="btn" href="${esc(CFG.checkoutAnual||CFG.checkout)}" target="_blank" rel="noopener">Assinar anual (R$ 300)</a><button class="btn" id="gt">Já assinei: tentar de novo</button></div>
       <p class="small muted" style="margin-top:12px">Use na compra o mesmo e-mail desta conta. A liberação costuma levar poucos minutos depois do pagamento aprovado. Dúvidas? <a href="${esc(CFG.suporte)}" target="_blank" rel="noopener">Fale com o suporte</a>.</p><button class="lk" id="gs3">Entrar com outra conta</button>`);
     document.getElementById('gt').onclick = () => entrar(u);
     document.getElementById('gs3').onclick = () => firebase.auth().signOut();
