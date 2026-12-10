@@ -10,5 +10,5 @@ window.HYP_CFG = {
   },
   servidor: "https://hyperetes.informaticadinamus.workers.dev", // endereço do Worker da Cloudflare (Doulos e Eduzz)
   checkout: "https://COLE-AQUI-O-LINK-DE-VENDA-DA-EDUZZ",  // onde a pessoa assina
-  suporte: "https://wa.me/55DDDNUMERO"                    // seu WhatsApp de suporte (troque pelo seu número)
+  suporte: "https://wa.me/5574999718952"                    // seu WhatsApp de suporte (troque pelo seu número)
 };
