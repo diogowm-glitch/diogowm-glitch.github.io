@@ -54,7 +54,7 @@
 
   function telaLogin(modo = 'entrar', aviso = '') {
     const g = tela(`${aviso ? `<p class="msg">${aviso}</p>` : ''}
-      <form id="gf"><label for="ge">E-mail</label><input id="ge" type="email" autocomplete="email" required placeholder="o mesmo e-mail da compra">
+      <form id="gf">${modo === 'criar' ? '<label for="gn">Seu nome</label><input id="gn" type="text" autocomplete="name" maxlength="60" placeholder="como você quer ser chamado">' : ''}<label for="ge">E-mail</label><input id="ge" type="email" autocomplete="email" required placeholder="o mesmo e-mail da compra">
       <label for="gs">Senha</label><input id="gs" type="password" autocomplete="${modo === 'criar' ? 'new-password' : 'current-password'}" required minlength="6">
       <p class="msg err" id="gx" hidden></p>
       <button class="btn pri" type="submit">${modo === 'criar' ? 'Criar minha conta' : 'Entrar'}</button></form>
@@ -66,7 +66,7 @@
     g.querySelector('#gf').onsubmit = async ev => {
       ev.preventDefault(); const e = g.querySelector('#ge').value.trim(), s = g.querySelector('#gs').value;
       try {
-        if (modo === 'criar') { const c = await firebase.auth().createUserWithEmailAndPassword(e, s); await c.user.sendEmailVerification(); }
+        if (modo === 'criar') { const c = await firebase.auth().createUserWithEmailAndPassword(e, s); const n = (g.querySelector('#gn')?.value || '').trim(); if (n) { try { await c.user.updateProfile({ displayName: n }); } catch (x) {} } await c.user.sendEmailVerification(); }
         else await firebase.auth().signInWithEmailAndPassword(e, s);
       } catch (x) { err(traduz(x)); }
     };
@@ -97,17 +97,19 @@
       if (!a) return telaSemAssinatura(u, 'Não encontramos uma assinatura para este e-mail.');
       if (a.status !== 'ativa' || !val || val < new Date()) return telaSemAssinatura(u, 'Sua assinatura não está ativa. Renove para continuar usando o Hypērétēs.');
       try { localStorage.setItem('hyp-ok', JSON.stringify({ e: u.email, ate: Date.now() + 3 * 864e5 })); } catch (e) {}
-      liberar(u);
+      liberar(u, a);
     } catch (e) {
       // sem internet: deixa entrar por até 3 dias desde a última conferência
       try { const c = JSON.parse(localStorage.getItem('hyp-ok') || 'null'); if (c && c.e === u.email && c.ate > Date.now()) return liberar(u); } catch (x) {}
       telaSemAssinatura(u, 'Não foi possível conferir sua assinatura agora. Verifique a internet e tente de novo.');
     }
   }
-  function liberar(u) {
+  function liberar(u, a) {
     fbUser = u; const g = document.getElementById('gate'); if (g) g.remove();
     prontoRes();
     window.HYP_EMAIL = u.email;
+    window.HYP_NOME = (a && a.nome) || u.displayName || '';
+    try { dispatchEvent(new Event('hyp-user')); } catch (e) {}
     window.hypSair = () => firebase.auth().signOut().then(() => location.reload());
   }
 
