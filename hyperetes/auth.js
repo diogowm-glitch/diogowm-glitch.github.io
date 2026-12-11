@@ -57,7 +57,7 @@
       <form id="gf">${modo === 'criar' ? '<label for="gn">Seu nome</label><input id="gn" type="text" autocomplete="name" maxlength="60" placeholder="como você quer ser chamado">' : ''}<label for="ge">E-mail</label><input id="ge" type="email" autocomplete="email" required placeholder="o mesmo e-mail da compra">
       <label for="gs">Senha</label><input id="gs" type="password" autocomplete="${modo === 'criar' ? 'new-password' : 'current-password'}" required minlength="6">
       <p class="msg err" id="gx" hidden></p>
-      <button class="btn pri" type="submit">${modo === 'criar' ? 'Criar minha conta' : 'Entrar'}</button></form>
+      ${modo === 'criar' ? '<p class="small muted" style="margin:6px 0 10px">Ao criar a conta, você concorda com os <a href="../termos/" target="_blank" rel="noopener">Termos de uso</a> e a <a href="../privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</p>' : ''}<button class="btn pri" type="submit">${modo === 'criar' ? 'Criar minha conta' : 'Entrar'}</button></form>
       <div class="row" style="margin-top:8px"><button class="lk" id="gm">${modo === 'criar' ? 'Já tenho conta: entrar' : 'Primeiro acesso: criar conta'}</button><button class="lk" id="gp">Esqueci a senha</button></div>
       <p class="small muted" style="margin-top:18px">Ainda não é assinante? Assine: <a href="${esc(CFG.checkout)}" target="_blank" rel="noopener">mensal R$ 30</a> ou <a href="${esc(CFG.checkoutAnual||CFG.checkout)}" target="_blank" rel="noopener">anual R$ 300</a> · <a href="${esc(CFG.suporte)}" target="_blank" rel="noopener">Suporte</a></p>`);
     const err = m => { const x = g.querySelector('#gx'); x.textContent = m; x.hidden = false; };
