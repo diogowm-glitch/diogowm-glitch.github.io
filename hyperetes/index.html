@@ -188,6 +188,7 @@ mark{background:var(--hl1);color:inherit;padding:0 1px}
  </div>
  <div class="reader">
   <div class="ch-head"><div class="bk" id="rdTest"></div><h1 id="rdTitle">Carregando a Bíblia…</h1></div>
+  <button class="chip" id="cxTop" hidden style="margin:0 0 10px"></button>
   <div class="ch-tools">
    <button class="btn" id="btnVer" aria-label="Trocar tradução">Bíblia Livre</button>
    <button class="btn" id="btnCm" hidden>Comentário</button>
@@ -197,6 +198,7 @@ mark{background:var(--hl1);color:inherit;padding:0 1px}
   </div>
   <div class="txt" id="rdText"><p class="muted">Baixando o texto bíblico (cerca de 4 MB, só na primeira vez)… <span id="dlProg"></span></p></div>
   <div class="conx-strip" id="rdConx" hidden></div>
+  <style>.cxm{border:0;background:var(--wine2);color:var(--wine);border-radius:8px;font-size:12px;line-height:1;padding:3px 5px;margin:0 3px 0 1px;vertical-align:2px;cursor:pointer}</style>
   <div class="ch-nav"><button class="btn" id="prevCh">‹ Anterior</button><button class="btn pri" id="markRead" hidden>✓ Li hoje</button><button class="btn" id="nextCh">Próximo ›</button></div>
   <p class="small muted" style="margin-top:28px">Texto: Bíblia Livre (Diego Santos e colaboradores), licença Creative Commons Atribuição 3.0 Brasil.</p>
  </div>
@@ -214,6 +216,7 @@ mark{background:var(--hl1);color:inherit;padding:0 1px}
   <button class="btn" id="vbX">Ligações</button>
   <button class="btn" id="vbO">Original</button>
   <button class="btn" id="vbCmp">Comparar</button>
+  <button class="btn" id="vbCx" hidden>Conexões</button>
   <button class="btn ai-only" id="vbAI" hidden>Doulos</button>
   <button class="btn ghost" id="vbClose" aria-label="Fechar">✕</button>
  </div>
@@ -431,7 +434,7 @@ $('#fsMinus').onclick=()=>setFs(-1);$('#fsPlus').onclick=()=>setFs(1);setFs(0);
 $('#rdText').onclick=e=>{const s=e.target.closest('.v');if(!s)return;document.querySelectorAll('.v.sel').forEach(x=>x.classList.remove('sel'));if(selV===+s.dataset.v){selV=null;hideVbar();return}selV=+s.dataset.v;s.classList.add('sel');showVbar()};
 function vk(){return `${cur.b}.${cur.c}.${selV}`}
 function vtext(b,c,v,v2){if(!BIB)return'';const ch=BIB[b]&&BIB[b][c-1];if(!ch)return'';if(!v)return ch.map((t,i)=>`${i+1} ${t}`).join(' ');const out=[];for(let i=v;i<=Math.max(v,v2||v);i++)if(ch[i-1])out.push((v2>v?i+' ':'')+ch[i-1]);return out.join(' ')}
-function showVbar(){$('#vbRef').textContent=BOOKS[cur.b][1]+' '+cur.c+':'+selV;$('#vbFav').textContent=S.fav[vk()]?'★':'☆';$('#vbar').classList.add('on')}
+function showVbar(){const cx=$('#vbCx');if(cx){const n=(CX_V[cur.b+'.'+cur.c+'.'+selV]||new Set()).size;cx.hidden=!n;cx.textContent='Conexões ('+n+')';cx.onclick=()=>showCxVerse(cur.b,cur.c,selV)}$('#vbRef').textContent=BOOKS[cur.b][1]+' '+cur.c+':'+selV;$('#vbFav').textContent=S.fav[vk()]?'★':'☆';$('#vbar').classList.add('on')}
 function hideVbar(){$('#vbar').classList.remove('on');document.querySelectorAll('.v.sel').forEach(x=>x.classList.remove('sel'));selV=null}
 $('#vbClose').onclick=hideVbar;
 document.querySelectorAll('#vbar .sw').forEach(b=>b.onclick=()=>{const k=vk(),h=+b.dataset.h;if(h)S.hl[k]=h;else delete S.hl[k];save();const el=document.getElementById('v'+selV);el.className='v sel'+(h?' h'+h:'')});
@@ -478,7 +481,7 @@ $('#btnSearch').onclick=()=>{
 
 /* ---------- Conexões ---------- */
 let CX_IDX=null;
-function buildCxIdx(){CX_IDX={};CONX.forEach((x,i)=>{[x[3],x[4]].forEach(s=>{const seg=splitRefText(s)[0];let ctx=null;seg.split(/\+|,(?=\s*\d?\s?[A-ZÁÊÉÍÓÚ])/).forEach(p=>{const r=parseRef(p,ctx);if(r){ctx=r.b;(CX_IDX[r.b+'.'+r.c]=CX_IDX[r.b+'.'+r.c]||new Set()).add(i)}})})})}
+let CX_V={};function buildCxIdx(){CX_IDX={};CX_V={};CONX.forEach((x,i)=>{[x[3],x[4]].forEach(s=>{const seg=splitRefText(s)[0];let ctx=null;seg.split(/\+|,(?=\s*\d?\s?[A-ZÁÊÉÍÓÚ])/).forEach(p=>{const r=parseRef(p,ctx);if(r){ctx=r.b;(CX_IDX[r.b+'.'+r.c]=CX_IDX[r.b+'.'+r.c]||new Set()).add(i);const v1=r.v||1,v2=r.v?Math.max(r.v,r.v2||r.v):(BIB&&BIB[r.b]&&BIB[r.b][r.c-1]?BIB[r.b][r.c-1].length:1);for(let v=v1;v<=v2;v++)(CX_V[r.b+'.'+r.c+'.'+v]=CX_V[r.b+'.'+r.c+'.'+v]||new Set()).add(i)}})})})}
 function cxCard(x,i){
  const [o,ot]=splitRefText(x[3]),[f,ft]=splitRefText(x[4]);
  const nt=x[0]>39;
@@ -486,14 +489,18 @@ function cxCard(x,i){
  <div class="pair"><div><small>${nt?'TEXTO DO LIVRO':'ORIGEM · ANTIGO TESTAMENTO'}</small>${linkRefs(o)}${ot?' — '+esc(ot):''}</div><div><small>${nt?'CONEXÃO':'CUMPRIMENTO · NOVO TESTAMENTO'}</small>${linkRefs(f)}${ft?' — '+esc(ft):''}</div></div>
  <div class="act"><button class="btn" data-cx2s="${i}">Usar no sermão</button></div></article>`;
 }
+function showCxVerse(b,c,v){const ids=[...(CX_V[b+'.'+c+'.'+v]||[])];if(!ids.length)return;openSheet(`<p class="small" style="color:var(--wine);font-weight:600;margin:0">Conexões bíblicas</p><h3>${esc(BOOKS[b][0])} ${c}:${v}</h3><p style="font-family:var(--serif)">${esc(vtext(b,c,v))}</p>`+ids.map(i=>cxCard(CONX[i],i)).join(''))}
 function renderChConx(b,c){
  const el=$('#rdConx');
  if(!CONX){el.hidden=true;return}
  if(!CX_IDX)buildCxIdx();
  const ids=[...(CX_IDX[b+'.'+c]||[])];
+ const top0=$('#cxTop');if(top0)top0.hidden=true;
  if(!ids.length){el.hidden=true;return}
  el.hidden=false;
  el.innerHTML=`<h3>Conexões bíblicas neste capítulo (${ids.length})</h3>`+ids.map(i=>cxCard(CONX[i],i)).join('');
+ document.querySelectorAll('#rdText .v').forEach(sp=>{const k=b+'.'+c+'.'+sp.dataset.v;if(CX_V[k]&&!sp.querySelector('.cxm')){const m=document.createElement('button');m.className='cxm';m.type='button';m.title='Conexões bíblicas';m.textContent='⇄';m.onclick=ev=>{ev.stopPropagation();showCxVerse(b,c,+sp.dataset.v)};sp.insertBefore(m,sp.firstChild.nextSibling)}});
+ const top=$('#cxTop');if(top){top.hidden=false;top.textContent='⇄ '+ids.length+' conexões neste capítulo';top.onclick=()=>el.scrollIntoView({behavior:'smooth'})}
 }
 document.addEventListener('click',e=>{
  const s=e.target.closest('[data-cx2s]');if(s){const x=CONX[+s.dataset.cx2s];const r=parseRef(splitRefText(x[3])[0]);pickSermonFor(r||null,{t:x[2],exp:x[3]+'\n'+x[4]})}
