@@ -500,14 +500,14 @@ document.addEventListener('click',e=>{
 
 /* ---------- Estudos ---------- */
 function studyTabs(){
- const t=[];if(CONX)t.push(['conexoes','Conexões bíblicas']);if(DISC)t.push(['devocional','Discipulado']);if(PLATES)t.push(['pranchas','Pranchas ilustradas']);t.push(['pregacao','Como pregar']);t.push(['meus','Meus materiais']);if(MODELS)t.push(['modelos','Sermões-modelo']);if(LIB)t.push(['biblioteca','Biblioteca de esboços']);
+ const t=[];if(EST)t.push(['hyp','Estudos Hypērétēs']);if(CONX)t.push(['conexoes','Conexões bíblicas']);if(DISC)t.push(['devocional','Discipulado']);if(PLATES)t.push(['pranchas','Pranchas ilustradas']);t.push(['pregacao','Como pregar']);t.push(['meus','Meus materiais']);if(MODELS)t.push(['modelos','Sermões-modelo']);if(LIB)t.push(['biblioteca','Biblioteca de esboços']);
  return t;
 }
 function renderStudies(){
  const t=studyTabs();if(!t.some(x=>x[0]===S.stab))S.stab=t[0][0];
  $('#stTabs').innerHTML=t.map(([k,n])=>`<button class="chip" aria-pressed="${k===S.stab}" data-st="${k}">${n}</button>`).join('');
  document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{S.stab=b.dataset.st;save();renderStudies()});
- ({conexoes:stConx,devocional:stDevo,pranchas:stPlates,pregacao:stPreach,modelos:stModels,biblioteca:stLib,meus:stMy})[S.stab]();
+ ({hyp:stHyp,conexoes:stConx,devocional:stDevo,pranchas:stPlates,pregacao:stPreach,modelos:stModels,biblioteca:stLib,meus:stMy})[S.stab]();
 }
 let cxF={b:'',k:'',q:'',n:40};
 function stConx(){
@@ -917,7 +917,7 @@ $('#dIn').oninput=e=>{e.target.style.height='auto';e.target.style.height=Math.mi
 $('#dNew').onclick=()=>{chatId=null;renderDoulos()};
 $('#dHist').onclick=()=>openSheet(`<h3>Conversas com o Doulos</h3>${S.chats.length?S.chats.map(c=>`<button class="sr" data-chat="${c.id}"><b>${ago(c.ts)}</b><span>${esc(c.title)}</span></button>`).join(''):'<p class="muted">Nenhuma conversa ainda.</p>'}`)||document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{chatId=b.dataset.chat;closeSheet();renderDoulos()});
 /* ---------- sincronização (conta do Claude) ---------- */
-const CORE=['notes','hl','fav','devo','pray','name','theme','fs','last','recent','chats','rem','plan'];
+const CORE=['notes','hl','fav','devo','pray','name','theme','fs','last','recent','chats','rem','plan','est','ver'];
 function queuePush(){if(!DB)return;clearTimeout(pushT);pushT=setTimeout(()=>{pushQ=pushQ.then(pushNow).catch(()=>{syncState='Erro ao enviar. Tentaremos de novo.'})},1500)}
 async function pushNow(){
  if(!DB)return;
@@ -1157,6 +1157,37 @@ function openMyDoc(d,pi,q){
  const m=$('.pgtxt mark');if(m)setTimeout(()=>m.scrollIntoView({block:'center'}),60);
 }
 
+/* ---------- Estudos Hypērétēs (conteúdo próprio) ---------- */
+let EST=null,estF='';
+function stHyp(){
+ if(S.estAt&&EST.itens.some(x=>x.id===S.estAt))return estPage(S.estAt);
+ S.est=S.est||{};const cats=EST.cats;if(!estF)estF=cats[0][0];
+ const L=EST.itens.filter(x=>x.cat===estF),feitos=L.filter(x=>S.est[x.id]).length;
+ $('#stBody').innerHTML=`<h2 style="font-size:30px;margin-bottom:6px">Estudos Hypērétēs</h2><p class="muted" style="margin-top:0">Estudos escritos para o Hypērétēs: temas, personagens, livros e trilhas. Leia, responda as perguntas e ore.</p>
+ <div class="flt">${cats.map(([k,n])=>`<button class="chip" aria-pressed="${k===estF}" data-ec="${k}">${n}</button>`).join('')}</div>
+ <p class="small muted">${feitos} de ${L.length} concluídos</p>
+ <div>${L.map(x=>`<button class="sr" data-est="${x.id}"><b>${S.est[x.id]?'✓ ':''}${esc(x.t)}</b><span>${esc(x.sub)} · ${esc(x.ref)} · ${x.mins} min</span></button>`).join('')}</div>`;
+ document.querySelectorAll('[data-ec]').forEach(b=>b.onclick=()=>{estF=b.dataset.ec;stHyp()});
+ document.querySelectorAll('[data-est]').forEach(b=>b.onclick=()=>{S.estAt=b.dataset.est;save(false);stHyp();window.scrollTo(0,0)});
+}
+function estPage(id){
+ S.est=S.est||{};const x=EST.itens.find(i=>i.id===id),irm=EST.itens.filter(i=>i.cat===x.cat),k=irm.indexOf(x),nx=irm[k+1];
+ const cn=(EST.cats.find(c=>c[0]===x.cat)||['',''])[1],r=parseRef(x.ref);
+ const P=t=>`<p style="font-family:var(--serif);line-height:1.65">${linkifyBible(esc(t))}</p>`;
+ $('#stBody').innerHTML=`<div class="dvp"><button class="btn ghost" id="esBack">‹ Estudos Hypērétēs</button>
+ <p class="small" style="color:var(--wine);font-weight:600;margin:14px 0 0">${esc(cn)}${x.cat==='trilha'?'':' · '+x.mins+' min'}</p><h2>${esc(x.t)}</h2>
+ <p style="margin:0 0 6px">Texto-base: ${r?`<button class="ref" data-ref="${r.b}.${r.c}.${r.v}.${r.v2}" style="font-size:17px">${esc(x.ref)}</button>`:esc(x.ref)}</p>
+ ${P(x.intro)}
+ ${x.secs.map(([h,t])=>`<h4 style="margin:22px 0 4px;color:var(--wine)">${esc(h)}</h4>${P(t)}`).join('')}
+ ${x.perg.length?`<div class="box"><h4>PARA PENSAR E CONVERSAR</h4><ol style="margin:0;padding-left:20px">${x.perg.map(q=>`<li style="margin:6px 0">${esc(q)}</li>`).join('')}</ol></div>`:''}
+ ${x.ora?`<div class="box"><h4>ORAÇÃO</h4><p style="margin:0;font-family:var(--serif)">${esc(x.ora)}</p></div>`:''}
+ <div class="flt" style="margin-top:16px"><button class="btn${S.est[id]?'':' pri'}" id="esDone">${S.est[id]?'✓ Concluído':'Marcar como concluído'}</button><button class="btn ai-only" id="esAI"${SAMPLE?'':' hidden'}>Aprofundar com o Doulos</button>${nx?`<button class="btn" id="esNext">Próximo ›</button>`:''}</div></div>`;
+ $('#esBack').onclick=()=>{S.estAt=null;save(false);stHyp();window.scrollTo(0,0)};
+ $('#esDone').onclick=()=>{if(S.est[id])delete S.est[id];else{S.est[id]=Date.now();toast('Estudo concluído')}save();estPage(id)};
+ if(nx)$('#esNext').onclick=()=>{S.estAt=nx.id;save(false);estPage(nx.id);window.scrollTo(0,0)};
+ $('#esAI').onclick=()=>doulosAsk(`Quero aprofundar o estudo "${x.t}" (texto-base: ${x.ref}). Explique o texto-base no seu contexto, mostre 3 ligações com outros textos da Bíblia e sugira uma aplicação prática para hoje.`,x.t);
+}
+
 /* ---------- tutorial ---------- */
 const COM=!!(window.HYP_CFG&&window.HYP_CFG.firebase);
 const TUT=[
@@ -1196,7 +1227,7 @@ const opt=u=>getJSON(u).catch(()=>null);
  try{let n1=0;BIB=(await getJSON('data/biblia-1.json',n=>{n1=n;$('#dlProg').textContent=(n/1048576).toFixed(1)+' MB'})).concat(await getJSON('data/biblia-2.json',n=>{$('#dlProg').textContent=((n1+n)/1048576).toFixed(1)+' MB'}))}
  catch(e){$('#rdText').innerHTML='<p>Não foi possível carregar o texto bíblico. Verifique a conexão e recarregue a página.</p>';return}
  BIB0=BIB;await initVer();fillCh();openCh(cur.b,cur.c);
- [CONX,DISC,MODELS,PLATES,LIB]=await Promise.all([opt('data/conexoes.json'),opt('data/discipulado.json'),opt('data/modelos.json'),opt('data/pranchas.json'),opt('data/biblioteca.json')]);
+ [CONX,DISC,MODELS,PLATES,LIB,EST]=await Promise.all([opt('data/conexoes.json'),opt('data/discipulado.json'),opt('data/modelos.json'),opt('data/pranchas.json'),opt('data/biblioteca.json'),opt('data/estudos-hyp.json')]);
  if(CONX){buildCxIdx();renderChConx(cur.b,cur.c)}
  const extra=[];if(CONX)extra.push('Mapa das 700 Conexões'+(PLATES?' e Conexões Bíblicas':'')+' (bibliavivaoficial.com)');if(DISC)extra.push('Discipulado à Imagem do Filho (Enxertados)');if(MODELS)extra.push('Mini-curso de pregação temática, textual e expositiva');if(LIB)extra.push('De A a Z: Os Principais Personagens da Bíblia; A Fé de Abraão e Biblioteca de Estudos vol. 1 e 2 (Vagner Lisboa, Editora Atos de Fé)');
  if(extra.length)$('#aboutExtra').textContent='Materiais de estudo: '+extra.join('; ')+'. Uso pessoal.';
