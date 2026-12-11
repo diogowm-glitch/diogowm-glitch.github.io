@@ -828,6 +828,7 @@ function renderHome(){
   <div class="flt" style="margin:0;align-items:center"><span class="clock">${mmss(sec)}</span><span class="small muted">orados hoje · ${S.pray.reqs.filter(x=>!x.ans).length} pedidos no diário</span></div>
   <div class="flt" style="margin:8px 0 0"><button class="btn pri" id="oGo">Entrar em oração</button><button class="btn" id="oLog">Diário de bordo</button><button class="btn ghost" data-rem="ora">${r.ora?.done?'Desfazer':'Já orei'}</button></div></article>
  </div>
+ ${spCard()}
  ${DISC?(()=>{const i=DISC.devs.findIndex((x,j)=>!S.devo[j]?.done);return i<0?'':`<button class="card" id="hDevo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c-4-3-8-6-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-4 8-8 11z"/></svg></span><span style="flex:1"><b>Devocional ${i+1}: ${esc(DISC.devs[i].t)}</b><span>${esc(DISC.devs[i].r)} · Discipulado</span></span>›</button>`})():''}
  ${S.sermons[0]?`<button class="card" id="hSerm"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></span><span style="flex:1"><b>${esc(S.sermons[0].title||'Sermão sem título')}</b><span>Último sermão · ${ago(S.sermons[0].ts)}</span></span>›</button>`:''}
  <h2>Leituras recentes</h2>${S.recent.length?S.recent.slice(0,5).map(x=>`<button class="recent" data-open="${x.b}.${x.c}.0"><span class="ab">${esc(BOOKS[x.b][1])}</span><span style="flex:1"><b>${esc(BOOKS[x.b][0])} ${x.c}</b><span>${ago(x.ts)}</span></span>›</button>`).join(''):'<p class="muted">Suas leituras aparecem aqui.</p>'}`;
@@ -1158,6 +1159,14 @@ function openMyDoc(d,pi,q){
  const m=$('.pgtxt mark');if(m)setTimeout(()=>m.scrollIntoView({block:'center'}),60);
 }
 
+/* ---------- Devocional do dia: Manhã e Noite (Spurgeon) ---------- */
+let SPG=null,spLoad=null;
+const spKey=d=>String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function spCard(){if(!SPG)return '';const x=SPG[spKey(new Date())];if(!x)return '';const per=new Date().getHours()<15?'m':'n',e=x[per];
+ return `<button class="card" onclick="abrirSpurgeon('${per}')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M19 12h2M17 7l1.4-1.4"/><path d="M7 16a5 5 0 0 1 10 0"/><path d="M3 20h18"/></svg></span><span style="flex:1"><b>Devocional da ${per==='m'?'manhã':'noite'}</b><span>${esc(e[1].slice(0,70))} · Spurgeon</span></span>›</button>`}
+function abrirSpurgeon(per,key){if(!SPG)return;key=key||spKey(new Date());const x=SPG[key];if(!x)return;const e=x[per];const r=parseRef(e[0]);const [mm,dd]=key.split('-').map(Number);
+ openSheet(`<p class="small" style="color:var(--wine);font-weight:600;margin:0">${per==='m'?'Manhã':'Noite'} · ${dd} de ${['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][mm-1]}</p><h3 style="margin-bottom:4px">${esc(e[1])}</h3><p style="margin:0 0 12px">${r?`<button class="ref" data-ref="${r.b}.${r.c}.${r.v}.${r.v2}">${esc(e[0])}</button>`:esc(e[0])}</p><p style="font-family:var(--serif);line-height:1.7">${esc(e[2])}</p><p class="small muted">Charles H. Spurgeon, "Manhã e Noite" (1865–1868, domínio público). Tradução do Hypērétēs.</p><div class="flt"><button class="btn" onclick="abrirSpurgeon('${per==='m'?'n':'m'}','${key}')">Ler o da ${per==='m'?'noite':'manhã'}</button></div>`)}
+
 /* ---------- comentário por capítulo ---------- */
 let CMT=null;
 function cmBtn(b,c){const x=$('#btnCm');if(x)x.hidden=!(CMT&&CMT[b+'.'+c])}
@@ -1268,8 +1277,8 @@ const opt=u=>getJSON(u).catch(()=>null);
  try{let n1=0;BIB=(await getJSON('data/biblia-1.json',n=>{n1=n;$('#dlProg').textContent=(n/1048576).toFixed(1)+' MB'})).concat(await getJSON('data/biblia-2.json',n=>{$('#dlProg').textContent=((n1+n)/1048576).toFixed(1)+' MB'}))}
  catch(e){$('#rdText').innerHTML='<p>Não foi possível carregar o texto bíblico. Verifique a conexão e recarregue a página.</p>';return}
  BIB0=BIB;await initVer();fillCh();openCh(cur.b,cur.c);
- [CONX,DISC,MODELS,PLATES,LIB,EST,DIC,TEMAS,CMT]=await Promise.all([opt('data/conexoes.json'),opt('data/discipulado.json'),opt('data/modelos.json'),opt('data/pranchas.json'),opt('data/biblioteca.json'),opt('data/estudos-hyp.json'),opt('data/dicionario.json'),opt('data/temas.json'),opt('data/comentario.json')]);
- if(CONX){buildCxIdx();renderChConx(cur.b,cur.c)}cmBtn(cur.b,cur.c);
+ [CONX,DISC,MODELS,PLATES,LIB,EST,DIC,TEMAS,CMT,SPG]=await Promise.all([opt('data/conexoes.json'),opt('data/discipulado.json'),opt('data/modelos.json'),opt('data/pranchas.json'),opt('data/biblioteca.json'),opt('data/estudos-hyp.json'),opt('data/dicionario.json'),opt('data/temas.json'),opt('data/comentario.json'),opt('data/spurgeon.json')]);
+ if(CONX){buildCxIdx();renderChConx(cur.b,cur.c)}cmBtn(cur.b,cur.c);if(SPG&&$('#v-inicio').classList.contains('on'))renderHome();
  const extra=[];if(CONX)extra.push('Mapa das 700 Conexões'+(PLATES?' e Conexões Bíblicas':'')+' (bibliavivaoficial.com)');if(DISC)extra.push('Discipulado à Imagem do Filho (Enxertados)');if(MODELS)extra.push('Mini-curso de pregação temática, textual e expositiva');if(LIB)extra.push('De A a Z: Os Principais Personagens da Bíblia; A Fé de Abraão e Biblioteca de Estudos vol. 1 e 2 (Vagner Lisboa, Editora Atos de Fé)');
  if(extra.length)$('#aboutExtra').textContent='Materiais de estudo: '+extra.join('; ')+'. Uso pessoal.';
  if($('#v-estudos').classList.contains('on'))renderStudies();
