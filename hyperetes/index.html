@@ -190,6 +190,7 @@ mark{background:var(--hl1);color:inherit;padding:0 1px}
   <div class="ch-head"><div class="bk" id="rdTest"></div><h1 id="rdTitle">Carregando a Bíblia…</h1></div>
   <div class="ch-tools">
    <button class="btn" id="btnVer" aria-label="Trocar tradução">Bíblia Livre</button>
+   <button class="btn" id="btnCm" hidden>Comentário</button>
    <button class="btn" id="fsMinus" aria-label="Diminuir letra">A−</button>
    <button class="btn" id="fsPlus" aria-label="Aumentar letra">A+</button>
    <button class="btn ai-only" id="btnCtx" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>Contexto com Doulos</button>
@@ -418,7 +419,7 @@ function openCh(b,c,v){
  const vs=BIB[b][c-1];
  $('#rdText').innerHTML=vs.map((t,i)=>{if(!t)return'';const k=`${b}.${c}.${i+1}`;const h=S.hl[k];return `<span class="v${h?' h'+h:''}" data-v="${i+1}" id="v${i+1}"><sup>${i+1}</sup>${esc(t)}${S.notes[k]?'<i class="nt" title="Tem nota"></i>':''}</span> `}).join('');
  $('#prevCh').disabled=b===0&&c===1; $('#nextCh').disabled=b===65&&c===BIB[65].length;
- renderChConx(b,c); hideVbar(); const pl=S.plan;$('#markRead').hidden=!(pl&&pl.b===b&&pl.c===c&&!remDay().for?.done);
+ renderChConx(b,c); cmBtn(b,c); hideVbar(); const pl=S.plan;$('#markRead').hidden=!(pl&&pl.b===b&&pl.c===c&&!remDay().for?.done);
  if(v){const el=document.getElementById('v'+v); if(el){el.classList.add('sel');setTimeout(()=>el.scrollIntoView({block:'center'}),30); selV=v; showVbar();}}
  else window.scrollTo(0,0);
 }
@@ -1157,6 +1158,13 @@ function openMyDoc(d,pi,q){
  const m=$('.pgtxt mark');if(m)setTimeout(()=>m.scrollIntoView({block:'center'}),60);
 }
 
+/* ---------- comentário por capítulo ---------- */
+let CMT=null;
+function cmBtn(b,c){const x=$('#btnCm');if(x)x.hidden=!(CMT&&CMT[b+'.'+c])}
+$('#btnCm').onclick=()=>{const b=cur.b,c=cur.c,x=CMT&&CMT[b+'.'+c];if(!x)return;const [pan,pts,ap]=x;
+ openSheet(`<p class="small" style="color:var(--wine);font-weight:600;margin:0">Comentário Hypērétēs</p><h3>${esc(BOOKS[b][0])} ${c}</h3><p style="font-family:var(--serif);line-height:1.6">${esc(pan)}</p><p class="small" style="font-weight:700;margin:16px 0 6px">PONTOS PRINCIPAIS</p>${pts.map(([r,t])=>{const [v,v2]=r.split('-').map(Number);return `<p style="margin:6px 0"><button class="ref" data-ref="${b}.${c}.${v}.${v2||0}">v. ${esc(r)}</button> ${esc(t)}</p>`}).join('')}<div class="box" style="margin-top:14px"><h4>PARA A VIDA</h4><p style="margin:0;font-family:var(--serif)">${esc(ap)}</p></div><div class="flt" style="margin-top:12px"><button class="btn ai-only" id="cmAI"${SAMPLE?'':' hidden'}>Aprofundar com o Doulos</button></div>`);
+ $('#cmAI').onclick=()=>{closeSheet();doulosAsk(`Faça um estudo de ${BOOKS[b][0]} ${c}: contexto, estrutura do capítulo, versículos-chave e aplicação para hoje.`,`${BOOKS[b][0]} ${c}`)}};
+
 /* ---------- Dicionário bíblico e índice de temas ---------- */
 let DIC=null,TEMAS=null,dcF={m:'dic',q:'',c:'',open:null};
 const refBtn=([b,c,v,v2])=>`<button class="ref" data-ref="${b}.${c}.${v}.${v2}">${esc(BOOKS[b][1]||BOOKS[b][0])} ${c}${v?':'+v+(v2?'-'+v2:''):''}</button>`;
@@ -1260,8 +1268,8 @@ const opt=u=>getJSON(u).catch(()=>null);
  try{let n1=0;BIB=(await getJSON('data/biblia-1.json',n=>{n1=n;$('#dlProg').textContent=(n/1048576).toFixed(1)+' MB'})).concat(await getJSON('data/biblia-2.json',n=>{$('#dlProg').textContent=((n1+n)/1048576).toFixed(1)+' MB'}))}
  catch(e){$('#rdText').innerHTML='<p>Não foi possível carregar o texto bíblico. Verifique a conexão e recarregue a página.</p>';return}
  BIB0=BIB;await initVer();fillCh();openCh(cur.b,cur.c);
- [CONX,DISC,MODELS,PLATES,LIB,EST,DIC,TEMAS]=await Promise.all([opt('data/conexoes.json'),opt('data/discipulado.json'),opt('data/modelos.json'),opt('data/pranchas.json'),opt('data/biblioteca.json'),opt('data/estudos-hyp.json'),opt('data/dicionario.json'),opt('data/temas.json')]);
- if(CONX){buildCxIdx();renderChConx(cur.b,cur.c)}
+ [CONX,DISC,MODELS,PLATES,LIB,EST,DIC,TEMAS,CMT]=await Promise.all([opt('data/conexoes.json'),opt('data/discipulado.json'),opt('data/modelos.json'),opt('data/pranchas.json'),opt('data/biblioteca.json'),opt('data/estudos-hyp.json'),opt('data/dicionario.json'),opt('data/temas.json'),opt('data/comentario.json')]);
+ if(CONX){buildCxIdx();renderChConx(cur.b,cur.c)}cmBtn(cur.b,cur.c);
  const extra=[];if(CONX)extra.push('Mapa das 700 Conexões'+(PLATES?' e Conexões Bíblicas':'')+' (bibliavivaoficial.com)');if(DISC)extra.push('Discipulado à Imagem do Filho (Enxertados)');if(MODELS)extra.push('Mini-curso de pregação temática, textual e expositiva');if(LIB)extra.push('De A a Z: Os Principais Personagens da Bíblia; A Fé de Abraão e Biblioteca de Estudos vol. 1 e 2 (Vagner Lisboa, Editora Atos de Fé)');
  if(extra.length)$('#aboutExtra').textContent='Materiais de estudo: '+extra.join('; ')+'. Uso pessoal.';
  if($('#v-estudos').classList.contains('on'))renderStudies();
