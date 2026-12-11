@@ -110,7 +110,20 @@
     window.HYP_EMAIL = u.email;
     window.HYP_NOME = (a && a.nome) || u.displayName || '';
     try { dispatchEvent(new Event('hyp-user')); } catch (e) {}
-    window.hypSair = () => firebase.auth().signOut().then(() => location.reload());
+    try { localStorage.setItem('hyp-dono', (u.email || '').toLowerCase()); } catch (e) {}
+    const dt = x => (x && x.toDate) ? x.toDate() : null;
+    window.HYP_ASSIN = a ? { plano: a.plano || 'mensal', status: a.status || '', validade: dt(a.validade), inicio: dt(a.inicio), atualizado: dt(a.atualizado) } : null;
+    window.hypSair = async () => {
+      try { if (window.hypAntesDeSair) await window.hypAntesDeSair(); } catch (e) {}
+      try { localStorage.removeItem('hyperetes-v1'); localStorage.removeItem('hyp-ok'); localStorage.removeItem('hyp-dono'); } catch (e) {}
+      await firebase.auth().signOut(); location.reload();
+    };
+    window.hypTrocarSenha = async (atual, nova) => {
+      const cu = firebase.auth().currentUser; if (!cu) throw { message: 'Entre de novo e tente outra vez.' };
+      try { await cu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(cu.email, atual)); }
+      catch (x) { throw { message: (x && (x.code === 'auth/invalid-credential' || x.code === 'auth/wrong-password')) ? 'A senha atual está incorreta.' : traduz(x) }; }
+      try { await cu.updatePassword(nova); } catch (x) { throw { message: traduz(x) }; }
+    };
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -120,6 +133,6 @@
     try { fs.enablePersistence({ synchronizeTabs: true }).catch(() => {}); } catch (e) {}
     tela('<p class="msg">Carregando…</p>');
     let primeiro = true;
-    firebase.auth().onAuthStateChanged(u => { if (fbUser && !u) return location.reload(); if (primeiro || !fbUser) { primeiro = false; entrar(u); } });
+    firebase.auth().onAuthStateChanged(u => { if (u) { try { const dono = localStorage.getItem('hyp-dono'), em = (u.email || '').toLowerCase(); if (dono && dono !== em) { localStorage.removeItem('hyperetes-v1'); localStorage.removeItem('hyp-ok'); localStorage.setItem('hyp-dono', em); return location.reload(); } } catch (e) {} } if (fbUser && !u) return location.reload(); if (primeiro || !fbUser) { primeiro = false; entrar(u); } });
   });
 })();
