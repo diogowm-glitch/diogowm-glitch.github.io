@@ -402,7 +402,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
 /* ---------- Bíblia ---------- */
-let BIB=null,CONX=null,DISC=null,MODELS=null,PLATES=null,LIB=null,SAMPLE=null;
+let CONX_HYP=false,BIB=null,CONX=null,DISC=null,MODELS=null,PLATES=null,LIB=null,SAMPLE=null;
 const selB=$('#selBook'),selC=$('#selCh');
 BOOKS.forEach(([n],i)=>selB.insertAdjacentHTML('beforeend',`<option value="${i}">${esc(n)}</option>`));
 function fillCh(){const n=BIB?BIB[+selB.value].length:150;selC.innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}
@@ -1278,8 +1278,8 @@ const opt=u=>getJSON(u).catch(()=>null);
  catch(e){$('#rdText').innerHTML='<p>Não foi possível carregar o texto bíblico. Verifique a conexão e recarregue a página.</p>';return}
  BIB0=BIB;await initVer();fillCh();openCh(cur.b,cur.c);
  [CONX,DISC,MODELS,PLATES,LIB,EST,DIC,TEMAS,CMT,SPG]=await Promise.all([opt('data/conexoes.json'),opt('data/discipulado.json'),opt('data/modelos.json'),opt('data/pranchas.json'),opt('data/biblioteca.json'),opt('data/estudos-hyp.json'),opt('data/dicionario.json'),opt('data/temas.json'),opt('data/comentario.json'),opt('data/spurgeon.json')]);
- if(CONX){buildCxIdx();renderChConx(cur.b,cur.c)}cmBtn(cur.b,cur.c);if(SPG&&$('#v-inicio').classList.contains('on'))renderHome();
- const extra=[];if(CONX)extra.push('Mapa das 700 Conexões'+(PLATES?' e Conexões Bíblicas':'')+' (bibliavivaoficial.com)');if(DISC)extra.push('Discipulado à Imagem do Filho (Enxertados)');if(MODELS)extra.push('Mini-curso de pregação temática, textual e expositiva');if(LIB)extra.push('De A a Z: Os Principais Personagens da Bíblia; A Fé de Abraão e Biblioteca de Estudos vol. 1 e 2 (Vagner Lisboa, Editora Atos de Fé)');
+ if(!CONX){CONX=await opt('data/conexoes-hyp.json');CONX_HYP=!!CONX}if(CONX){buildCxIdx();renderChConx(cur.b,cur.c)}cmBtn(cur.b,cur.c);if(SPG&&$('#v-inicio').classList.contains('on'))renderHome();
+ const extra=[];if(CONX&&!CONX_HYP)extra.push('Mapa das 700 Conexões'+(PLATES?' e Conexões Bíblicas':'')+' (bibliavivaoficial.com)');if(DISC)extra.push('Discipulado à Imagem do Filho (Enxertados)');if(MODELS)extra.push('Mini-curso de pregação temática, textual e expositiva');if(LIB)extra.push('De A a Z: Os Principais Personagens da Bíblia; A Fé de Abraão e Biblioteca de Estudos vol. 1 e 2 (Vagner Lisboa, Editora Atos de Fé)');
  if(extra.length)$('#aboutExtra').textContent='Materiais de estudo: '+extra.join('; ')+'. Uso pessoal.';
  if($('#v-estudos').classList.contains('on'))renderStudies();
  if($('#v-inicio').classList.contains('on'))renderHome();
