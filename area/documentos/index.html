@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Dinamus – Documentos e Atendimentos</title>
+<meta name="robots" content="noindex, nofollow">
+<style id="dn-guard">body{visibility:hidden}</style>
+<link rel="icon" href="/logo-dinamus.png">
+<script src="/area/auth.js"></script>
+<meta name="claude:search" content="Sistema interno de uma loja de informática e papelaria para gerar currículos e contratos (veículo, aluguel, compra e venda) em Word e PDF, enviar mensagens pelo WhatsApp e registrar atendimentos Gov.br/INSS. Tem abas por tipo de documento, formulários e histórico de atendimentos.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root {
+  --azul: #1a3a5c;
+  --azul-m: #2563a8;
+  --azul-cl: #e8f0fb;
+  --verde: #16a34a;
+  --verde-cl: #dcfce7;
+  --vermelho: #dc2626;
+  --amarelo: #d97706;
+  --cinza: #64748b;
+  --cinza-cl: #f1f5f9;
+  --borda: #cbd5e1;
+  --texto: #1e293b;
+  --branco: #fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4fa;color:var(--texto);min-height:100vh;}
+
+/* HEADER */
+header{background:linear-gradient(135deg,#0d2240 0%,#1a3a5c 60%,#2563a8 100%);color:#fff;padding:10px 24px;display:flex;align-items:center;gap:16px;box-shadow:0 3px 12px rgba(0,0,0,.3);position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;top:0;right:0;width:200px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.04));pointer-events:none;}
+.h-mascote{height:60px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));flex-shrink:0;}
+.h-info{display:flex;flex-direction:column;gap:1px;}
+.h-logo{font-size:1.2rem;font-weight:800;letter-spacing:.3px;text-shadow:0 1px 3px rgba(0,0,0,.3);}
+.h-sub{font-size:.75rem;opacity:.75;font-weight:400;letter-spacing:.2px;}
+
+/* ABAS */
+.nav-abas{background:var(--azul);padding:0 24px;display:flex;gap:4px;overflow-x:auto;}
+.aba{padding:10px 16px;color:rgba(255,255,255,.7);cursor:pointer;border-radius:8px 8px 0 0;font-size:.88rem;font-weight:600;white-space:nowrap;transition:background .2s,color .2s;border:none;background:transparent;}
+.aba:hover{color:#fff;background:rgba(255,255,255,.1);}
+.aba.ativa{background:#f0f4fa;color:var(--azul);pointer-events:none;}
+
+/* CONTAINER */
+.container{max-width:900px;margin:28px auto;padding:0 14px 60px;}
+
+/* SEÇÃO */
+.secao{display:none;}
+.secao.ativa{display:block;}
+
+/* CARD */
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.07);margin-bottom:20px;overflow:hidden;}
+.card-header{background:var(--azul-m);color:#fff;padding:13px 22px;font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:9px;}
+.card-body{padding:22px;}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+
+/* CAMPO */
+.campo{display:flex;flex-direction:column;gap:4px;}
+label{font-size:.78rem;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:.4px;}
+input,textarea,select{border:1.5px solid var(--borda);border-radius:7px;padding:8px 11px;font-size:.93rem;color:var(--texto);background:#fff;transition:border .2s;font-family:inherit;}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--azul-m);background:var(--azul-cl);}
+textarea{resize:vertical;min-height:65px;}
+
+/* BLOCOS REPETÍVEIS */
+.bloco{background:var(--cinza-cl);border-radius:8px;padding:14px 16px;margin-bottom:10px;border:1px solid var(--borda);position:relative;}
+.btn-rm{position:absolute;top:10px;right:10px;background:#fee2e2;color:#dc2626;border:none;border-radius:5px;padding:3px 9px;font-size:.78rem;cursor:pointer;}
+.btn-rm:hover{background:#fecaca;}
+.btn-add{background:var(--azul-cl);color:var(--azul-m);border:1.5px dashed var(--azul-m);border-radius:7px;padding:9px;font-size:.88rem;cursor:pointer;font-weight:700;width:100%;margin-top:6px;}
+.btn-add:hover{background:#d2e4f8;}
+
+/* BOTÕES GERAR */
+.acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;}
+.btn-g{flex:1;min-width:160px;padding:13px 18px;border-radius:10px;border:none;font-size:.95rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s;}
+.btn-g:active{transform:scale(.97);}
+.btn-word{background:#2563a8;color:#fff;box-shadow:0 3px 10px rgba(37,99,168,.3);}
+.btn-word:hover{background:#1a4a8f;}
+.btn-pdf{background:#dc2626;color:#fff;box-shadow:0 3px 10px rgba(220,38,38,.3);}
+.btn-pdf:hover{background:#b91c1c;}
+.btn-verde{background:#16a34a;color:#fff;box-shadow:0 3px 10px rgba(22,163,74,.3);}
+.btn-verde:hover{background:#15803d;}
+.btn-prev{background:#64748b;color:#fff;}
+.btn-prev:hover{background:#475569;}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:10px;color:#fff;font-weight:600;font-size:.9rem;z-index:9999;max-width:90vw;box-shadow:0 4px 16px rgba(0,0,0,.3);display:none;}
+.toast.ok{background:#16a34a;}
+.toast.err{background:#dc2626;}
+.pdf-tmp{width:700px;background:#fff;color:#000;font-family:'Times New Roman',serif;font-size:11pt;line-height:1.6;}
+.pdf-tmp .cv-ul{column-count:1;}
+
+/* AVISO */
+.aviso{background:#fef9c3;border:1px solid #fde047;border-radius:8px;padding:11px 15px;font-size:.85rem;color:#713f12;margin-top:14px;line-height:1.5;}
+
+/* PREVIEW */
+.preview-wrap{display:none;margin-top:20px;}
+.preview-wrap.vis{display:block;}
+.tag-prev{background:#fef3c7;border:1px solid #f59e0b;border-radius:6px;padding:7px 13px;font-size:.8rem;color:#92400e;margin-bottom:10px;text-align:center;}
+#cv-preview,[id^="cont-preview"]{color:#000;background:#fff;border:1px solid var(--borda);border-radius:8px;padding:30px 34px;font-family:'Times New Roman',serif;font-size:11pt;line-height:1.6;max-width:720px;margin:0 auto;}
+
+/* CURRÍCULO PREVIEW */
+.cv-nome{font-size:19pt;font-weight:bold;text-align:center;margin-bottom:3px;}
+.cv-cont{text-align:center;font-size:9.5pt;color:#000;border-bottom:2px solid #000;padding-bottom:9px;margin-bottom:14px;}
+.cv-st{font-size:10pt;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:#000;border-bottom:1px solid #000;padding-bottom:2px;margin:14px 0 6px;}
+.cv-il1{font-weight:bold;font-size:10.5pt;}
+.cv-il2{font-size:9.5pt;color:#000;}
+.cv-desc{font-size:9.5pt;margin-top:2px;}
+.cv-ul{column-count:2;padding-left:20px;font-size:10pt;}
+
+/* CONTRATO PREVIEW */
+.ct-titulo{font-size:14pt;font-weight:bold;text-align:center;text-transform:uppercase;margin-bottom:20px;}
+.ct-p{text-align:justify;margin-bottom:10px;font-size:11pt;}
+.ct-cls{text-align:center;margin-top:30px;font-size:10pt;}
+.ct-assin{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;font-size:10pt;}
+.ct-assin-box{text-align:center;border-top:1px solid #000;padding-top:6px;}
+
+/* GOV.BR */
+.checklist-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:#fff;border:1px solid var(--borda);border-radius:8px;margin-bottom:8px;}
+.ci-num{background:var(--azul-m);color:#fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;}
+.ci-txt{font-size:.92rem;}
+.ci-txt strong{display:block;font-size:.95rem;margin-bottom:2px;}
+.ci-txt small{color:var(--cinza);font-size:.82rem;}
+.nivel-badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.75rem;font-weight:700;margin-left:8px;}
+.nb-prata{background:#e2e8f0;color:#475569;}
+.nb-ouro{background:#fef3c7;color:#92400e;}
+
+/* HISTÓRICO GOV */
+.hist-tabela{width:100%;border-collapse:collapse;font-size:.88rem;}
+.hist-tabela th{background:var(--azul);color:#fff;padding:8px 12px;text-align:left;}
+.hist-tabela td{padding:8px 12px;border-bottom:1px solid var(--borda);}
+.hist-tabela tr:last-child td{border-bottom:none;}
+.hist-tabela tr:hover td{background:var(--cinza-cl);}
+.badge-serv{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.75rem;font-weight:700;}
+.bs-gov{background:#dbeafe;color:#1e40af;}
+.bs-inss{background:#dcfce7;color:#15803d;}
+.bs-cnh{background:#fef3c7;color:#92400e;}
+.bs-cert{background:#ede9fe;color:#6d28d9;}
+.bs-outro{background:#f1f5f9;color:#475569;}
+.hist-vazio{text-align:center;padding:24px;color:var(--cinza);font-style:italic;}
+.btn-del-hist{background:none;border:none;color:#dc2626;cursor:pointer;font-size:1rem;padding:2px 6px;}
+
+/* SEPARADOR DE SEÇÃO */
+.sep{font-size:.75rem;font-weight:700;color:var(--azul-m);text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--azul-cl);}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Tema moderno. Ideia de layout: balcão limpo, fundo azul-acinzentado, cartões brancos, azul da marca como único acento; verde e vermelho só para WhatsApp e PDF. */
+:root{
+  --tinta:#0f1b2d;--marca:#1f5fd6;--marca-esc:#1748a8;--marca-cl:#eaf1ff;--canvas:#f3f6fb;--linha:#e2e8f1;--suave:#5b6b82;
+  --azul:#0f1b2d;--azul-m:#1f5fd6;--azul-cl:#eaf1ff;--cinza:#5b6b82;--cinza-cl:#f6f8fc;--borda:#e2e8f1;--texto:#0f1b2d;
+  --fonte-titulo:'Sora','Segoe UI',system-ui,sans-serif;
+  --fonte:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;
+  color-scheme:light;
+}
+body{font-family:var(--fonte);background:var(--canvas);color:var(--tinta);line-height:1.5;-webkit-font-smoothing:antialiased;}
+
+header{background:linear-gradient(120deg,#0b1626 0%,#10294d 55%,#1748a8 130%);padding:14px 28px;gap:16px;box-shadow:none;border-bottom:1px solid rgba(255,255,255,.08);}
+.h-mascote{height:52px;padding:4px;background:rgba(255,255,255,.12);border-radius:14px;filter:none;}
+.h-logo{font-family:var(--fonte-titulo);font-size:1.25rem;font-weight:700;letter-spacing:-.01em;text-shadow:none;}
+.h-sub{font-size:.78rem;opacity:.72;font-weight:500;letter-spacing:0;}
+
+.nav-abas{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha);padding:10px 24px;gap:6px;}
+.aba{padding:9px 16px;color:var(--suave);border-radius:999px;font-family:var(--fonte);font-weight:600;font-size:.88rem;transition:background .15s,color .15s,box-shadow .15s;}
+.aba:hover{color:var(--tinta);background:var(--cinza-cl);}
+.aba.ativa{background:var(--marca);color:#fff;pointer-events:none;box-shadow:0 4px 12px rgba(31,95,214,.28);}
+
+.container{max-width:940px;margin:28px auto;padding:0 16px 72px;}
+
+.card{border-radius:16px;border:1px solid var(--linha);box-shadow:0 1px 2px rgba(15,27,45,.04),0 8px 24px rgba(15,27,45,.05);margin-bottom:18px;}
+.card-header{background:#fff;color:var(--tinta);border-bottom:1px solid var(--linha);padding:15px 22px;font-family:var(--fonte-titulo);font-weight:600;font-size:.95rem;letter-spacing:-.005em;}
+.card-body{padding:22px;}
+#card-colar{border-color:#c9dafb;background:linear-gradient(180deg,var(--marca-cl),#fff 75%);}
+#card-colar .card-header{background:transparent;border-bottom-color:#d6e3fb;}
+
+label{font-size:.72rem;font-weight:700;color:var(--suave);letter-spacing:.06em;}
+input,textarea,select{border:1.5px solid var(--linha);border-radius:10px;padding:10px 12px;font-size:.93rem;color:var(--tinta);background:#fff;font-family:var(--fonte);}
+input::placeholder,textarea::placeholder{color:#9aa7b9;}
+input:hover,textarea:hover,select:hover{border-color:#c7d2e3;}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--marca);background:#fff;box-shadow:0 0 0 4px rgba(31,95,214,.14);}
+
+.bloco{background:var(--cinza-cl);border:1px solid var(--linha);border-radius:12px;padding:16px;}
+.btn-rm{background:#fff;border:1px solid var(--linha);color:#c0392b;border-radius:8px;}
+.btn-rm:hover{background:#fdecea;}
+.btn-add{background:#fff;border:1.5px dashed #b6c7e6;color:var(--marca);border-radius:12px;padding:11px;font-family:var(--fonte);}
+.btn-add:hover{background:var(--marca-cl);}
+
+.btn-g{border-radius:12px;padding:13px 20px;font-family:var(--fonte);font-weight:700;font-size:.93rem;transition:transform .12s,box-shadow .15s,background .15s;}
+.btn-g:hover{transform:translateY(-1px);}
+.btn-g:active{transform:scale(.98);}
+.btn-word{background:var(--marca);box-shadow:0 6px 16px rgba(31,95,214,.28);}
+.btn-word:hover{background:var(--marca-esc);}
+.btn-pdf{background:#d83a3a;box-shadow:0 6px 16px rgba(216,58,58,.25);}
+.btn-pdf:hover{background:#b92d2d;}
+.btn-verde{background:#1c9e52;box-shadow:0 6px 16px rgba(28,158,82,.26);}
+.btn-verde:hover{background:#167f42;}
+.btn-prev{background:#fff;color:var(--tinta);border:1.5px solid var(--linha);box-shadow:none;}
+.btn-prev:hover{background:var(--cinza-cl);}
+button:focus-visible{outline:3px solid rgba(31,95,214,.45);outline-offset:2px;}
+
+.aviso{background:var(--marca-cl);border:1px solid #d3e1fb;color:#2c4a7c;border-radius:12px;font-size:.84rem;}
+.tag-prev{background:var(--cinza-cl);border:1px solid var(--linha);color:var(--suave);border-radius:10px;}
+#cv-preview,[id^="cont-preview"]{border-radius:12px;box-shadow:0 10px 30px rgba(15,27,45,.08);}
+
+.checklist-item{border-radius:12px;padding:14px 16px;transition:border-color .15s,box-shadow .15s;}
+.checklist-item:hover{border-color:#c7d6f0;box-shadow:0 4px 14px rgba(15,27,45,.06);}
+.ci-num{background:var(--marca-cl);color:var(--marca);font-family:var(--fonte-titulo);}
+#hist-container{overflow-x:auto;}
+.hist-tabela th{background:var(--cinza-cl);color:var(--suave);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--linha);padding:10px 12px;}
+.hist-tabela td{padding:11px 12px;}
+
+@media(max-width:620px){
+  header{padding:12px 16px;}
+  .nav-abas{padding:8px 12px;}
+  .card-body{padding:16px;}
+  .btn-g{min-width:100%;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+
+<header>
+  <img class="h-mascote" src="data:image/webp;base64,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" alt="Mascote Dinamus">
+  <div class="h-info">
+    <div class="h-logo">Dinamus Multi</div>
+    <div class="h-sub">Informática e Papelaria · Documentos · Gov.br/INSS</div>
+  </div>
+  <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;position:relative">
+    <a href="/area/" style="color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.45);border-radius:10px;padding:8px 14px;font-weight:600;font-size:.9rem">Início</a>
+    <button type="button" onclick="DN.sair()" style="color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.45);border-radius:10px;padding:8px 14px;font-weight:600;font-size:.9rem;cursor:pointer">Sair</button>
+  </div>
+</header>
+
+<div class="nav-abas">
+  <button class="aba ativa" onclick="mudarAba('curriculo',this)">📄 Currículo</button>
+  <button class="aba" onclick="mudarAba('veiculo',this)">🚗 Venda de Veículo</button>
+  <button class="aba" onclick="mudarAba('aluguel',this)">🏠 Aluguel</button>
+  <button class="aba" onclick="mudarAba('compravenda',this)">🤝 Compra e Venda</button>
+  <button class="aba" onclick="mudarAba('govbr',this)">🏛️ Gov.br / INSS</button>
+</div>
+
+<!-- ============================================================ -->
+<!--  ABA 1 – CURRÍCULO                                           -->
+<!-- ============================================================ -->
+<div class="container">
+<div id="sec-curriculo" class="secao ativa">
+
+  <div class="card" id="card-colar" style="display:none">
+    <div class="card-header">✨ Colar dados e organizar automaticamente</div>
+    <div class="card-body">
+      <div class="campo">
+        <label>Cole aqui os dados do cliente (do jeito que vier: WhatsApp, anotações, papel digitado...)</label>
+        <textarea id="cv-colar" style="min-height:130px" placeholder="Ex: Maria Silva, 25 anos, solteira, mora em Jacobina. Tel 74 99999-1111. Terminou o ensino médio em 2018 no Colégio Estadual X. Trabalhou 2 anos como caixa no Mercado Y, de 2019 a 2021. Sabe Excel básico. Tem curso de informática no SENAC (2020)."></textarea>
+      </div>
+      <div class="acoes">
+        <button class="btn-g btn-verde" id="cv-colar-btn" onclick="organizarCV()">✨ Organizar currículo</button>
+      </div>
+      <div class="aviso" id="cv-colar-msg">O Claude lê o texto e preenche os campos abaixo. Confira tudo antes de baixar o Word ou o PDF.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">👤 Dados Pessoais</div>
+    <div class="card-body">
+      <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px">
+          <div class="g2">
+            <div class="campo"><label>Nome completo *</label><input id="nome" placeholder="Maria Silva Santos"></div>
+            <div class="campo"><label>Data de nascimento</label><input id="nascimento" placeholder="DD/MM/AAAA"></div>
+          </div>
+      <div class="g3" style="margin-top:12px">
+        <div class="campo"><label>Telefone / WhatsApp *</label><input id="telefone" placeholder="(74) 99999-9999"></div>
+        <div class="campo"><label>E-mail</label><input id="email" type="email" placeholder="email@exemplo.com"></div>
+        <div class="campo"><label>Cidade / Estado *</label><input id="cidade" placeholder="Jacobina – BA"></div>
+      </div>
+          <div class="g2" style="margin-top:12px">
+            <div class="campo"><label>LinkedIn (opcional)</label><input id="linkedin" placeholder="linkedin.com/in/..."></div>
+            <div class="campo"><label>Estado Civil</label>
+              <select id="estadocivil"><option value="">— não informar —</option><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option><option>União estável</option></select>
+            </div>
+          </div>
+        </div>
+        <!-- FOTO -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;min-width:120px">
+          <label style="font-size:.78rem;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:.4px">Foto (opcional)</label>
+          <div id="foto-preview" onclick="document.getElementById('foto-input').click()" style="width:110px;height:130px;border:2px dashed var(--borda);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;background:var(--cinza-cl);transition:border .2s" title="Clique para adicionar foto">
+            <span id="foto-icon" style="font-size:2rem">📷</span>
+            <span style="font-size:.72rem;color:var(--cinza);margin-top:4px">Clique para<br>adicionar</span>
+          </div>
+          <input type="file" id="foto-input" accept="image/*" style="display:none" onchange="carregarFoto(event)">
+          <button id="foto-remover" onclick="removerFoto()" style="display:none;background:#fee2e2;color:#dc2626;border:none;border-radius:5px;padding:3px 10px;font-size:.78rem;cursor:pointer">✕ Remover</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🎯 Objetivo Profissional</div>
+    <div class="card-body">
+      <div class="campo"><label>Cargo desejado *</label><input id="cargo" placeholder="Ex: Auxiliar Administrativo, Vendedor..."></div>
+      <div class="campo" style="margin-top:10px"><label>Descrição (opcional)</label>
+        <textarea id="objetivo" placeholder="Ex: Profissional dedicada com experiência em atendimento ao cliente..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🎓 Formação Acadêmica</div>
+    <div class="card-body" id="formacao-cont">
+      <div class="bloco">
+        <div class="g2"><div class="campo"><label>Curso / Nível</label><input class="f-curso" placeholder="Ex: Ensino Médio Completo"></div>
+        <div class="campo"><label>Instituição</label><input class="f-inst" placeholder="Ex: Escola Estadual Cel. Pires"></div></div>
+        <div class="g2" style="margin-top:10px">
+          <div class="campo"><label>Ano</label><input class="f-ano" placeholder="2020"></div>
+          <div class="campo"><label>Status</label><select class="f-status"><option>Concluído</option><option>Em andamento</option><option>Trancado</option></select></div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-add" onclick="addBloco('formacao-cont', tmplFormacao)">+ Adicionar formação</button>
+  </div>
+
+  <div class="card">
+    <div class="card-header">💼 Experiência Profissional</div>
+    <div class="card-body" id="exp-cont">
+      <div class="bloco">
+        <div class="g2"><div class="campo"><label>Cargo</label><input class="e-cargo" placeholder="Ex: Atendente de Loja"></div>
+        <div class="campo"><label>Empresa</label><input class="e-emp" placeholder="Ex: Loja Vitória Calçados"></div></div>
+        <div class="g3" style="margin-top:10px">
+          <div class="campo"><label>Início</label><input class="e-ini" placeholder="MM/AAAA"></div>
+          <div class="campo"><label>Fim</label><input class="e-fim" placeholder="MM/AAAA ou Atual"></div>
+          <div class="campo"><label>Cidade</label><input class="e-cid" placeholder="Jacobina – BA"></div>
+        </div>
+        <div class="campo" style="margin-top:10px"><label>Atividades</label><textarea class="e-desc" placeholder="Atendimento ao cliente, caixa, controle de estoque..."></textarea></div>
+      </div>
+    </div>
+    <button class="btn-add" onclick="addBloco('exp-cont', tmplExp)">+ Adicionar experiência</button>
+    <p style="font-size:.8rem;color:var(--cinza);margin-top:6px;">Sem experiência? Deixe em branco — o currículo ficará adequado para iniciantes.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">⭐ Habilidades</div>
+    <div class="card-body">
+      <div class="campo"><label>Uma por linha</label>
+        <textarea id="habilidades" style="min-height:90px" placeholder="Pacote Office&#10;Atendimento ao público&#10;Trabalho em equipe&#10;Comunicação clara e objetiva"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">📚 Cursos e Certificações</div>
+    <div class="card-body" id="cursos-cont">
+      <div class="bloco">
+        <div class="g3"><div class="campo" style="grid-column:1/3"><label>Nome do curso</label><input class="c-nome" placeholder="Ex: Atendimento ao Cliente"></div>
+        <div class="campo"><label>Ano</label><input class="c-ano" placeholder="2023"></div></div>
+        <div class="campo" style="margin-top:10px"><label>Instituição</label><input class="c-inst" placeholder="Ex: SENAC, Sebrae..."></div>
+      </div>
+    </div>
+    <button class="btn-add" onclick="addBloco('cursos-cont', tmplCurso)">+ Adicionar curso</button>
+  </div>
+
+  <div class="card">
+    <div class="card-header">ℹ️ Informações Adicionais</div>
+    <div class="card-body">
+      <div class="g2">
+        <div class="campo"><label>CNH</label>
+          <select id="cnh"><option value="">Não possui</option><option>Categoria A</option><option>Categoria B</option><option>Categorias A/B</option><option>Categoria C</option><option>Categoria D</option></select>
+        </div>
+        <div class="campo"><label>Disponibilidade</label>
+          <select id="disponib"><option value="">— não informar —</option><option>Imediata</option><option>15 dias</option><option>30 dias</option><option>Período integral</option><option>Apenas manhã</option><option>Apenas tarde</option></select>
+        </div>
+      </div>
+      <div class="campo" style="margin-top:12px"><label>Outros (idiomas, voluntariado, etc.)</label>
+        <textarea id="outros" placeholder="Ex: Inglês básico. Voluntário na Pastoral da Juventude desde 2019."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🚀 Gerar Currículo</div>
+    <div class="card-body">
+      <div class="acoes">
+        <button class="btn-g btn-word" onclick="gerarCurriculoWord()">W Baixar Word (.docx)</button>
+        <button class="btn-g btn-pdf" onclick="baixarPdf('curriculo')">📄 Baixar PDF</button>
+        <button class="btn-g btn-prev" onclick="previewCurriculo()">👁️ Ver prévia</button>
+      </div>
+      <div class="aviso">💡 Os arquivos são salvos direto no computador. Se aparecer uma confirmação, clique em permitir.</div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--borda)">
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+          <div class="campo" style="flex:1;min-width:200px">
+            <label>📲 WhatsApp do candidato</label>
+            <input id="cv-wpp" placeholder="(74) 99999-9999" style="font-size:.93rem">
+          </div>
+          <button class="btn-g btn-verde" style="flex:0 0 auto;min-width:auto;padding:10px 18px" onclick="enviarWppDoc('curriculo')">🟢 Enviar pelo WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="preview-wrap" id="prev-cv">
+    <div class="card"><div class="card-header">👁️ Pré-visualização</div>
+    <div class="card-body"><div class="tag-prev">📋 Use Ctrl+P para imprimir/salvar como PDF</div>
+    <div id="cv-preview"></div></div></div>
+  </div>
+
+</div><!-- /sec-curriculo -->
+
+<!-- ============================================================ -->
+<!--  ABA 2 – VENDA DE VEÍCULO                                    -->
+<!-- ============================================================ -->
+<div id="sec-veiculo" class="secao">
+
+  <div class="card">
+    <div class="card-header">👤 Vendedor</div>
+    <div class="card-body">
+      <div class="g2">
+        <div class="campo"><label>Nome completo *</label><input id="vnd-nome" placeholder="Nome do vendedor"></div>
+        <div class="campo"><label>CPF</label><input id="vnd-cpf" placeholder="000.000.000-00"></div>
+      </div>
+      <div class="g3" style="margin-top:10px">
+        <div class="campo"><label>RG</label><input id="vnd-rg" placeholder="0000000"></div>
+        <div class="campo"><label>Estado Civil</label>
+          <select id="vnd-ec"><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select>
+        </div>
+        <div class="campo"><label>Profissão</label><input id="vnd-prof" placeholder="Ex: Comerciante"></div>
+      </div>
+      <div class="campo" style="margin-top:10px"><label>Endereço completo</label><input id="vnd-end" placeholder="Rua, Nº, Bairro, Cidade – UF"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">👤 Comprador</div>
+    <div class="card-body">
+      <div class="g2">
+        <div class="campo"><label>Nome completo *</label><input id="cmp-nome" placeholder="Nome do comprador"></div>
+        <div class="campo"><label>CPF</label><input id="cmp-cpf" placeholder="000.000.000-00"></div>
+      </div>
+      <div class="g3" style="margin-top:10px">
+        <div class="campo"><label>RG</label><input id="cmp-rg" placeholder="0000000"></div>
+        <div class="campo"><label>Estado Civil</label>
+          <select id="cmp-ec"><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select>
+        </div>
+        <div class="campo"><label>Profissão</label><input id="cmp-prof" placeholder="Ex: Autônomo"></div>
+      </div>
+      <div class="campo" style="margin-top:10px"><label>Endereço completo</label><input id="cmp-end" placeholder="Rua, Nº, Bairro, Cidade – UF"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🚗 Dados do Veículo</div>
+    <div class="card-body">
+      <div class="g3">
+        <div class="campo"><label>Marca *</label><input id="v-marca" placeholder="Ex: Chevrolet"></div>
+        <div class="campo"><label>Modelo *</label><input id="v-modelo" placeholder="Ex: Onix"></div>
+        <div class="campo"><label>Ano fab./mod.</label><input id="v-ano" placeholder="Ex: 2019/2020"></div>
+      </div>
+      <div class="g4" style="margin-top:10px">
+        <div class="campo"><label>Cor</label><input id="v-cor" placeholder="Branco"></div>
+        <div class="campo"><label>Placa</label><input id="v-placa" placeholder="ABC-1234"></div>
+        <div class="campo"><label>Renavam</label><input id="v-renavam" placeholder="00000000000"></div>
+        <div class="campo"><label>Chassi</label><input id="v-chassi" placeholder="9BWZZZ..."></div>
+      </div>
+      <div class="g3" style="margin-top:10px">
+        <div class="campo"><label>Combustível</label>
+          <select id="v-comb"><option>Flex (Gasolina/Álcool)</option><option>Gasolina</option><option>Álcool</option><option>Diesel</option><option>Elétrico</option><option>GNV</option></select>
+        </div>
+        <div class="campo"><label>Quilometragem</label><input id="v-km" placeholder="Ex: 45.000 km"></div>
+        <div class="campo"><label>Valor (R$) *</label><input id="v-valor" placeholder="Ex: 35.000,00"></div>
+      </div>
+      <div class="g2" style="margin-top:10px">
+        <div class="campo"><label>Forma de pagamento *</label>
+          <select id="v-pgto"><option>À vista</option><option>Transferência bancária (PIX/TED)</option><option>Cheque</option><option>Financiamento</option><option>Entrada + parcelas</option></select>
+        </div>
+        <div class="campo"><label>Data do contrato</label><input id="v-data" placeholder="DD/MM/AAAA"></div>
+      </div>
+      <div class="campo" style="margin-top:10px"><label>Observações (opcional)</label>
+        <textarea id="v-obs" placeholder="Ex: Veículo vendido com kit GNV instalado. Chave reserva inclusa."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🚀 Gerar Contrato</div>
+    <div class="card-body">
+      <div class="acoes">
+        <button class="btn-g btn-word" onclick="gerarContratoWord('veiculo')">W Baixar Word (.docx)</button>
+        <button class="btn-g btn-pdf" onclick="baixarPdf('veiculo')">📄 Baixar PDF</button>
+        <button class="btn-g btn-prev" onclick="previewContrato('veiculo')">👁️ Ver prévia</button>
+      </div>
+      <div class="aviso">💡 Os arquivos são salvos direto no computador. Se aparecer uma confirmação, clique em permitir.</div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--borda)">
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+          <div class="campo" style="flex:1;min-width:200px">
+            <label>📲 WhatsApp do comprador</label>
+            <input id="vei-wpp" placeholder="(74) 99999-9999" style="font-size:.93rem">
+          </div>
+          <button class="btn-g btn-verde" style="flex:0 0 auto;min-width:auto;padding:10px 18px" onclick="enviarWppDoc('veiculo')">🟢 Enviar pelo WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="preview-wrap" id="prev-veiculo">
+    <div class="card"><div class="card-header">👁️ Pré-visualização</div>
+    <div class="card-body"><div class="tag-prev">📋 Use Ctrl+P para salvar como PDF</div>
+    <div id="cont-preview-veiculo"></div></div></div>
+  </div>
+
+</div><!-- /sec-veiculo -->
+
+<!-- ============================================================ -->
+<!--  ABA 3 – ALUGUEL                                             -->
+<!-- ============================================================ -->
+<div id="sec-aluguel" class="secao">
+
+  <div class="card">
+    <div class="card-header">👤 Locador (Proprietário)</div>
+    <div class="card-body">
+      <div class="g2">
+        <div class="campo"><label>Nome completo *</label><input id="loc-nome" placeholder="Nome do proprietário"></div>
+        <div class="campo"><label>CPF</label><input id="loc-cpf" placeholder="000.000.000-00"></div>
+      </div>
+      <div class="g2" style="margin-top:10px">
+        <div class="campo"><label>RG</label><input id="loc-rg" placeholder="0000000"></div>
+        <div class="campo"><label>Estado Civil</label>
+          <select id="loc-ec"><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select>
+        </div>
+      </div>
+      <div class="campo" style="margin-top:10px"><label>Endereço do locador</label><input id="loc-end" placeholder="Rua, Nº, Bairro, Cidade – UF"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">👤 Locatário (Inquilino)</div>
+    <div class="card-body">
+      <div class="g2">
+        <div class="campo"><label>Nome completo *</label><input id="inq-nome" placeholder="Nome do inquilino"></div>
+        <div class="campo"><label>CPF</label><input id="inq-cpf" placeholder="000.000.000-00"></div>
+      </div>
+      <div class="g2" style="margin-top:10px">
+        <div class="campo"><label>RG</label><input id="inq-rg" placeholder="0000000"></div>
+        <div class="campo"><label>Estado Civil</label>
+          <select id="inq-ec"><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select>
+        </div>
+      </div>
+      <div class="campo" style="margin-top:10px"><label>Endereço atual do inquilino</label><input id="inq-end" placeholder="Rua, Nº, Bairro, Cidade – UF"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🏠 Dados do Imóvel</div>
+    <div class="card-body">
+      <div class="campo"><label>Endereço do imóvel alugado *</label><input id="im-end" placeholder="Rua, Nº, Bairro, Cidade – UF"></div>
+      <div class="g3" style="margin-top:10px">
+        <div class="campo"><label>Tipo</label>
+          <select id="im-tipo"><option>Residência</option><option>Apartamento</option><option>Ponto Comercial</option><option>Terreno</option><option>Galpão</option></select>
+        </div>
+        <div class="campo"><label>Valor do aluguel (R$) *</label><input id="im-valor" placeholder="Ex: 800,00"></div>
+        <div class="campo"><label>Dia de vencimento</label><input id="im-venc" placeholder="Ex: Dia 10 de cada mês"></div>
+      </div>
+      <div class="g3" style="margin-top:10px">
+        <div class="campo"><label>Duração do contrato</label>
+          <select id="im-dur"><option>12 meses</option><option>24 meses</option><option>30 meses</option><option>Indeterminado</option></select>
+        </div>
+        <div class="campo"><label>Data de início *</label><input id="im-ini" placeholder="DD/MM/AAAA"></div>
+        <div class="campo"><label>Data de assinatura</label><input id="im-data" placeholder="DD/MM/AAAA"></div>
+      </div>
+      <div class="g2" style="margin-top:10px">
+        <div class="campo"><label>Caução / Depósito</label><input id="im-caucao" placeholder="Ex: R$ 1.600,00 (2 meses)"></div>
+        <div class="campo"><label>Reajuste anual</label>
+          <select id="im-reaj"><option>IGPM</option><option>IPCA</option><option>Acordo entre as partes</option><option>Sem reajuste</option></select>
+        </div>
+      </div>
+      <div class="campo" style="margin-top:10px"><label>Condições especiais / Observações</label>
+        <textarea id="im-obs" placeholder="Ex: O imóvel é entregue com telhado recém-reformado. Animais de estimação permitidos com ciência do locador."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🚀 Gerar Contrato de Aluguel</div>
+    <div class="card-body">
+      <div class="acoes">
+        <button class="btn-g btn-word" onclick="gerarContratoWord('aluguel')">W Baixar Word (.docx)</button>
+        <button class="btn-g btn-pdf" onclick="baixarPdf('aluguel')">📄 Baixar PDF</button>
+        <button class="btn-g btn-prev" onclick="previewContrato('aluguel')">👁️ Ver prévia</button>
+      </div>
+      <div class="aviso">💡 Os arquivos são salvos direto no computador. Se aparecer uma confirmação, clique em permitir.</div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--borda)">
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+          <div class="campo" style="flex:1;min-width:200px">
+            <label>📲 WhatsApp do inquilino</label>
+            <input id="alg-wpp" placeholder="(74) 99999-9999" style="font-size:.93rem">
+          </div>
+          <button class="btn-g btn-verde" style="flex:0 0 auto;min-width:auto;padding:10px 18px" onclick="enviarWppDoc('aluguel')">🟢 Enviar pelo WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="preview-wrap" id="prev-aluguel">
+    <div class="card"><div class="card-header">👁️ Pré-visualização</div>
+    <div class="card-body"><div class="tag-prev">📋 Use Ctrl+P para salvar como PDF</div>
+    <div id="cont-preview-aluguel"></div></div></div>
+  </div>
+
+</div><!-- /sec-aluguel -->
+
+<!-- ============================================================ -->
+<!--  ABA 4 – COMPRA E VENDA GERAL                                -->
+<!-- ============================================================ -->
+<div id="sec-compravenda" class="secao">
+
+  <div class="card">
+    <div class="card-header">👤 Vendedor</div>
+    <div class="card-body">
+      <div class="g2">
+        <div class="campo"><label>Nome completo *</label><input id="cv-vnd-nome" placeholder="Nome do vendedor"></div>
+        <div class="campo"><label>CPF</label><input id="cv-vnd-cpf" placeholder="000.000.000-00"></div>
+      </div>
+      <div class="g3" style="margin-top:10px">
+        <div class="campo"><label>RG</label><input id="cv-vnd-rg" placeholder="0000000"></div>
+        <div class="campo"><label>Estado Civil</label>
+          <select id="cv-vnd-ec"><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select>
+        </div>
+        <div class="campo"><label>Profissão</label><input id="cv-vnd-prof" placeholder="Profissão"></div>
+      </div>
+      <div class="campo" style="margin-top:10px"><label>Endereço</label><input id="cv-vnd-end" placeholder="Rua, Nº, Bairro, Cidade – UF"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">👤 Comprador</div>
+    <div class="card-body">
+      <div class="g2">
+        <div class="campo"><label>Nome completo *</label><input id="cv-cmp-nome" placeholder="Nome do comprador"></div>
+        <div class="campo"><label>CPF</label><input id="cv-cmp-cpf" placeholder="000.000.000-00"></div>
+      </div>
+      <div class="g3" style="margin-top:10px">
+        <div class="campo"><label>RG</label><input id="cv-cmp-rg" placeholder="0000000"></div>
+        <div class="campo"><label>Estado Civil</label>
+          <select id="cv-cmp-ec"><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select>
+        </div>
+        <div class="campo"><label>Profissão</label><input id="cv-cmp-prof" placeholder="Profissão"></div>
+      </div>
+      <div class="campo" style="margin-top:10px"><label>Endereço</label><input id="cv-cmp-end" placeholder="Rua, Nº, Bairro, Cidade – UF"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">📦 Objeto da Venda</div>
+    <div class="card-body">
+      <div class="g2">
+        <div class="campo"><label>Tipo do bem *</label>
+          <select id="cv-tipo"><option>Imóvel residencial</option><option>Imóvel comercial</option><option>Terreno</option><option>Lote</option><option>Maquinário / Equipamento</option><option>Outro bem</option></select>
+        </div>
+        <div class="campo"><label>Valor (R$) *</label><input id="cv-valor" placeholder="Ex: 120.000,00"></div>
+      </div>
+      <div class="campo" style="margin-top:10px"><label>Descrição completa do bem *</label>
+        <textarea id="cv-desc" placeholder="Ex: Imóvel residencial com área de 180m², 3 quartos, sala, cozinha e 2 banheiros, situado na Rua X, nº 00, Bairro Y, Jacobina – BA. Matrícula nº 00000 no Cartório de Registro de Imóveis."></textarea>
+      </div>
+      <div class="g2" style="margin-top:10px">
+        <div class="campo"><label>Forma de pagamento</label>
+          <select id="cv-pgto"><option>À vista</option><option>PIX / Transferência</option><option>Cheque</option><option>Financiamento bancário</option><option>Entrada + parcelas</option></select>
+        </div>
+        <div class="campo"><label>Data do contrato</label><input id="cv-data" placeholder="DD/MM/AAAA"></div>
+      </div>
+      <div class="campo" style="margin-top:10px"><label>Observações / Cláusulas especiais</label>
+        <textarea id="cv-obs" placeholder="Ex: O bem é vendido no estado em que se encontra, livre de quaisquer ônus, dívidas ou pendências."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🚀 Gerar Contrato</div>
+    <div class="card-body">
+      <div class="acoes">
+        <button class="btn-g btn-word" onclick="gerarContratoWord('compravenda')">W Baixar Word (.docx)</button>
+        <button class="btn-g btn-pdf" onclick="baixarPdf('compravenda')">📄 Baixar PDF</button>
+        <button class="btn-g btn-prev" onclick="previewContrato('compravenda')">👁️ Ver prévia</button>
+      </div>
+      <div class="aviso">💡 Os arquivos são salvos direto no computador. Se aparecer uma confirmação, clique em permitir.</div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--borda)">
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+          <div class="campo" style="flex:1;min-width:200px">
+            <label>📲 WhatsApp do comprador</label>
+            <input id="cpv-wpp" placeholder="(74) 99999-9999" style="font-size:.93rem">
+          </div>
+          <button class="btn-g btn-verde" style="flex:0 0 auto;min-width:auto;padding:10px 18px" onclick="enviarWppDoc('compravenda')">🟢 Enviar pelo WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="preview-wrap" id="prev-compravenda">
+    <div class="card"><div class="card-header">👁️ Pré-visualização</div>
+    <div class="card-body"><div class="tag-prev">📋 Use Ctrl+P para salvar como PDF</div>
+    <div id="cont-preview-compravenda"></div></div></div>
+  </div>
+
+</div><!-- /sec-compravenda -->
+
+<!-- ============================================================ -->
+<!--  ABA 5 – GOV.BR / INSS                                       -->
+<!-- ============================================================ -->
+<div id="sec-govbr" class="secao">
+
+  <!-- CHECKLIST -->
+  <div class="card">
+    <div class="card-header">📋 Guia de Atendimentos Gov.br</div>
+    <div class="card-body">
+
+      <div class="sep">🔑 Criar Conta Gov.br (Nível Prata)</div>
+      <div class="checklist-item"><div class="ci-num">1</div><div class="ci-txt"><strong>Acesse gov.br/acesso</strong><small>Abrir no navegador: acesso.gov.br → clique em "Criar sua conta"</small></div></div>
+      <div class="checklist-item"><div class="ci-num">2</div><div class="ci-txt"><strong>Digite o CPF da pessoa</strong><small>Verificar se já existe conta cadastrada. Se existir, ir para "Recuperar Senha"</small></div></div>
+      <div class="checklist-item"><div class="ci-num">3</div><div class="ci-txt"><strong>Dados pessoais</strong><small>Preencher nome completo, data de nascimento, nome da mãe (exatamente como no CPF da Receita)</small></div></div>
+      <div class="checklist-item"><div class="ci-num">4</div><div class="ci-txt"><strong>Criar e-mail de acesso</strong> <span class="nivel-badge nb-prata">Prata</span><small>O e-mail será o login da pessoa. Anotar para ela.</small></div></div>
+      <div class="checklist-item"><div class="ci-num">5</div><div class="ci-txt"><strong>Definir senha</strong><small>Mínimo 8 caracteres com letras e números. Anotar a senha em lugar seguro.</small></div></div>
+      <div class="checklist-item"><div class="ci-num">6</div><div class="ci-txt"><strong>Validação por biometria / selfie</strong> <span class="nivel-badge nb-ouro">Ouro</span><small>Para nível Ouro: app Gov.br no celular → validar com câmera frontal (rosto)</small></div></div>
+      <div class="checklist-item"><div class="ci-num">7</div><div class="ci-txt"><strong>Instalar app Gov.br no celular (se quiser)</strong><small>Disponível na Play Store e App Store. Login com CPF e senha criados.</small></div></div>
+
+      <div class="sep">🔒 Recuperar Senha Gov.br</div>
+      <div class="checklist-item"><div class="ci-num">1</div><div class="ci-txt"><strong>Acesse acesso.gov.br</strong><small>Clique em "Entrar com Gov.br" → "Esqueci minha senha"</small></div></div>
+      <div class="checklist-item"><div class="ci-num">2</div><div class="ci-txt"><strong>Informe o CPF</strong><small>Verificar qual e-mail está cadastrado na conta</small></div></div>
+      <div class="checklist-item"><div class="ci-num">3</div><div class="ci-txt"><strong>Enviar código por e-mail ou SMS</strong><small>Escolher o método disponível. Verificar caixa de spam no e-mail.</small></div></div>
+      <div class="checklist-item"><div class="ci-num">4</div><div class="ci-txt"><strong>Inserir código recebido</strong><small>Código válido por 15 minutos</small></div></div>
+      <div class="checklist-item"><div class="ci-num">5</div><div class="ci-txt"><strong>Criar nova senha</strong><small>Mínimo 8 caracteres. Anotar para a pessoa.</small></div></div>
+
+      <div class="sep">📱 Meu INSS</div>
+      <div class="checklist-item"><div class="ci-num">1</div><div class="ci-txt"><strong>App Meu INSS na Play Store</strong><small>Ou acesse pelo site: meu.inss.gov.br</small></div></div>
+      <div class="checklist-item"><div class="ci-num">2</div><div class="ci-txt"><strong>Login com Gov.br</strong><small>Usar o CPF e a senha Gov.br criados/recuperados</small></div></div>
+      <div class="checklist-item"><div class="ci-num">3</div><div class="ci-txt"><strong>Serviços disponíveis</strong><small>Extrato de benefícios, agendamento, consulta de contribuições, pedido de aposentadoria</small></div></div>
+
+      <div class="sep">📄 CNH Digital / Carteira de Motorista</div>
+      <div class="checklist-item"><div class="ci-num">1</div><div class="ci-txt"><strong>App Carteira Digital de Trânsito</strong><small>Baixar na Play Store ou App Store</small></div></div>
+      <div class="checklist-item"><div class="ci-num">2</div><div class="ci-txt"><strong>Login com Gov.br (nível Prata ou Ouro)</strong><small>Precisa ter nível Prata no mínimo para acessar CNH digital</small></div></div>
+      <div class="checklist-item"><div class="ci-num">3</div><div class="ci-txt"><strong>Aceitar termos e confirmar dados</strong><small>CNH digital fica disponível na tela principal do app</small></div></div>
+
+    </div>
+  </div>
+
+  <!-- REGISTRO DE ATENDIMENTO -->
+  <div class="card">
+    <div class="card-header">📝 Registrar Atendimento Gov.br</div>
+    <div class="card-body">
+      <div class="g3">
+        <div class="campo" style="grid-column:1/3"><label>Nome do cliente *</label><input id="g-nome" placeholder="Nome completo"></div>
+        <div class="campo"><label>CPF</label><input id="g-cpf" placeholder="000.000.000-00"></div>
+      </div>
+      <div class="g3" style="margin-top:10px">
+        <div class="campo"><label>Telefone</label><input id="g-tel" placeholder="(74) 99999-9999"></div>
+        <div class="campo"><label>Serviço realizado *</label>
+          <select id="g-serv">
+            <option>Criar conta Gov.br</option>
+            <option>Recuperar senha Gov.br</option>
+            <option>Atualizar e-mail Gov.br</option>
+            <option>Instalar app Meu INSS</option>
+            <option>Consultar extrato INSS</option>
+            <option>Instalar CNH Digital</option>
+            <option>Instalar app Carteira de Trânsito</option>
+            <option>Instalar app Gov.br</option>
+            <option>Consulta CRLV</option>
+            <option>Certidão negativa</option>
+            <option>Outro serviço Gov</option>
+          </select>
+        </div>
+        <div class="campo"><label>Data</label><input id="g-data" placeholder="DD/MM/AAAA"></div>
+      </div>
+      <div class="g2" style="margin-top:10px">
+        <div class="campo"><label>Nível da conta Gov.br</label>
+          <select id="g-nivel"><option value="">— não verificado —</option><option>Bronze</option><option>Prata</option><option>Ouro</option></select>
+        </div>
+        <div class="campo"><label>Observações</label><input id="g-obs" placeholder="Ex: E-mail cadastrado: ..."></div>
+      </div>
+      <div class="g2" style="margin-top:10px">
+        <div class="campo"><label>🔑 Senha criada (para envio)</label><input id="g-senha" type="text" placeholder="Senha definida para o cliente" autocomplete="off"></div>
+        <div class="campo"><label>WhatsApp do cliente</label><input id="g-wpp" type="text" placeholder="(74) 99999-9999"></div>
+      </div>
+      <div class="acoes" style="margin-top:14px;flex-wrap:wrap;gap:10px">
+        <button class="btn-g btn-verde" style="max-width:260px" onclick="registrarAtend()">✔ Registrar Atendimento</button>
+        <button class="btn-g" style="max-width:260px;background:#25D366;color:#fff;box-shadow:0 3px 10px rgba(37,211,102,.3)" onclick="enviarWhatsApp()">📲 Enviar Login+Senha pelo WhatsApp</button>
+      </div>
+      <div class="aviso" style="margin-top:12px">💡 O botão do WhatsApp abre o app/site com a mensagem já pronta para você enviar ao cliente. A senha <strong>não é salva</strong> no histórico por segurança.</div>
+    </div>
+  </div>
+
+  <!-- HISTÓRICO -->
+  <div class="card">
+    <div class="card-header">📊 Histórico de Atendimentos</div>
+    <div class="card-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <input id="hist-busca" placeholder="🔍 Buscar por nome ou CPF..." style="max-width:280px;padding:7px 11px;border:1.5px solid var(--borda);border-radius:7px;font-size:.88rem;" oninput="renderHistorico()">
+        <button class="btn-g btn-pdf" style="max-width:200px;padding:9px 14px;font-size:.85rem" onclick="exportarHistoricoWord()">W Exportar Histórico</button>
+      </div>
+      <details style="margin-bottom:12px;font-size:.85rem"><summary style="cursor:pointer;color:var(--azul-m);font-weight:600">Importar histórico do sistema antigo</summary>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><input id="imp-file" type="file" accept=".json,application/json"><button class="btn-g" style="max-width:180px;padding:8px 14px;font-size:.85rem" onclick="importarAtendimentos()">Importar</button></div>
+        <p style="color:var(--cinza);margin-top:6px">Use o arquivo <i>backup-atendimentos-dinamus.json</i> baixado do sistema antigo. Importar de novo não duplica.</p>
+      </details>
+      <div id="hist-container">
+        <div class="hist-vazio">Nenhum atendimento registrado ainda.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /sec-govbr -->
+</div><!-- /container -->
+
+<script>
+// ============================================================
+// FOTO
+// ============================================================
+let fotoBase64 = null;
+function carregarFoto(e){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    fotoBase64=ev.target.result;
+    const prev=document.getElementById('foto-preview');
+    prev.innerHTML=`<img src="${fotoBase64}" style="width:100%;height:100%;object-fit:cover">`;
+    document.getElementById('foto-remover').style.display='block';
+  };
+  r.readAsDataURL(f);
+}
+function removerFoto(){
+  fotoBase64=null;
+  const prev=document.getElementById('foto-preview');
+  prev.innerHTML='<span style="font-size:2rem">📷</span><span style="font-size:.72rem;color:var(--cinza);margin-top:4px">Clique para<br>adicionar</span>';
+  document.getElementById('foto-remover').style.display='none';
+  document.getElementById('foto-input').value='';
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function obterDl(){
+  const tentativa=Promise.resolve(null);
+  const limite=new Promise(r=>setTimeout(()=>r(null),8000));
+  return Promise.race([tentativa,limite]);
+}
+obterDl();
+function toast(msg,ok){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}
+  t.textContent=msg;
+  t.className='toast '+(ok?'ok':'err');
+  t.style.display='block';
+  clearTimeout(t._h);
+  t._h=setTimeout(()=>{t.style.display='none';},ok?4000:9000);
+}
+window.addEventListener('error',e=>toast('Erro: '+(e.message||'falha inesperada'),false));
+window.addEventListener('unhandledrejection',e=>toast('Erro: '+((e.reason&&e.reason.message)||e.reason||'falha inesperada'),false));
+window.alert=function(m){ const s=String(m); toast(s,/^✔/.test(s)); };
+
+function v(id){ return (document.getElementById(id)||{}).value||''; }
+function dataHoje(){
+  const d=new Date();
+  return d.toLocaleDateString('pt-BR');
+}
+
+function mudarAba(id, btn){
+  document.querySelectorAll('.secao').forEach(s=>s.classList.remove('ativa'));
+  document.querySelectorAll('.aba').forEach(b=>b.classList.remove('ativa'));
+  document.getElementById('sec-'+id).classList.add('ativa');
+  btn.classList.add('ativa');
+}
+
+// ============================================================
+// BLOCOS DINÂMICOS
+// ============================================================
+const tmplFormacao=`<button class="btn-rm" onclick="this.parentElement.remove()">✕</button>
+<div class="g2"><div class="campo"><label>Curso / Nível</label><input class="f-curso" placeholder="Ex: Técnico em Informática"></div>
+<div class="campo"><label>Instituição</label><input class="f-inst" placeholder="Ex: IFBA"></div></div>
+<div class="g2" style="margin-top:10px">
+<div class="campo"><label>Ano</label><input class="f-ano" placeholder="2022"></div>
+<div class="campo"><label>Status</label><select class="f-status"><option>Concluído</option><option>Em andamento</option><option>Trancado</option></select></div>
+</div>`;
+
+const tmplExp=`<button class="btn-rm" onclick="this.parentElement.remove()">✕</button>
+<div class="g2"><div class="campo"><label>Cargo</label><input class="e-cargo" placeholder="Ex: Caixa"></div>
+<div class="campo"><label>Empresa</label><input class="e-emp" placeholder="Ex: Supermercado"></div></div>
+<div class="g3" style="margin-top:10px">
+<div class="campo"><label>Início</label><input class="e-ini" placeholder="MM/AAAA"></div>
+<div class="campo"><label>Fim</label><input class="e-fim" placeholder="MM/AAAA ou Atual"></div>
+<div class="campo"><label>Cidade</label><input class="e-cid" placeholder="Jacobina – BA"></div>
+</div>
+<div class="campo" style="margin-top:10px"><label>Atividades</label><textarea class="e-desc"></textarea></div>`;
+
+const tmplCurso=`<button class="btn-rm" onclick="this.parentElement.remove()">✕</button>
+<div class="g3"><div class="campo" style="grid-column:1/3"><label>Nome do curso</label><input class="c-nome" placeholder="Ex: Excel Avançado"></div>
+<div class="campo"><label>Ano</label><input class="c-ano" placeholder="2024"></div></div>
+<div class="campo" style="margin-top:10px"><label>Instituição</label><input class="c-inst" placeholder="Ex: SENAI, Udemy..."></div>`;
+
+function addBloco(contId, tmpl){
+  const c=document.getElementById(contId);
+  const d=document.createElement('div');
+  d.className='bloco';
+  d.innerHTML=tmpl;
+  c.appendChild(d);
+}
+
+// ============================================================
+// CURRÍCULO
+// ============================================================
+function coletarCV(){
+  const formacoes=[];
+  document.querySelectorAll('#formacao-cont .bloco').forEach(b=>{
+    const c=b.querySelector('.f-curso')?.value.trim();
+    if(c) formacoes.push({curso:c,inst:b.querySelector('.f-inst')?.value.trim()||'',ano:b.querySelector('.f-ano')?.value.trim()||'',status:b.querySelector('.f-status')?.value||''});
+  });
+  const exps=[];
+  document.querySelectorAll('#exp-cont .bloco').forEach(b=>{
+    const c=b.querySelector('.e-cargo')?.value.trim();
+    if(c) exps.push({cargo:c,emp:b.querySelector('.e-emp')?.value.trim()||'',ini:b.querySelector('.e-ini')?.value.trim()||'',fim:b.querySelector('.e-fim')?.value.trim()||'',cid:b.querySelector('.e-cid')?.value.trim()||'',desc:b.querySelector('.e-desc')?.value.trim()||''});
+  });
+  const cursos=[];
+  document.querySelectorAll('#cursos-cont .bloco').forEach(b=>{
+    const n=b.querySelector('.c-nome')?.value.trim();
+    if(n) cursos.push({nome:n,ano:b.querySelector('.c-ano')?.value.trim()||'',inst:b.querySelector('.c-inst')?.value.trim()||''});
+  });
+  const habs=v('habilidades').split('\n').map(h=>h.trim()).filter(Boolean);
+  return{nome:v('nome'),nasc:v('nascimento'),tel:v('telefone'),email:v('email'),cidade:v('cidade'),linkedin:v('linkedin'),ec:v('estadocivil'),cargo:v('cargo'),obj:v('objetivo'),cnh:v('cnh'),disp:v('disponib'),outros:v('outros'),formacoes,exps,cursos,habs};
+}
+
+function previewCurriculo(){
+  const d=coletarCV();
+  if(!d.nome){alert('Preencha o nome do candidato.');return;}
+  const contato=[d.tel,d.email,d.linkedin,d.cidade].filter(Boolean).join(' | ');
+  const infos=[d.nasc?'Nasc: '+d.nasc:'',d.ec,d.cnh?'CNH: '+d.cnh:''].filter(Boolean).join(' · ');
+  // cabeçalho com ou sem foto
+  if(fotoBase64){
+    h=`<div style="display:flex;align-items:flex-start;gap:18px;margin-bottom:14px;border-bottom:2px solid #1a3a5c;padding-bottom:12px">
+      <img src="${fotoBase64}" style="width:90px;height:108px;object-fit:cover;border-radius:4px;border:1px solid #ccc;flex-shrink:0">
+      <div style="flex:1">
+        <div class="cv-nome" style="text-align:left">${d.nome}</div>
+        <div style="font-size:9.5pt;color:#000;margin-top:4px">${contato}</div>
+        ${infos?'<div style="font-size:9.5pt;color:#000;margin-top:2px">'+infos+'</div>':''}
+      </div></div>`;
+  } else {
+    h=`<div class="cv-nome">${d.nome}</div>
+<div class="cv-cont">${contato}${infos?'<br>'+infos:''}</div>`;
+  }
+  h+=`<div class="cv-st">Objetivo Profissional</div><p style="font-size:10pt">${d.cargo}${d.obj?'. '+d.obj:'.'}</p>`;
+  if(d.formacoes.length){
+    h+=`<div class="cv-st">Formação Acadêmica</div>`;
+    d.formacoes.forEach(f=>{h+=`<div style="margin-bottom:8px"><div class="cv-il1">${f.curso}</div><div class="cv-il2">${f.inst}${f.ano?' — '+f.ano:''}${f.status&&f.status!='Concluído'?' ('+f.status+')':''}</div></div>`;});
+  }
+  if(d.exps.length){
+    h+=`<div class="cv-st">Experiência Profissional</div>`;
+    d.exps.forEach(e=>{h+=`<div style="margin-bottom:8px"><div class="cv-il1">${e.cargo} — ${e.emp}</div><div class="cv-il2">${[e.ini&&e.fim?e.ini+' a '+e.fim:e.ini,e.cid].filter(Boolean).join(' · ')}</div>${e.desc?'<div class="cv-desc">'+e.desc+'</div>':''}</div>`;});
+  }
+  if(d.habs.length){h+=`<div class="cv-st">Habilidades e Competências</div><ul class="cv-ul">${d.habs.map(h=>'<li>'+h+'</li>').join('')}</ul>`;}
+  if(d.cursos.length){
+    h+=`<div class="cv-st">Cursos e Certificações</div>`;
+    d.cursos.forEach(c=>{h+=`<div style="margin-bottom:8px"><div class="cv-il1">${c.nome}${c.ano?' ('+c.ano+')':''}</div>${c.inst?'<div class="cv-il2">'+c.inst+'</div>':''}</div>`;});
+  }
+  const ads=[d.disp?'Disponibilidade: '+d.disp:'',d.outros].filter(Boolean);
+  if(ads.length){h+=`<div class="cv-st">Informações Adicionais</div><p style="font-size:10pt">${ads.join(' · ')}</p>`;}
+  document.getElementById('cv-preview').innerHTML=h;
+  const pw=document.getElementById('prev-cv');
+  pw.classList.add('vis');
+  pw.scrollIntoView({behavior:'smooth'});
+}
+
+let __sampleP=null;
+function obterSample(){
+  if(!__sampleP){
+    __sampleP=Promise.resolve(null);
+  }
+  return __sampleP;
+}
+obterSample().then(s=>{ if(s){ const c=document.getElementById('card-colar'); if(c) c.style.display='block'; } });
+
+const PROMPT_CV=`Você organiza dados para um currículo brasileiro. Leia o texto abaixo (pode estar bagunçado, vindo de WhatsApp ou anotações) e responda SOMENTE com um objeto JSON neste formato. Use "" ou [] quando a informação não existir no texto e NUNCA invente dados como nomes, datas, empresas ou telefones.
+{"nome":"","nascimento":"DD/MM/AAAA","telefone":"","email":"","cidade":"Cidade – UF","linkedin":"","estadocivil":"","cargo":"cargo ou área pretendida","objetivo":"1 ou 2 frases profissionais baseadas só no texto","formacoes":[{"curso":"","inst":"","ano":"","status":"Concluído"}],"experiencias":[{"cargo":"","empresa":"","inicio":"MM/AAAA","fim":"MM/AAAA ou Atual","cidade":"","atividades":"2 ou 3 frases com verbos de ação, baseadas no texto"}],"cursos":[{"nome":"","ano":"","instituicao":""}],"habilidades":[""],"cnh":"","disponibilidade":"","outros":""}
+Regras: estadocivil deve ser um destes: "", "Solteiro(a)", "Casado(a)", "Divorciado(a)", "Viúvo(a)", "União estável". status deve ser "Concluído", "Em andamento" ou "Trancado". cnh deve ser "", "Categoria A", "Categoria B", "Categorias A/B", "Categoria C" ou "Categoria D". disponibilidade deve ser "", "Imediata", "15 dias", "30 dias", "Período integral", "Apenas manhã" ou "Apenas tarde". Corrija ortografia e capitalização de nomes, cargos e cidades. Se houver só a idade e não a data de nascimento, deixe nascimento vazio. Coloque em experiencias apenas trabalhos e, em cursos, apenas cursos e certificações. Ordene experiências e formações da mais recente para a mais antiga.
+
+TEXTO:
+`;
+
+function preencherCV(d){
+  d=d||{};
+  const limpa=x=>(x==null?'':String(x)).replace(/[<>]/g,'').trim();
+  const set=(id,val)=>{
+    const el=document.getElementById(id); if(!el) return;
+    val=limpa(val); el.value=val;
+    if(el.tagName==='SELECT'&&el.value!==val) el.value='';
+  };
+  set('nome',d.nome);set('nascimento',d.nascimento);set('telefone',d.telefone);set('email',d.email);
+  set('cidade',d.cidade);set('linkedin',d.linkedin);set('estadocivil',d.estadocivil);
+  set('cargo',d.cargo);set('objetivo',d.objetivo);set('cnh',d.cnh);set('disponib',d.disponibilidade);set('outros',d.outros);
+  const habs=Array.isArray(d.habilidades)?d.habilidades.map(limpa).filter(Boolean):[];
+  const hEl=document.getElementById('habilidades'); if(hEl) hEl.value=habs.join('\n');
+  const lista=(contId,tmpl,itens,campos)=>{
+    const c=document.getElementById(contId); if(!c) return;
+    c.innerHTML='';
+    (Array.isArray(itens)&&itens.length?itens:[{}]).forEach(it=>{
+      addBloco(contId,tmpl);
+      const b=c.lastElementChild;
+      campos.forEach(([cls,chave])=>{
+        const el=b.querySelector('.'+cls); if(!el) return;
+        const val=limpa(it&&it[chave]); el.value=val;
+        if(el.tagName==='SELECT'&&el.value!==val) el.value=el.options[0].value;
+      });
+    });
+  };
+  lista('formacao-cont',tmplFormacao,d.formacoes,[['f-curso','curso'],['f-inst','inst'],['f-ano','ano'],['f-status','status']]);
+  lista('exp-cont',tmplExp,d.experiencias,[['e-cargo','cargo'],['e-emp','empresa'],['e-ini','inicio'],['e-fim','fim'],['e-cid','cidade'],['e-desc','atividades']]);
+  lista('cursos-cont',tmplCurso,d.cursos,[['c-nome','nome'],['c-ano','ano'],['c-inst','instituicao']]);
+}
+
+async function organizarCV(){
+  const texto=v('cv-colar').trim();
+  const msg=document.getElementById('cv-colar-msg');
+  if(texto.length<20){ toast('Cole primeiro o texto com os dados do cliente.',false); return; }
+  const sample=await obterSample();
+  if(!sample){ toast('Este recurso só funciona dentro do Claude.',false); return; }
+  const btn=document.getElementById('cv-colar-btn');
+  btn.disabled=true;
+  msg.textContent='Organizando os dados… pode levar alguns segundos.';
+  try{
+    const dados=await sample.json(PROMPT_CV+texto.slice(0,20000));
+    preencherCV(dados);
+    msg.textContent='✔ Campos preenchidos. Confira os dados abaixo e clique em Baixar Word ou Baixar PDF (o PDF já sai pronto para imprimir).';
+    const n=document.getElementById('nome'); if(n) n.scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(e){
+    const c=e&&e.code;
+    msg.textContent=c==='not_granted'?'O uso do Claude não foi permitido nesta página.':c==='rate_limited'?'Muitas tentativas seguidas. Aguarde um pouco e tente de novo.':'Não consegui organizar agora. Tente de novo; se repetir, preencha os campos manualmente.';
+  }finally{ btn.disabled=false; }
+}
+
+async function gerarCurriculoWord(){
+  const d=coletarCV();
+  if(!d.nome){alert('Preencha o nome do candidato.');return;}
+  const{Document,Paragraph,TextRun,AlignmentType,BorderStyle,Packer}=docx;
+  const az='000000';
+  const st=(txt)=>new Paragraph({children:[new TextRun({text:txt,bold:true,color:az,size:22,font:'Arial'})],spacing:{before:200,after:80},border:{bottom:{style:BorderStyle.SINGLE,size:6,color:az}}});
+  const p=(txt,o={})=>new Paragraph({children:[new TextRun({text:txt,size:o.sz||20,font:'Arial',bold:!!o.bold,color:'000000'})],spacing:{after:o.af!==undefined?o.af:60},alignment:o.al||AlignmentType.LEFT});
+  const ch=[];
+  if(fotoBase64){
+    try{
+      const bytes=await fotoBytes();
+      ch.push(new Paragraph({children:[new docx.ImageRun({data:bytes,transformation:{width:90,height:108}})],alignment:AlignmentType.CENTER,spacing:{after:80}}));
+    }catch(e){}
+  }
+  ch.push(new Paragraph({children:[new TextRun({text:d.nome,bold:true,size:40,font:'Arial'})],alignment:AlignmentType.CENTER,spacing:{after:60}}));
+  const cont=[d.tel,d.email,d.linkedin,d.cidade].filter(Boolean).join('  |  ');
+  ch.push(new Paragraph({children:[new TextRun({text:cont,size:18,font:'Arial',color:'000000'})],alignment:AlignmentType.CENTER,spacing:{after:30},border:{bottom:{style:BorderStyle.SINGLE,size:10,color:az}}}));
+  const inf=[d.nasc?'Nasc: '+d.nasc:'',d.ec,d.cnh?'CNH: '+d.cnh:''].filter(Boolean).join('  ·  ');
+  if(inf) ch.push(new Paragraph({children:[new TextRun({text:inf,size:18,font:'Arial',color:'000000'})],alignment:AlignmentType.CENTER,spacing:{after:160}}));
+  ch.push(st('OBJETIVO PROFISSIONAL'));
+  ch.push(p(d.cargo+(d.obj?'. '+d.obj:'.')));
+  if(d.formacoes.length){
+    ch.push(st('FORMAÇÃO ACADÊMICA'));
+    d.formacoes.forEach(f=>{ch.push(p(f.curso,{bold:true,af:20}));const s=[f.inst,f.ano,f.status&&f.status!='Concluído'?'('+f.status+')':''].filter(Boolean).join(' — ');ch.push(p(s,{col:'555555',sz:18,af:80}));});
+  }
+  if(d.exps.length){
+    ch.push(st('EXPERIÊNCIA PROFISSIONAL'));
+    d.exps.forEach(e=>{ch.push(p(e.cargo+' — '+e.emp,{bold:true,af:20}));const s=[e.ini&&e.fim?e.ini+' a '+e.fim:e.ini,e.cid].filter(Boolean).join(' · ');if(s)ch.push(p(s,{col:'555555',sz:18,af:20}));if(e.desc)ch.push(p(e.desc,{af:80,sz:18}));});
+  }
+  if(d.habs.length){ch.push(st('HABILIDADES E COMPETÊNCIAS'));d.habs.forEach(h=>ch.push(new Paragraph({children:[new TextRun({text:'• '+h,size:20,font:'Arial'})],spacing:{after:40}})));}
+  if(d.cursos.length){ch.push(st('CURSOS E CERTIFICAÇÕES'));d.cursos.forEach(c=>{ch.push(p(c.nome+(c.ano?' ('+c.ano+')':''),{bold:true,af:20}));if(c.inst)ch.push(p(c.inst,{col:'555555',sz:18,af:80}));});}
+  const ads=[d.disp?'Disponibilidade: '+d.disp:'',d.outros].filter(Boolean);
+  if(ads.length){ch.push(st('INFORMAÇÕES ADICIONAIS'));ads.forEach(a=>ch.push(p(a)));}
+  const doc=new Document({sections:[{properties:{page:{margin:{top:720,bottom:720,left:900,right:900}}},children:ch}]});
+  await salvarDocx(doc,'curriculo_'+d.nome.replace(/\s+/g,'_').toLowerCase()+'.docx');
+}
+
+// ============================================================
+// CONTRATOS
+// ============================================================
+function dadosVeiculo(){
+  return{
+    vndNome:v('vnd-nome'),vndCpf:v('vnd-cpf'),vndRg:v('vnd-rg'),vndEc:v('vnd-ec'),vndProf:v('vnd-prof'),vndEnd:v('vnd-end'),
+    cmpNome:v('cmp-nome'),cmpCpf:v('cmp-cpf'),cmpRg:v('cmp-rg'),cmpEc:v('cmp-ec'),cmpProf:v('cmp-prof'),cmpEnd:v('cmp-end'),
+    marca:v('v-marca'),modelo:v('v-modelo'),ano:v('v-ano'),cor:v('v-cor'),placa:v('v-placa'),renavam:v('v-renavam'),chassi:v('v-chassi'),comb:v('v-comb'),km:v('v-km'),valor:v('v-valor'),pgto:v('v-pgto'),data:v('v-data')||dataHoje(),obs:v('v-obs')
+  };
+}
+function dadosAluguel(){
+  return{
+    locNome:v('loc-nome'),locCpf:v('loc-cpf'),locRg:v('loc-rg'),locEc:v('loc-ec'),locEnd:v('loc-end'),
+    inqNome:v('inq-nome'),inqCpf:v('inq-cpf'),inqRg:v('inq-rg'),inqEc:v('inq-ec'),inqEnd:v('inq-end'),
+    imEnd:v('im-end'),imTipo:v('im-tipo'),imValor:v('im-valor'),imVenc:v('im-venc'),imDur:v('im-dur'),imIni:v('im-ini'),imData:v('im-data')||dataHoje(),imCaucao:v('im-caucao'),imReaj:v('im-reaj'),imObs:v('im-obs')
+  };
+}
+function dadosCv(){
+  return{
+    vndNome:v('cv-vnd-nome'),vndCpf:v('cv-vnd-cpf'),vndRg:v('cv-vnd-rg'),vndEc:v('cv-vnd-ec'),vndProf:v('cv-vnd-prof'),vndEnd:v('cv-vnd-end'),
+    cmpNome:v('cv-cmp-nome'),cmpCpf:v('cv-cmp-cpf'),cmpRg:v('cv-cmp-rg'),cmpEc:v('cv-cmp-ec'),cmpProf:v('cv-cmp-prof'),cmpEnd:v('cv-cmp-end'),
+    tipo:v('cv-tipo'),valor:v('cv-valor'),desc:v('cv-desc'),pgto:v('cv-pgto'),data:v('cv-data')||dataHoje(),obs:v('cv-obs')
+  };
+}
+
+function htmlContratoVeiculo(d){
+  const id=(t,v)=>v?`<b>${t}:</b> ${v}<br>`:'';
+  return `
+<div class="ct-titulo">Contrato Particular de Compra e Venda de Veículo</div>
+<div class="ct-p">Pelo presente instrumento particular, as partes abaixo identificadas celebram o presente contrato de compra e venda de veículo automotor, nos seguintes termos:</div>
+<div class="ct-p"><b>Cláusula 1ª – Das Partes</b><br>
+<b>VENDEDOR:</b> ${d.vndNome}${d.vndCpf?', CPF '+d.vndCpf:''}${d.vndRg?', RG '+d.vndRg:''}${d.vndEc?', '+d.vndEc:''}${d.vndProf?', '+d.vndProf:''}${d.vndEnd?', residente e domiciliado à '+d.vndEnd:''}.
+</div>
+<div class="ct-p">
+<b>COMPRADOR:</b> ${d.cmpNome}${d.cmpCpf?', CPF '+d.cmpCpf:''}${d.cmpRg?', RG '+d.cmpRg:''}${d.cmpEc?', '+d.cmpEc:''}${d.cmpProf?', '+d.cmpProf:''}${d.cmpEnd?', residente e domiciliado à '+d.cmpEnd:''}.
+</div>
+<div class="ct-p"><b>Cláusula 2ª – Do Objeto</b><br>
+O VENDEDOR transfere ao COMPRADOR, em caráter irrevogável e irretratável, o veículo de sua propriedade, com as seguintes características:<br>
+${id('Marca/Modelo',d.marca+(d.modelo?' '+d.modelo:''))}${id('Ano Fab./Mod.',d.ano)}${id('Cor',d.cor)}${id('Placa',d.placa)}${id('Renavam',d.renavam)}${id('Chassi',d.chassi)}${id('Combustível',d.comb)}${id('Quilometragem',d.km)}
+</div>
+<div class="ct-p"><b>Cláusula 3ª – Do Preço e Forma de Pagamento</b><br>
+O preço total acordado é de <b>R$ ${d.valor}</b>, a ser pago na forma de <b>${d.pgto}</b>. O VENDEDOR declara ter recebido o valor integral nesta data, dando plena quitação ao COMPRADOR.</div>
+<div class="ct-p"><b>Cláusula 4ª – Das Condições do Veículo</b><br>
+O COMPRADOR declara conhecer o estado atual do veículo, tendo-o vistoriado antes da assinatura deste contrato, sendo o mesmo vendido no estado em que se encontra.</div>
+<div class="ct-p"><b>Cláusula 5ª – Da Transferência</b><br>
+O VENDEDOR compromete-se a assinar todos os documentos necessários à transferência do veículo para o nome do COMPRADOR, que fica responsável pelas despesas de transferência, multas e demais encargos a partir desta data.</div>
+${d.obs?`<div class="ct-p"><b>Cláusula 6ª – Disposições Gerais</b><br>${d.obs}</div>`:''}
+<div class="ct-cls">Jacobina – BA, ${d.data}</div>
+<div class="ct-assin">
+<div class="ct-assin-box">${d.vndNome||'___________________________'}<br>Vendedor${d.vndCpf?'<br>CPF: '+d.vndCpf:''}</div>
+<div class="ct-assin-box">${d.cmpNome||'___________________________'}<br>Comprador${d.cmpCpf?'<br>CPF: '+d.cmpCpf:''}</div>
+</div>`;
+}
+
+function htmlContratoAluguel(d){
+  return `
+<div class="ct-titulo">Contrato de Locação de Imóvel</div>
+<div class="ct-p">Pelo presente instrumento particular de Contrato de Locação, as partes abaixo qualificadas celebram o presente contrato, que se regerá pela Lei nº 8.245/91 e pelas cláusulas seguintes:</div>
+<div class="ct-p"><b>Cláusula 1ª – Das Partes</b><br>
+<b>LOCADOR:</b> ${d.locNome}${d.locCpf?', CPF '+d.locCpf:''}${d.locRg?', RG '+d.locRg:''}${d.locEc?', '+d.locEc:''}${d.locEnd?', residente à '+d.locEnd:''}.
+</div>
+<div class="ct-p">
+<b>LOCATÁRIO:</b> ${d.inqNome}${d.inqCpf?', CPF '+d.inqCpf:''}${d.inqRg?', RG '+d.inqRg:''}${d.inqEc?', '+d.inqEc:''}${d.inqEnd?', residente à '+d.inqEnd:''}.
+</div>
+<div class="ct-p"><b>Cláusula 2ª – Do Imóvel</b><br>
+O LOCADOR cede ao LOCATÁRIO, para fins de uso ${d.imTipo==='Ponto Comercial'?'comercial':'residencial'}, o imóvel (${d.imTipo}) situado à <b>${d.imEnd}</b>.</div>
+<div class="ct-p"><b>Cláusula 3ª – Do Prazo</b><br>
+O prazo de locação é de <b>${d.imDur}</b>, com início em <b>${d.imIni}</b>. Findo o prazo, caso nenhuma das partes manifeste interesse de encerrar o contrato, este ficará prorrogado automaticamente por prazo indeterminado.</div>
+<div class="ct-p"><b>Cláusula 4ª – Do Aluguel</b><br>
+O aluguel mensal é de <b>R$ ${d.imValor}</b>, a ser pago até o <b>${d.imVenc||'dia 10 de cada mês'}</b>, por depósito bancário, PIX ou outro meio acordado entre as partes. O aluguel será reajustado anualmente com base no índice <b>${d.imReaj}</b>.</div>
+${d.imCaucao?`<div class="ct-p"><b>Cláusula 5ª – Da Garantia</b><br>O LOCATÁRIO deposita a título de caução o valor de <b>${d.imCaucao}</b>, que será devolvido ao final da locação, descontados eventuais danos ao imóvel.</div>`:''}
+<div class="ct-p"><b>Cláusula ${d.imCaucao?6:5}ª – Das Obrigações do Locatário</b><br>
+O LOCATÁRIO obriga-se a: conservar o imóvel em boas condições; não sublocar sem autorização escrita do LOCADOR; pagar pontualmente o aluguel e as contas de água, luz e demais serviços.</div>
+${d.imObs?`<div class="ct-p"><b>Disposições Especiais</b><br>${d.imObs}</div>`:''}
+<div class="ct-cls">Jacobina – BA, ${d.imData}</div>
+<div class="ct-assin">
+<div class="ct-assin-box">${d.locNome||'___________________________'}<br>Locador${d.locCpf?'<br>CPF: '+d.locCpf:''}</div>
+<div class="ct-assin-box">${d.inqNome||'___________________________'}<br>Locatário${d.inqCpf?'<br>CPF: '+d.inqCpf:''}</div>
+</div>`;
+}
+
+function htmlContratoCv(d){
+  return `
+<div class="ct-titulo">Contrato Particular de Compra e Venda<br>${d.tipo}</div>
+<div class="ct-p">Pelo presente instrumento particular, as partes abaixo qualificadas celebram o presente contrato de compra e venda, que se regerá pelas cláusulas seguintes:</div>
+<div class="ct-p"><b>Cláusula 1ª – Das Partes</b><br>
+<b>VENDEDOR:</b> ${d.vndNome}${d.vndCpf?', CPF '+d.vndCpf:''}${d.vndRg?', RG '+d.vndRg:''}${d.vndEc?', '+d.vndEc:''}${d.vndProf?', '+d.vndProf:''}${d.vndEnd?', residente à '+d.vndEnd:''}.
+</div>
+<div class="ct-p">
+<b>COMPRADOR:</b> ${d.cmpNome}${d.cmpCpf?', CPF '+d.cmpCpf:''}${d.cmpRg?', RG '+d.cmpRg:''}${d.cmpEc?', '+d.cmpEc:''}${d.cmpProf?', '+d.cmpProf:''}${d.cmpEnd?', residente à '+d.cmpEnd:''}.
+</div>
+<div class="ct-p"><b>Cláusula 2ª – Do Objeto</b><br>O VENDEDOR vende ao COMPRADOR o seguinte bem:<br>${d.desc}</div>
+<div class="ct-p"><b>Cláusula 3ª – Do Preço</b><br>
+O preço total é de <b>R$ ${d.valor}</b>, pago na forma de <b>${d.pgto}</b>. O VENDEDOR declara ter recebido o valor integral, dando plena quitação.</div>
+<div class="ct-p"><b>Cláusula 4ª – Das Declarações do Vendedor</b><br>
+O VENDEDOR declara que o bem é de sua legítima propriedade e que se encontra livre de quaisquer ônus, dívidas, hipotecas ou pendências de qualquer natureza.</div>
+<div class="ct-p"><b>Cláusula 5ª – Da Tradição</b><br>
+O VENDEDOR compromete-se a entregar o bem ao COMPRADOR na data de assinatura deste instrumento, transferindo todos os direitos de posse e propriedade.</div>
+${d.obs?`<div class="ct-p"><b>Cláusula 6ª – Disposições Gerais</b><br>${d.obs}</div>`:''}
+<div class="ct-p">As partes elegem o foro da Comarca de Jacobina – BA para dirimir quaisquer dúvidas oriundas deste contrato.</div>
+<div class="ct-cls">Jacobina – BA, ${d.data}</div>
+<div class="ct-assin">
+<div class="ct-assin-box">${d.vndNome||'___________________________'}<br>Vendedor${d.vndCpf?'<br>CPF: '+d.vndCpf:''}</div>
+<div class="ct-assin-box">${d.cmpNome||'___________________________'}<br>Comprador${d.cmpCpf?'<br>CPF: '+d.cmpCpf:''}</div>
+</div>`;
+}
+
+function previewContrato(tipo){
+  let html='',nome='',prevId='',validate='';
+  if(tipo==='veiculo'){
+    const d=dadosVeiculo();
+    if(!d.vndNome||!d.cmpNome){alert('Preencha o nome do vendedor e do comprador.');return;}
+    html=htmlContratoVeiculo(d);prevId='prev-veiculo';
+    document.getElementById('cont-preview-veiculo').innerHTML=html;
+  } else if(tipo==='aluguel'){
+    const d=dadosAluguel();
+    if(!d.locNome||!d.inqNome){alert('Preencha o nome do locador e do locatário.');return;}
+    html=htmlContratoAluguel(d);prevId='prev-aluguel';
+    document.getElementById('cont-preview-aluguel').innerHTML=html;
+  } else {
+    const d=dadosCv();
+    if(!d.vndNome||!d.cmpNome){alert('Preencha o nome do vendedor e do comprador.');return;}
+    html=htmlContratoCv(d);prevId='prev-compravenda';
+    document.getElementById('cont-preview-compravenda').innerHTML=html;
+  }
+  const pw=document.getElementById(prevId);
+  pw.classList.add('vis');
+  pw.scrollIntoView({behavior:'smooth'});
+}
+
+async function gerarContratoWord(tipo){
+  const{Document,Paragraph,TextRun,AlignmentType,BorderStyle,Packer}=docx;
+  let titulo='',partes=[],clausulas=[],data='',nomeArq='contrato';
+  const az='000000';
+  const cl=(t,c)=>([new Paragraph({children:[new TextRun({text:t,bold:true,size:22,font:'Arial',color:az})],spacing:{before:200,after:60}}),new Paragraph({children:[new TextRun({text:c,size:20,font:'Arial'})],spacing:{after:100},alignment:AlignmentType.JUSTIFIED})]);
+  const ch=[];
+
+  if(tipo==='veiculo'){
+    const d=dadosVeiculo();
+    if(!d.vndNome||!d.cmpNome){alert('Preencha vendedor e comprador.');return;}
+    titulo='CONTRATO PARTICULAR DE COMPRA E VENDA DE VEÍCULO';
+    nomeArq='contrato_veiculo_'+d.cmpNome.split(' ')[0].toLowerCase();
+    data=d.data;
+    ch.push(new Paragraph({children:[new TextRun({text:titulo,bold:true,size:28,font:'Arial',color:az})],alignment:AlignmentType.CENTER,spacing:{after:200}}));
+    ch.push(new Paragraph({children:[new TextRun({text:'Pelo presente instrumento particular, as partes celebram o contrato de compra e venda de veículo nos seguintes termos:',size:20,font:'Arial'})],spacing:{after:100},alignment:AlignmentType.JUSTIFIED}));
+    cl('Cláusula 1ª – Das Partes','VENDEDOR: '+d.vndNome+(d.vndCpf?', CPF '+d.vndCpf:'')+(d.vndRg?', RG '+d.vndRg:'')+(d.vndEc?', '+d.vndEc:'')+(d.vndProf?', '+d.vndProf:'')+(d.vndEnd?', residente à '+d.vndEnd:'')+'. COMPRADOR: '+d.cmpNome+(d.cmpCpf?', CPF '+d.cmpCpf:'')+(d.cmpRg?', RG '+d.cmpRg:'')+(d.cmpEc?', '+d.cmpEc:'')+(d.cmpProf?', '+d.cmpProf:'')+(d.cmpEnd?', residente à '+d.cmpEnd:'')+'.').forEach(p=>ch.push(p));
+    cl('Cláusula 2ª – Do Veículo','Marca/Modelo: '+d.marca+' '+d.modelo+'. Ano: '+d.ano+'. Cor: '+d.cor+'. Placa: '+d.placa+'. Renavam: '+d.renavam+'. Chassi: '+d.chassi+'. Quilometragem: '+d.km+'.').forEach(p=>ch.push(p));
+    cl('Cláusula 3ª – Do Preço','O preço acordado é de R$ '+d.valor+', pago na forma de '+d.pgto+'. O VENDEDOR declara ter recebido o valor integral, dando plena quitação.').forEach(p=>ch.push(p));
+    cl('Cláusula 4ª – Das Condições','O COMPRADOR declara conhecer o estado atual do veículo, sendo o mesmo vendido no estado em que se encontra.').forEach(p=>ch.push(p));
+    cl('Cláusula 5ª – Da Transferência','O COMPRADOR fica responsável pelas despesas de transferência, multas e encargos a partir desta data.').forEach(p=>ch.push(p));
+    if(d.obs) cl('Cláusula 6ª – Disposições Gerais',d.obs).forEach(p=>ch.push(p));
+  } else if(tipo==='aluguel'){
+    const d=dadosAluguel();
+    if(!d.locNome||!d.inqNome){alert('Preencha locador e locatário.');return;}
+    titulo='CONTRATO DE LOCAÇÃO DE IMÓVEL';
+    nomeArq='contrato_aluguel_'+d.inqNome.split(' ')[0].toLowerCase();
+    data=d.imData;
+    ch.push(new Paragraph({children:[new TextRun({text:titulo,bold:true,size:28,font:'Arial',color:az})],alignment:AlignmentType.CENTER,spacing:{after:200}}));
+    ch.push(new Paragraph({children:[new TextRun({text:'Pelo presente instrumento particular, nos termos da Lei nº 8.245/91, as partes celebram o presente contrato:',size:20,font:'Arial'})],spacing:{after:100},alignment:AlignmentType.JUSTIFIED}));
+    cl('Cláusula 1ª – Das Partes','LOCADOR: '+d.locNome+(d.locCpf?', CPF '+d.locCpf:'')+(d.locRg?', RG '+d.locRg:'')+'. LOCATÁRIO: '+d.inqNome+(d.inqCpf?', CPF '+d.inqCpf:'')+(d.inqRg?', RG '+d.inqRg:'')+'.').forEach(p=>ch.push(p));
+    cl('Cláusula 2ª – Do Imóvel','O imóvel objeto deste contrato ('+d.imTipo+') está situado à '+d.imEnd+'.').forEach(p=>ch.push(p));
+    cl('Cláusula 3ª – Do Prazo','Duração: '+d.imDur+', com início em '+d.imIni+'.').forEach(p=>ch.push(p));
+    cl('Cláusula 4ª – Do Aluguel','Valor mensal: R$ '+d.imValor+', vencimento: '+d.imVenc+'. Reajuste anual: '+d.imReaj+'.').forEach(p=>ch.push(p));
+    if(d.imCaucao) cl('Cláusula 5ª – Da Garantia','Caução: '+d.imCaucao).forEach(p=>ch.push(p));
+    if(d.imObs) cl('Disposições Especiais',d.imObs).forEach(p=>ch.push(p));
+  } else {
+    const d=dadosCv();
+    if(!d.vndNome||!d.cmpNome){alert('Preencha vendedor e comprador.');return;}
+    titulo='CONTRATO PARTICULAR DE COMPRA E VENDA — '+d.tipo.toUpperCase();
+    nomeArq='contrato_'+d.tipo.split(' ')[0].toLowerCase()+'_'+d.cmpNome.split(' ')[0].toLowerCase();
+    data=d.data;
+    ch.push(new Paragraph({children:[new TextRun({text:titulo,bold:true,size:26,font:'Arial',color:az})],alignment:AlignmentType.CENTER,spacing:{after:200}}));
+    cl('Cláusula 1ª – Das Partes','VENDEDOR: '+d.vndNome+(d.vndCpf?', CPF '+d.vndCpf:'')+'. COMPRADOR: '+d.cmpNome+(d.cmpCpf?', CPF '+d.cmpCpf:'')+'.').forEach(p=>ch.push(p));
+    cl('Cláusula 2ª – Do Objeto',d.desc).forEach(p=>ch.push(p));
+    cl('Cláusula 3ª – Do Preço','Valor: R$ '+d.valor+'. Pagamento: '+d.pgto+'. O VENDEDOR dá plena quitação.').forEach(p=>ch.push(p));
+    cl('Cláusula 4ª – Das Declarações','O bem é vendido livre de ônus, dívidas ou pendências de qualquer natureza.').forEach(p=>ch.push(p));
+    if(d.obs) cl('Cláusula 5ª – Disposições Gerais',d.obs).forEach(p=>ch.push(p));
+  }
+
+  // Assinaturas
+  ch.push(new Paragraph({children:[new TextRun({text:'Jacobina – BA, '+data,size:20,font:'Arial'})],alignment:AlignmentType.CENTER,spacing:{before:400,after:400}}));
+
+  const ass=tipo==='veiculo'?[[v('vnd-nome'),'Vendedor'],[v('cmp-nome'),'Comprador']]:tipo==='aluguel'?[[v('loc-nome'),'Locador'],[v('inq-nome'),'Locatário']]:[[v('cv-vnd-nome'),'Vendedor'],[v('cv-cmp-nome'),'Comprador']];
+  ass.forEach(([n,f])=>{
+    ch.push(new Paragraph({children:[new TextRun({text:'_______________________________________',size:20,font:'Arial'})],alignment:AlignmentType.CENTER,spacing:{before:500,after:0}}));
+    ch.push(new Paragraph({children:[new TextRun({text:n+' — '+f,size:20,font:'Arial'})],alignment:AlignmentType.CENTER,spacing:{after:0}}));
+  });
+  const doc=new Document({sections:[{properties:{page:{margin:{top:900,bottom:900,left:1080,right:1080}}},children:ch}]});
+  await salvarDocx(doc,nomeArq+'.docx');
+}
+
+// ============================================================
+// DOWNLOAD
+// ============================================================
+async function salvarBlob(blob,filename){
+  if(!blob||blob.size<200){ toast('O arquivo saiu vazio ('+(blob?blob.size:0)+' bytes). Tente de novo.',false); return; }
+  const dl=await obterDl();
+  if(dl){
+    const tentativas=[()=>blob,()=>blob.arrayBuffer().then(b=>new Uint8Array(b)),()=>blob.arrayBuffer()];
+    let ultimo=null;
+    for(const fazer of tentativas){
+      try{
+        const data=await fazer();
+        await dl.save({filename,data});
+        toast('✔ Arquivo salvo: '+filename+' ('+Math.max(1,Math.round(blob.size/1024))+' KB)',true);
+        return;
+      }catch(e){
+        ultimo=e;
+        if(!/data|type|blob|buffer|invalid|expect|accept/i.test(String((e&&e.message)||e))) break;
+      }
+    }
+    toast('Não foi possível salvar: '+String((ultimo&&ultimo.message)||ultimo),false);
+    return;
+  }
+  try{
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+    toast('✔ Arquivo baixado: '+filename,true);
+  }catch(e){ toast('Erro ao salvar: '+e.message,false); }
+}
+
+async function salvarDocx(doc,filename){
+  try{
+    const blob=await docx.Packer.toBlob(doc);
+    await salvarBlob(blob,filename);
+  }catch(e){ toast('Erro ao gerar o Word: '+e.message,false); }
+}
+
+function htmlLinhas(html){
+  return html.split(/<br\s*\/?>/i).map(h=>{const t=document.createElement('div');t.innerHTML=h;return t.textContent.replace(/\s+/g,' ').trim();}).filter(Boolean);
+}
+
+function fotoJpegUrl(){
+  return new Promise((res,rej)=>{
+    const img=new Image();
+    img.onload=()=>{
+      const W=300,H=360,c=document.createElement('canvas');c.width=W;c.height=H;
+      const ctx=c.getContext('2d');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+      const r=Math.max(W/img.width,H/img.height),w=img.width*r,h=img.height*r;
+      ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+      res(c.toDataURL('image/jpeg',.9));
+    };
+    img.onerror=rej;
+    img.src=fotoBase64;
+  });
+}
+
+function novoPdf(fonte){
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+  const W=210,H=297,M=18,CW=W-2*M;
+  let y=M;
+  const w={
+    espaco(h){ if(y+h>H-M){pdf.addPage();y=M;} },
+    avanca(h){ y+=h; },
+    texto(t,o={}){
+      const size=o.size||10.5,bold=!!o.bold,cor=[0,0,0],gap=o.gap===undefined?1.5:o.gap;
+      pdf.setFont(fonte,bold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(cor[0],cor[1],cor[2]);
+      const lh=size*0.3528*1.4;
+      pdf.splitTextToSize(String(t),CW).forEach(l=>{
+        w.espaco(lh);
+        if(o.align==='center') pdf.text(l,W/2,y+lh*0.75,{align:'center'}); else pdf.text(l,M,y+lh*0.75);
+        y+=lh;
+      });
+      y+=gap;
+    },
+    linha(){ pdf.setDrawColor(0,0,0);pdf.setLineWidth(0.4);pdf.line(M,y,W-M,y);y+=2.5; },
+    imagem(url,iw,ih){ w.espaco(ih+3);pdf.addImage(url,'JPEG',(W-iw)/2,y,iw,ih);y+=ih+3; },
+    assinaturas(caixas){
+      w.espaco(45);y+=22;
+      const topo=y;
+      pdf.setDrawColor(0,0,0);pdf.setLineWidth(0.3);
+      caixas.forEach((linhas,i)=>{
+        const cx=M+CW*(i===0?0.25:0.75);
+        pdf.line(cx-38,topo,cx+38,topo);
+        pdf.setFont(fonte,'normal');pdf.setFontSize(10);pdf.setTextColor(0,0,0);
+        linhas.forEach((l,k)=>pdf.text(l,cx,topo+5+k*5,{align:'center'}));
+      });
+      y=topo+5+Math.max(...caixas.map(c=>c.length))*5;
+    },
+    blob(){ return pdf.output('blob'); }
+  };
+  return w;
+}
+
+async function pdfCurriculo(d){
+  const w=novoPdf('helvetica');
+  if(fotoBase64){ try{ w.imagem(await fotoJpegUrl(),26,31); }catch(e){} }
+  w.texto(d.nome,{size:20,bold:true,align:'center',gap:1});
+  const cont=[d.tel,d.email,d.linkedin,d.cidade].filter(Boolean).join('  |  ');
+  if(cont) w.texto(cont,{size:9.5,align:'center',color:[68,68,68],gap:1});
+  const inf=[d.nasc?'Nasc: '+d.nasc:'',d.ec,d.cnh?'CNH: '+d.cnh:''].filter(Boolean).join('  ·  ');
+  if(inf) w.texto(inf,{size:9.5,align:'center',color:[102,102,102],gap:1});
+  w.linha();
+  const sec=t=>{ w.espaco(16);w.texto(t,{size:10.5,bold:true,color:[26,58,92],gap:0.5});w.linha(); };
+  sec('OBJETIVO PROFISSIONAL');
+  w.texto(d.cargo+(d.obj?'. '+d.obj:'.'));
+  if(d.formacoes.length){
+    sec('FORMAÇÃO ACADÊMICA');
+    d.formacoes.forEach(f=>{
+      w.espaco(12);w.texto(f.curso,{bold:true,gap:0});
+      const s=[f.inst,f.ano,f.status&&f.status!=='Concluído'?'('+f.status+')':''].filter(Boolean).join(' — ');
+      w.texto(s||' ',{size:9.5,color:[85,85,85],gap:2.5});
+    });
+  }
+  if(d.exps.length){
+    sec('EXPERIÊNCIA PROFISSIONAL');
+    d.exps.forEach(e=>{
+      w.espaco(14);w.texto(e.cargo+(e.emp?' — '+e.emp:''),{bold:true,gap:0});
+      const s=[e.ini&&e.fim?e.ini+' a '+e.fim:e.ini,e.cid].filter(Boolean).join(' · ');
+      if(s) w.texto(s,{size:9.5,color:[85,85,85],gap:0.5});
+      if(e.desc) w.texto(e.desc,{size:9.5,gap:2.5}); else w.avanca(2);
+    });
+  }
+  if(d.habs.length){ sec('HABILIDADES E COMPETÊNCIAS'); d.habs.forEach(h=>w.texto('• '+h,{gap:0.5})); }
+  if(d.cursos.length){
+    sec('CURSOS E CERTIFICAÇÕES');
+    d.cursos.forEach(c=>{
+      w.espaco(10);w.texto(c.nome+(c.ano?' ('+c.ano+')':''),{bold:true,gap:0});
+      w.texto(c.inst||' ',{size:9.5,color:[85,85,85],gap:2.5});
+    });
+  }
+  const ads=[d.disp?'Disponibilidade: '+d.disp:'',d.outros].filter(Boolean);
+  if(ads.length){ sec('INFORMAÇÕES ADICIONAIS'); ads.forEach(a=>w.texto(a)); }
+  return w.blob();
+}
+
+function pdfContrato(el){
+  const w=novoPdf('times');
+  [...el.children].forEach(n=>{
+    const c=n.classList;
+    if(c.contains('ct-titulo')){
+      w.texto(htmlLinhas(n.innerHTML).join('\n').toUpperCase(),{size:14,bold:true,align:'center',gap:6});
+    } else if(c.contains('ct-p')){
+      const segs=htmlLinhas(n.innerHTML);
+      segs.forEach((s,i)=>{
+        const head=i===0&&segs.length>1&&/^(Cláusula|Disposi)/.test(s);
+        w.texto(s,{size:11,bold:head,gap:head?0.5:1});
+      });
+      w.avanca(2.5);
+    } else if(c.contains('ct-cls')){
+      w.espaco(14);w.avanca(6);
+      w.texto(n.textContent.trim(),{size:10.5,align:'center',gap:2});
+    } else if(c.contains('ct-assin')){
+      w.assinaturas([...n.children].map(b=>htmlLinhas(b.innerHTML)));
+    }
+  });
+  return w.blob();
+}
+
+function fotoBytes(){
+  return new Promise((res,rej)=>{
+    const img=new Image();
+    img.onload=()=>{
+      const W=300,H=360,c=document.createElement('canvas');c.width=W;c.height=H;
+      const ctx=c.getContext('2d');
+      const r=Math.max(W/img.width,H/img.height),w=img.width*r,h=img.height*r;
+      ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+      const b=atob(c.toDataURL('image/jpeg',.9).split(',')[1]);
+      const a=new Uint8Array(b.length);
+      for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+      res(a);
+    };
+    img.onerror=rej;
+    img.src=fotoBase64;
+  });
+}
+
+async function baixarPdf(tipo){
+  let elId,nomeArq;
+  if(tipo==='curriculo'){
+    const d=coletarCV();
+    if(!d.nome){alert('Preencha o nome do candidato.');return;}
+    previewCurriculo();
+    elId='cv-preview';
+    nomeArq='curriculo_'+d.nome.replace(/\s+/g,'_').toLowerCase();
+  } else {
+    let ok=false,nome='';
+    if(tipo==='veiculo'){const d=dadosVeiculo();ok=d.vndNome&&d.cmpNome;nome=d.cmpNome;}
+    else if(tipo==='aluguel'){const d=dadosAluguel();ok=d.locNome&&d.inqNome;nome=d.inqNome;}
+    else{const d=dadosCv();ok=d.vndNome&&d.cmpNome;nome=d.cmpNome;}
+    if(!ok){alert('Preencha o nome das duas partes do contrato.');return;}
+    previewContrato(tipo);
+    elId='cont-preview-'+tipo;
+    nomeArq='contrato_'+tipo+'_'+nome.split(' ')[0].toLowerCase();
+  }
+  if(!window.jspdf){toast('O gerador de PDF não carregou. Verifique a internet e recarregue a página.',false);return;}
+  toast('Gerando PDF…',true);
+  try{
+    const blob=tipo==='curriculo'?await pdfCurriculo(coletarCV()):pdfContrato(document.getElementById(elId));
+    await salvarBlob(blob,nomeArq+'.pdf');
+  }catch(e){ toast('Erro ao gerar o PDF: '+e.message,false); }
+}
+
+// ============================================================
+// GOV.BR – HISTÓRICO
+// ============================================================
+let historico=[],BANCO=null;
+const colAtend=()=>BANCO.collection('atendimentos');
+function iniciarBanco(){
+  BANCO=DN.banco('documentos/govbr');
+  BANCO.raw.collection(BANCO.prefixo+'atendimentos').onSnapshot(s=>{
+    historico=s.docs.map(d=>d.data()).sort((a,b)=>(b.id||0)-(a.id||0));renderHistorico();
+  },()=>toast('Sem conexão com o banco de dados.',false));
+}
+function gravarAtend(reg){return BANCO.doc('atendimentos/'+reg.id).set(reg)}
+async function importarAtendimentos(){
+  const f=document.getElementById('imp-file').files[0];if(!f){alert('Escolha o arquivo de backup do histórico.');return}
+  try{
+    let lista=JSON.parse(await f.text());if(lista&&lista.atendimentos)lista=lista.atendimentos;
+    if(!Array.isArray(lista))throw new Error('formato');
+    lista=lista.filter(r=>r&&r.id&&r.nome);
+    for(let i=0;i<lista.length;i+=400){const b=BANCO.raw.batch();
+      for(const r of lista.slice(i,i+400))b.set(BANCO.raw.doc(BANCO.prefixo+'atendimentos/'+r.id),r);
+      await b.commit();}
+    toast('✔ '+lista.length+' atendimentos importados.',true);
+  }catch(e){toast('Esse arquivo não é um backup do histórico.',false)}
+}
+
+const corServ={
+  'Criar conta Gov.br':'bs-gov','Recuperar senha Gov.br':'bs-gov','Atualizar e-mail Gov.br':'bs-gov','Instalar app Gov.br':'bs-gov',
+  'Instalar app Meu INSS':'bs-inss','Consultar extrato INSS':'bs-inss',
+  'Instalar CNH Digital':'bs-cnh','Instalar app Carteira de Trânsito':'bs-cnh','Consulta CRLV':'bs-cnh',
+  'Certidão negativa':'bs-cert','Outro serviço Gov':'bs-outro'
+};
+
+function registrarAtend(){
+  const nome=v('g-nome').trim();
+  if(!nome){alert('Informe o nome do cliente.');return;}
+  const reg={id:Date.now(),nome,cpf:v('g-cpf'),tel:v('g-tel'),serv:v('g-serv'),data:v('g-data')||dataHoje(),nivel:v('g-nivel'),obs:v('g-obs')};
+  historico.unshift(reg);
+  gravarAtend(reg).catch(()=>toast('Não foi possível salvar. Verifique a internet.',false));
+  ['g-nome','g-cpf','g-tel','g-obs'].forEach(id=>document.getElementById(id).value='');
+  renderHistorico();
+  alert('✔ Atendimento registrado com sucesso!');
+}
+
+function deletarAtend(id){
+  if(!confirm('Excluir este atendimento?'))return;
+  historico=historico.filter(r=>r.id!==id);
+  BANCO.doc('atendimentos/'+id).delete().catch(()=>toast('Não foi possível excluir. Verifique a internet.',false));
+  renderHistorico();
+}
+
+function renderHistorico(){
+  const busca=(v('hist-busca')||'').toLowerCase();
+  const lista=historico.filter(r=>r.nome.toLowerCase().includes(busca)||(r.cpf&&r.cpf.includes(busca)));
+  const c=document.getElementById('hist-container');
+  if(!lista.length){c.innerHTML='<div class="hist-vazio">Nenhum atendimento encontrado.</div>';return;}
+  c.innerHTML=`<table class="hist-tabela"><thead><tr><th>Data</th><th>Nome</th><th>CPF</th><th>Serviço</th><th>Nível</th><th>Obs</th><th></th></tr></thead><tbody>
+${lista.map(r=>`<tr><td>${r.data}</td><td>${r.nome}</td><td>${r.cpf||'—'}</td><td><span class="badge-serv ${corServ[r.serv]||'bs-outro'}">${r.serv}</span></td><td>${r.nivel||'—'}</td><td style="font-size:.82rem;max-width:140px">${r.obs||'—'}</td><td><button class="btn-del-hist" onclick="deletarAtend(${r.id})" title="Excluir">🗑</button></td></tr>`).join('')}
+</tbody></table>`;
+}
+
+async function exportarHistoricoWord(){
+  if(!historico.length){alert('Nenhum atendimento registrado ainda.');return;}
+  const{Document,Paragraph,TextRun,Table,TableRow,TableCell,AlignmentType,WidthType,BorderStyle,Packer}=docx;
+  const az='1a3a5c';
+  const ch=[];
+  ch.push(new Paragraph({children:[new TextRun({text:'Histórico de Atendimentos Gov.br / INSS',bold:true,size:32,font:'Arial',color:az})],alignment:AlignmentType.CENTER,spacing:{after:100}}));
+  ch.push(new Paragraph({children:[new TextRun({text:'Dinamus Multi | Informática e Papelaria — Jacobina, BA',size:18,font:'Arial',color:'666666'})],alignment:AlignmentType.CENTER,spacing:{after:300}}));
+  const cabecalho=(t)=>new TableCell({children:[new Paragraph({children:[new TextRun({text:t,bold:true,size:18,font:'Arial',color:'FFFFFF'})],alignment:AlignmentType.CENTER})],shading:{fill:az},margins:{top:60,bottom:60,left:80,right:80}});
+  const cel=(t)=>new TableCell({children:[new Paragraph({children:[new TextRun({text:t||'—',size:18,font:'Arial'})],alignment:AlignmentType.LEFT})],margins:{top:60,bottom:60,left:80,right:80}});
+  const rows=[new TableRow({children:[cabecalho('Data'),cabecalho('Nome'),cabecalho('CPF'),cabecalho('Serviço'),cabecalho('Nível'),cabecalho('Obs')]})];
+  historico.forEach(r=>rows.push(new TableRow({children:[cel(r.data),cel(r.nome),cel(r.cpf),cel(r.serv),cel(r.nivel),cel(r.obs)]})));
+  ch.push(new Table({rows,width:{size:100,type:WidthType.PERCENTAGE}}));
+  ch.push(new Paragraph({children:[new TextRun({text:'Exportado em '+dataHoje(),size:16,font:'Arial',color:'888888'})],spacing:{before:300},alignment:AlignmentType.RIGHT}));
+  const doc=new Document({sections:[{properties:{page:{margin:{top:720,bottom:720,left:900,right:900}}},children:ch}]});
+  await salvarDocx(doc,'historico_govbr_'+new Date().toISOString().slice(0,10)+'.docx');
+}
+
+function enviarWhatsApp(){
+  const nome = v('g-nome').trim();
+  const cpf  = v('g-cpf').trim();
+  const senha= v('g-senha').trim();
+  const wpp  = v('g-wpp').trim();
+  const serv = v('g-serv');
+  if(!cpf||!senha){ alert('Preencha o CPF e a senha antes de enviar.'); return; }
+  const numLimpo = wpp.replace(/\D/g,'');
+  const dest = numLimpo ? '55'+numLimpo : '';
+  const appNome = serv.includes('INSS') ? 'Meu INSS' : serv.includes('CNH')||serv.includes('Trânsito') ? 'Carteira Digital de Trânsito' : 'Gov.br';
+  const msg =
+`Olá${nome?' '+nome.split(' ')[0]:''}! 😊
+
+Aqui estão seus dados de acesso ao *${appNome}*, criados agora na *Dinamus Multi | Informática e Papelaria*:
+
+🔑 *Login (CPF):* ${cpf}
+🔒 *Senha:* ${senha}
+
+⚠️ Guarde essa senha em local seguro e não a compartilhe com ninguém.
+
+Qualquer dúvida, estamos à disposição! 📲 (74) 99971-8952`;
+
+  const url = dest
+    ? `https://wa.me/${dest}?text=${encodeURIComponent(msg)}`
+    : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+// ============================================================
+// WHATSAPP – DOCUMENTOS
+// ============================================================
+function enviarWppDoc(tipo){
+  let wppId, nome1, nome2, detalhe, titulo;
+  if(tipo==='curriculo'){
+    wppId='cv-wpp';
+    nome1=v('nome').trim();
+    titulo='Currículo Profissional';
+    detalhe=nome1?`de *${nome1}`:'elaborado';
+  } else if(tipo==='veiculo'){
+    wppId='vei-wpp';
+    nome1=v('cmp-nome').trim();
+    nome2=v('vnd-nome').trim();
+    const marca=v('v-marca'), modelo=v('v-modelo'), placa=v('v-placa');
+    titulo='Contrato de Compra e Venda de Veículo';
+    detalhe=(marca&&modelo)?`referente ao *${marca} ${modelo}${placa?' ('+placa+')':''}*`:'elaborado';
+  } else if(tipo==='aluguel'){
+    wppId='alg-wpp';
+    nome1=v('inq-nome').trim();
+    nome2=v('loc-nome').trim();
+    const imEnd=v('im-end');
+    titulo='Contrato de Aluguel';
+    detalhe=imEnd?`do imóvel em *${imEnd}*`:'elaborado';
+  } else if(tipo==='compravenda'){
+    wppId='cpv-wpp';
+    nome1=v('cv-cmp-nome').trim();
+    nome2=v('cv-vnd-nome').trim();
+    const cvTipo=v('cv-tipo'), cvValor=v('cv-valor');
+    titulo='Contrato de Compra e Venda';
+    detalhe=(cvTipo)?`referente a *${cvTipo}${cvValor?' – R$ '+cvValor:''}*`:'elaborado';
+  }
+
+  const wppNum=(v(wppId)||'').trim();
+  if(!wppNum){alert('Informe o número de WhatsApp para envio.');return;}
+  const dest='55'+wppNum.replace(/\D/g,'');
+
+  const primeiroNome = nome1 ? ' '+nome1.split(' ')[0] : '';
+  const partes = [];
+  if(nome1) partes.push(`👤 *Parte 1:* ${nome1}`);
+  if(nome2) partes.push(`👤 *Parte 2:* ${nome2}`);
+
+  const msg =
+`Olá${primeiroNome}! 😊
+
+Seu *${titulo}* ${detalhe} foi elaborado aqui na *Dinamus Multi | Informática e Papelaria*.
+${partes.length?'\n'+partes.join('\n')+' \n':''}
+📄 O documento está pronto para assinatura. Em caso de dúvidas, estamos à disposição!
+
+📲 (74) 99971-8952 | Jacobina – BA`;
+
+  const url=`https://wa.me/${dest}?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+}
+
+renderHistorico();
+DN.exigirLogin().then(iniciarBanco);
+</script>
+</body>
+</html>

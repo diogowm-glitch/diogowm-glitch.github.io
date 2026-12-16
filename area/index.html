@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Área restrita | Dinamus</title>
+<link rel="icon" href="/logo-dinamus.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Poppins,system-ui,sans-serif;color:#0B1A33;background:#0B1A33;display:flex;flex-direction:column}
+a{color:#1565C0}
+.top{padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top img{height:52px;background:#fff;border-radius:12px;padding:4px 10px}
+.top a.voltar{color:#9FD3F5;text-decoration:none;font-weight:500}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:#fff;border-radius:22px;padding:32px;width:100%;max-width:420px;box-shadow:0 20px 50px -20px #000a}
+h1{margin:0 0 6px;font-size:26px;font-weight:800}
+p.sub{margin:0 0 22px;color:#475569}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#334155;margin-bottom:14px}
+input{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #CBD5E1;border-radius:12px;min-height:48px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #38B6F5;outline-offset:2px}
+button{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;min-height:50px;width:100%;cursor:pointer;background:#1565C0;color:#fff}
+button:disabled{opacity:.6;cursor:wait}
+button.link{background:none;color:#1565C0;font-weight:600;font-size:14px;min-height:44px;width:auto;padding:0 4px}
+.msg{min-height:22px;margin:12px 0 0;font-size:14px}
+.msg.err{color:#B91C1C}.msg.ok{color:#15803D}
+.painel{max-width:980px;width:100%}
+.painel .cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#fff;margin-bottom:22px}
+.painel .cab h1{color:#fff}
+.painel .cab p{margin:0;color:#CBD5E1}
+.sair{width:auto;padding:0 20px;background:transparent;border:1.5px solid #64748B;color:#fff;font-size:15px;min-height:44px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.app{background:#fff;border-radius:20px;padding:26px;text-decoration:none;color:#0B1A33;display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .15s}
+.app:hover{transform:translateY(-3px);box-shadow:0 16px 36px -18px #000}
+.app .ic{width:56px;height:56px;border-radius:16px;background:#1565C0;color:#fff;display:flex;align-items:center;justify-content:center}
+.app h2{margin:0;font-size:20px}
+.app p{margin:0;color:#475569;font-size:15px}
+.app span.ir{margin-top:auto;color:#1565C0;font-weight:700}
+.tag{display:inline-block;background:#E0F2FE;color:#075985;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="/"><img src="/logo-dinamus.png" alt="Dinamus Multi Informática e Papelaria"></a>
+  <a class="voltar" href="/">← Voltar ao site</a>
+</div>
+<main>
+  <!-- LOGIN -->
+  <form id="fLogin" class="card" hidden>
+    <h1>Área restrita</h1>
+    <p class="sub">Acesso exclusivo da equipe Dinamus.</p>
+    <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
+    <label>Senha<input id="senha" type="password" autocomplete="current-password" required></label>
+    <button id="bEntrar" type="submit">Entrar</button>
+    <div style="text-align:center;margin-top:8px"><button type="button" class="link" id="bEsqueci">Esqueci minha senha</button></div>
+    <p id="msg" class="msg" role="status"></p>
+  </form>
+
+  <!-- PAINEL -->
+  <section id="painel" class="painel" hidden>
+    <div class="cab">
+      <div><h1 id="ola">Olá!</h1><p id="quem"></p></div>
+      <button class="sair" id="bSair" type="button">Sair</button>
+    </div>
+    <div class="grade">
+      <a class="app" href="/area/financeiro/">
+        <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M8 7V4h8v3"/><path d="M4 12h16"/></svg></span>
+        <h2>Caixa e Finanças</h2>
+        <p>Vendas, fiado, despesas, painel do mês e relatório do MEI.</p>
+        <span class="ir">Abrir →</span>
+      </a>
+      <a class="app" href="/area/documentos/">
+        <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+        <h2>Documentos e Atendimentos</h2>
+        <p>Currículos, contratos e histórico de atendimentos Gov.br / INSS.</p>
+        <span class="ir">Abrir →</span>
+      </a>
+      <a class="app" href="/area/estudio/">
+        <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span>
+        <h2>Estúdio Dinamus</h2>
+        <p>Gravação de vídeos pelo celular ou computador.</p>
+        <span class="ir">Abrir →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<script src="/area/auth.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const msg=(t,ok)=>{const m=$('#msg');m.textContent=t||'';m.className='msg '+(ok?'ok':'err')};
+const volta=new URLSearchParams(location.search).get('volta');
+if(new URLSearchParams(location.search).get('negado'))msg('Este e-mail não tem acesso à área restrita.');
+
+DN.pronto.then(()=>{
+  firebase.auth().onAuthStateChanged(async user=>{
+    if(!user){$('#fLogin').hidden=false;$('#painel').hidden=true;return}
+    const perfil=await DN.autorizado(user);
+    if(!perfil){await firebase.auth().signOut();$('#fLogin').hidden=false;msg('Este e-mail não tem acesso à área restrita. Fale com o Diogo.');return}
+    if(volta&&/^\/area\/[a-z-]+\/?(#[\w-]*)?$/.test(volta)){location.replace(volta);return}
+    $('#fLogin').hidden=true;$('#painel').hidden=false;
+    $('#ola').textContent='Olá, '+(perfil.nome||user.email.split('@')[0])+'!';
+    $('#quem').innerHTML=user.email+' · <span class="tag">'+(perfil.papel==='admin'?'Administrador':'Colaborador')+'</span>';
+  });
+}).catch(()=>msg('Não foi possível carregar o login. Verifique a internet.'));
+
+$('#fLogin').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('#bEntrar');b.disabled=true;msg('');
+  try{await firebase.auth().signInWithEmailAndPassword($('#email').value.trim(),$('#senha').value)}
+  catch(err){const c=err&&err.code||'';
+    msg(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?'E-mail ou senha incorretos.':/too-many-requests/.test(c)?'Muitas tentativas. Aguarde alguns minutos.':'Não foi possível entrar. Verifique a internet.')}
+  b.disabled=false;
+});
+$('#bEsqueci').addEventListener('click',async()=>{
+  const em=$('#email').value.trim();if(!em){msg('Digite seu e-mail acima e toque de novo em "Esqueci minha senha".');return}
+  try{await firebase.auth().sendPasswordResetEmail(em);msg('Se este e-mail tiver acesso, você vai receber um link para criar uma nova senha.',true)}
+  catch(e){msg('Não foi possível enviar agora. Tente de novo.')}
+});
+$('#bSair').addEventListener('click',()=>DN.sair());
+</script>
+</body>
+</html>
