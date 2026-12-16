@@ -1098,23 +1098,48 @@ $('#dData').value=hoje();$('#mesSel').value=$('#mesDesp').value=S.mes;
 function baixar(blob,nome){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}
 $('#sairBtn').addEventListener('click',()=>DN.sair());
 /* ---------- backup: importar / exportar ---------- */
+/* limpa o que o Firestore não aceita (chave vazia, chave reservada, lista dentro de lista) */
+function limpar(v){
+  if(Array.isArray(v))return v.map(x=>Array.isArray(x)?Object.assign({},x.map(limpar)):limpar(x));
+  if(v&&typeof v==='object'){const o={};for(const [k,x] of Object.entries(v)){if(x===undefined)continue;let kk=String(k);if(!kk)kk='_vazio';if(/^__.*__$/.test(kk))kk='x'+kk;o[kk]=limpar(x)}return o}
+  if(typeof v==='number'&&!isFinite(v))return 0;
+  return v;
+}
+const codigoErro=e=>String((e&&(e.code||e.message))||'erro desconhecido');
+async function tentar(fn,vezes){let ult;for(let t=0;t<vezes;t++){try{return await fn()}catch(e){ult=e;const c=codigoErro(e);if(/permission/.test(c))break;await sleep(Math.min(15000,1500*2**t)+Math.random()*500)}}throw ult}
 async function importarBackup(){
   const f=$('#bkFile').files[0];if(!f)return toast('Escolha o arquivo de backup primeiro.');
   const btn=$('#bkImp'),msg=$('#bkMsg');btn.disabled=true;
-  try{
-    const j=JSON.parse(await f.text());const docs=j&&j.docs;
-    if(!docs||typeof docs!=='object')throw new Error('formato');
-    const ps=Object.keys(docs).filter(p=>/^(dias|meses|config|resumos)\/[^/]+$/.test(p));
-    if(!ps.length)throw new Error('vazio');
-    let feitos=0;
-    for(let i=0;i<ps.length;i+=400){
-      const b=db.raw.batch();
-      for(const p of ps.slice(i,i+400))b.set(db.raw.doc(db.prefixo+p),docs[p]);
-      for(let t=0;t<4;t++){try{await b.commit();break}catch(e){if(t===3)throw e;await sleep(1500*(t+1))}}
-      feitos=Math.min(ps.length,i+400);$('#bkBar').style.width=(feitos/ps.length*100)+'%';msg.textContent=`Gravando… ${feitos} de ${ps.length}`;
+  let j;
+  try{j=JSON.parse(await f.text())}catch(e){msg.textContent='Não consegui ler esse arquivo. Confira se é o backup-financeiro-dinamus.json.';btn.disabled=false;return}
+  const docs=j&&j.docs;
+  const ps=docs&&typeof docs==='object'?Object.keys(docs).filter(p=>/^(dias|meses|config|resumos)\/[^/]+$/.test(p)):[];
+  if(!ps.length){msg.textContent='Esse arquivo não é um backup do sistema financeiro.';btn.disabled=false;return}
+  const chave=f.name+'|'+f.size;
+  if(S.bkPend&&S.bkPend.chave===chave&&S.bkPend.ps.length){const so=new Set(S.bkPend.ps);ps.splice(0,ps.length,...ps.filter(p=>so.has(p)))}
+  const falhas=[];let feitos=0;const T=50;
+  const prog=()=>{$('#bkBar').style.width=(feitos/ps.length*100)+'%';msg.textContent=`Gravando… ${feitos} de ${ps.length}`+(falhas.length?` · ${falhas.length} com problema`:'')};
+  for(let i=0;i<ps.length;i+=T){
+    const parte=ps.slice(i,i+T);
+    try{
+      await tentar(()=>{const b=db.raw.batch();for(const p of parte)b.set(db.raw.doc(db.prefixo+p),limpar(docs[p]));return b.commit()},4);
+    }catch(e){
+      if(/permission/.test(codigoErro(e))){falhas.push({p:'(todos)',c:codigoErro(e)});break}
+      // o lote falhou: grava um por um para achar o registro com problema
+      for(const p of parte){
+        try{await tentar(()=>db.raw.doc(db.prefixo+p).set(limpar(docs[p])),3)}
+        catch(e2){falhas.push({p,c:codigoErro(e2)})}
+      }
     }
-    msg.textContent=`Importação concluída: ${ps.length} registros.`;toast('Backup importado.');VC=null;S.hd={};render();
-  }catch(e){msg.textContent=e&&/formato|vazio|JSON/.test(e.message)?'Esse arquivo não é um backup do sistema financeiro.':'Parou no meio. Toque de novo em Importar — nada será duplicado.';if(e&&e.code)falha(e)}
+    feitos=Math.min(ps.length,i+T);prog();
+    await sleep(250);
+  }
+  VC=null;S.hd={};render();
+  S.bkPend={chave,ps:falhas.filter(x=>x.p!=='(todos)').map(x=>x.p)};
+  if(!falhas.length){msg.textContent=`Importação concluída: ${ps.length} registros gravados.`;toast('Backup importado.')}
+  else if(falhas[0].p==='(todos)'){msg.textContent='Sem permissão para gravar. Saia e entre de novo na área restrita. (código: '+falhas[0].c+')'}
+  else{msg.innerHTML=`Concluído com ${ps.length-falhas.length} de ${ps.length} registros gravados. <b>${falhas.length} não gravaram</b>: `+falhas.slice(0,6).map(x=>esc(x.p)+' ('+esc(x.c)+')').join(', ')+(falhas.length>6?'…':'')+'. Toque em Importar de novo para tentar só esses — nada duplica.';
+    console.warn('Falhas na importação',falhas)}
   btn.disabled=false;
 }
 async function exportarBackup(){
