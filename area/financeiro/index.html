@@ -453,10 +453,12 @@ function falha(e){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function salvar(path,patch,base){
   if(!db){toast('Entre na área restrita para salvar.');return Promise.reject(0)}
+  // todo dia/mês precisa dos campos ano/mes/data para aparecer nas listas
+  {const m=/^(dias|meses)\/(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(path);if(m){const id=path.split('/')[1];base=Object.assign({ano:+m[2],mes:m[2]+'-'+m[3]},m[1]==='dias'?{data:id}:{},base||{})}}
   return enq(async()=>{
     const ref=db.doc(path);
     for(let t=0;t<2;t++){
-      try{await ref.update(patch);return}
+      try{await ref.update(Object.assign({},base||{},patch));return}
       catch(e){
         if(e&&e.code==='unavailable'&&!t){await sleep(400+Math.random()*600);continue}
         if(e&&e.code==='invalid_argument'){
