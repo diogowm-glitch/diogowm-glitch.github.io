@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="/area/auth.js"></script>
+<script>DN.exigirLogin();</script>
+<title>Gerador de cartão digital</title>
+<meta name="claude:search" content="Gerador de cartões de visita digitais para NFC e QR code. Preencha os dados do cliente, envie o logotipo e as cores do cartão são criadas a partir do logo; a prévia aparece ao lado e o código HTML pronto pode ser copiado ou baixado. Parecido com criadores de link na bio ou cartão vCard.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#0c1020);--card:light-dark(#fff,#151b30);--ink:light-dark(#111628,#eef1fb);--mut:light-dark(#5b6380,#a6aecb);--line:light-dark(#dfe4ef,#273152);--p:#0b4fd8;--a:#ff7a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:var(--p);color:#fff;padding:22px 16px;transition:background .3s}
+.hd div{max-width:1180px;margin:auto}
+.hd h1{font-size:30px}
+.hd p{margin:6px 0 0;opacity:.9}
+.main{max-width:1180px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.pv{order:-1}}
+form,.out{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+form h2,.out h2{font-size:18px;margin:6px 0 12px}
+form h2:not(:first-child){margin-top:22px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+input,textarea{display:block;width:100%;margin-top:5px;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:74px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--a);outline-offset:1px}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;cursor:pointer;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
+.drop.on{border-color:var(--p)}
+.drop img{max-width:90px;max-height:90px;border-radius:12px;background:#fff;padding:6px}
+.drop input{display:none}
+.sw{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.sw label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500}
+.sw input{width:48px;height:44px;padding:2px;margin:0}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+.bt{min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--p);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.bt.alt{background:var(--a)}
+.bt.gh{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pv{position:sticky;top:12px}
+.phone{border:10px solid #111;border-radius:38px;overflow:hidden;height:720px;background:#fff;box-shadow:0 20px 50px #0003}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:860px){.pv{position:static}.phone{height:600px;max-width:380px;margin:auto}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;transition:transform .25s;z-index:9}
+#toast.on{transform:translate(-50%,0)}
+.out{margin-top:16px}
+.out ol{margin:0;padding-left:20px;font-size:15px}
+.res{margin-top:14px;padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.res a{color:var(--p);font-weight:600;overflow-wrap:anywhere}
+.res.err{border-color:#e53935}
+.lista{display:grid;gap:8px}
+.it{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.it b{flex:1 1 140px}
+.it button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+</style>
+
+<header class="hd"><div><p style="margin:0 0 6px"><a href="/area/" style="color:#fff">← Área restrita</a></p><h1>Gerador de cartão digital</h1><p>Preencha os dados do cliente e envie o logotipo: as cores do cartão saem do logo.</p></div></header>
+
+<div class="main">
+<form id="f" autocomplete="off">
+  <h2>Logotipo e cores</h2>
+  <label class="drop" id="drop" for="logo">
+    <img id="logoPrev" alt="" hidden>
+    <span id="dropTxt">Toque para enviar o logotipo<br><small class="hint">PNG ou JPG, de preferência com fundo transparente</small></span>
+    <input type="file" id="logo" accept="image/*">
+  </label>
+  <div class="sw">
+    <label><input type="color" id="cP" value="#0b4fd8"> Principal</label>
+    <label><input type="color" id="cS" value="#073399"> Escura</label>
+    <label><input type="color" id="cA" value="#ff7a00"> Destaque</label>
+  </div>
+  <p class="hint" id="cHint">Ajuste as cores à mão, se quiser, depois de enviar o logo.</p>
+
+  <h2>Identificação</h2>
+  <div class="row">
+    <label>Nome da empresa<input id="empresa" value="Dinamus Multi"></label>
+    <label>Subtítulo<input id="sub" value="Informática e Papelaria"></label>
+    <label>Nome da pessoa<input id="pessoa" value="Diogo Costa"></label>
+    <label>Cidade<input id="cidade" value="Jacobina - BA"></label>
+  </div>
+
+  <h2>Contato</h2>
+  <div class="row">
+    <label>WhatsApp (com DDD)<input id="whats" inputmode="tel" value="(74) 99971-8952"></label>
+    <label>E-mail<input id="email" type="email" value="informaticadinamus@gmail.com"></label>
+    <label>Instagram (sem @)<input id="insta" value="dinamusinformatica"></label>
+    <label>Site<input id="site" value="https://diogowm-glitch.github.io/"></label>
+  </div>
+  <label>Endereço<input id="end" value="Rua JJ Seabra, 198, Bairro Estação, Jacobina - BA"></label>
+  <label>Chave PIX<input id="pix" value="33.027.344/0001-43"></label>
+
+  <h2>Conteúdo</h2>
+  <label>Serviços (um por linha)<textarea id="servs">Suporte técnico
+Celulares e películas
+INSS e Gov.br
+Xerox e impressão
+Encadernação e plastificação
+Papelaria</textarea></label>
+  <label>Horário (um por linha)<textarea id="hrs">Seg a sex: 08h–12h · 13h30–17h50
+Sábado: 08h–12h</textarea></label>
+  <label>Endereço do cartão (nome curto)<input id="slug" value="dinamus"></label>
+  <p class="hint" style="margin-top:-8px">Vira o link <b id="slugUrl"></b>, que você grava no chip NFC.</p>
+
+  <div class="acts">
+    <button type="button" class="bt alt" id="pub">Publicar cartão</button>
+    <button type="button" class="bt gh" id="copy">Copiar código</button>
+    <button type="button" class="bt gh" id="dl">Baixar index.html</button>
+    <button type="button" class="bt gh" id="reset">Novo cliente</button>
+  </div>
+  <div id="res" class="res" hidden></div>
+
+  <h2>Cartões publicados</h2>
+  <div id="lista" class="lista"><p class="hint">Configure o GitHub abaixo para ver a lista.</p></div>
+
+  <details id="cfg">
+    <summary>Configuração do GitHub</summary>
+    <div class="row" style="margin-top:12px">
+      <label>Usuário<input id="ghUser" value="diogowm-glitch"></label>
+      <label>Repositório<input id="ghRepo" value="diogowm-glitch.github.io"></label>
+      <label>Branch<input id="ghBranch" value="main"></label>
+      <label>Endereço do site<input id="ghSite" placeholder="https://diogowm-glitch.github.io"></label>
+    </div>
+    <label>Token do GitHub<input id="ghTok" type="password" autocomplete="off" placeholder="github_pat_..."></label>
+    <p class="hint">O token fica salvo só neste navegador, nunca no código do site.</p>
+    <div class="acts"><button type="button" class="bt" id="ghSave">Salvar configuração</button><button type="button" class="bt gh" id="ghForget">Apagar token deste navegador</button></div>
+  </details>
+</form>
+
+<aside class="pv">
+  <div class="phone"><iframe id="prev" title="Prévia do cartão"></iframe></div>
+  <div class="out">
+    <h2>Como entregar ao cliente</h2>
+    <ol>
+      <li>Envie o logo e confira as cores.</li>
+      <li>Toque em <b>Publicar cartão</b> e copie o link.</li>
+      <li>Espere 1 a 2 minutos e abra o link no celular.</li>
+      <li>Grave o link no chip com o app NFC Tools e teste encostando.</li>
+    </ol>
+  </div>
+</aside>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const store={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+const cfgIds=["ghUser","ghRepo","ghBranch","ghSite"];
+cfgIds.forEach(i=>{const v=store.get('dn_'+i);if(v)document.getElementById(i).value=v});
+if(!document.getElementById('ghSite').value)document.getElementById('ghSite').value=/^https?:$/.test(location.protocol)&&!/claude|localhost/.test(location.hostname)?location.origin:'https://diogowm-glitch.github.io';
+const siteBase=()=>document.getElementById('ghSite').value.trim().replace(/\/+$/,'')+'/cartao/';
+let BASE=siteBase();
+const ids=["empresa","sub","pessoa","cidade","whats","email","insta","site","end","pix","servs","hrs","slug","cP","cS","cA"];
+let logoData="";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2000)};
+const slugify=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'cliente';
+
+/* ---------- cores ---------- */
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgb2hex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+function rgb2hsl([r,g,b]){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
+function hsl2rgb([h,s,l]){const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return[f(0)*255,f(8)*255,f(4)*255]}
+const lum=c=>{const v=c.map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+function darkenTo(c,ratio){let [h,s,l]=rgb2hsl(c);let out=c;while(contrast(out,[255,255,255])<ratio&&l>.05){l-=.03;out=hsl2rgb([h,s,l])}return out}
+
+function extract(img){
+  const cv=document.createElement('canvas'),n=80;cv.width=cv.height=n;
+  const x=cv.getContext('2d');x.drawImage(img,0,0,n,n);
+  const d=x.getImageData(0,0,n,n).data,b={};let neutrals=[];
+  for(let i=0;i<d.length;i+=4){
+    if(d[i+3]<128)continue;
+    const c=[d[i],d[i+1],d[i+2]],[h,s,l]=rgb2hsl(c);
+    if(l>.93||l<.07||s<.18){neutrals.push(c);continue}
+    const k=Math.floor(h/15);(b[k]=b[k]||{w:0,r:0,g:0,bl:0,h:0});
+    const w=.5+s;b[k].w+=w;b[k].r+=c[0]*w;b[k].g+=c[1]*w;b[k].bl+=c[2]*w;b[k].h=k*15+7;
+  }
+  const list=Object.values(b).sort((p,q)=>q.w-p.w).map(o=>({c:[o.r/o.w,o.g/o.w,o.bl/o.w],h:o.h,w:o.w}));
+  if(!list.length){ // logo sem cor: usa grafite elegante
+    const dark=neutrals.length?neutrals.reduce((a,c)=>lum(c)<lum(a)?c:a):[34,34,34];
+    return{p:darkenTo(dark,7),a:[255,122,0],msg:"Logo sem cores fortes: usei o tom escuro do logo com um destaque laranja."};
+  }
+  const main=list[0];
+  const far=list.find(o=>{const dh=Math.abs(o.h-main.h);return Math.min(dh,360-dh)>=45&&o.w>main.w*.08});
+  let acc;
+  if(far)acc=far.c;
+  else{const [h,s,l]=rgb2hsl(main.c);acc=hsl2rgb([(h+180)%360,Math.max(.7,s),.55])}
+  return{p:main.c,a:acc,msg:far?"Cores tiradas do logo: principal e destaque.":"Principal tirada do logo; destaque criado em contraste com ela."};
+}
+function applyColors({p,a,msg}){
+  const P=darkenTo(p,3.2);             // garante texto branco legível
+  const [h,s,l]=rgb2hsl(P);
+  const S=hsl2rgb([h,Math.min(1,s*1.05),Math.max(.08,l*.6)]);
+  $('cP').value=rgb2hex(P);$('cS').value=rgb2hex(S);$('cA').value=rgb2hex(darkenTo(a,2.6));
+  $('cHint').textContent=msg+" Ajuste à mão se quiser.";
+  render();
+}
+
+$('logo').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      // reduz o logo para não pesar o cartão
+      const m=320,k=Math.min(1,m/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+      cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      logoData=cv.toDataURL('image/png');
+      $('logoPrev').src=logoData;$('logoPrev').hidden=false;
+      $('dropTxt').innerHTML='Logo carregado<br><small class="hint">Toque para trocar</small>';
+      applyColors(extract(img));
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(f);
+});
+const drop=$('drop');
+['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){const dt=new DataTransfer();dt.items.add(f);$('logo').files=dt.files;$('logo').dispatchEvent(new Event('change'))}});
+
+/* ---------- cartão ---------- */
+function data(){const o={};ids.forEach(i=>o[i]=$(i).value.trim());o.slug=slugify(o.slug||o.empresa);return o}
+function buildCard(d){
+  const fone=d.whats.replace(/\D/g,''),fone55=fone?(fone.startsWith('55')?fone:'55'+fone):'';
+  const url=BASE+d.slug+'/';
+  const ini=esc((d.empresa||'?').trim()[0].toUpperCase());
+  const lines=t=>t.split('\n').map(s=>s.trim()).filter(Boolean);
+  const L=[];
+  if(fone55)L.push(["WhatsApp","https://wa.me/"+fone55+"?text="+encodeURIComponent("Olá! Vim pelo seu cartão digital."),'<path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M9 7.5c.3 0 .5.1.6.4l.8 1.9c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.6c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.4.3.7-.3 1-1.2 1.6-2.2 1.4A7.5 7.5 0 0 1 7.6 10c-.2-1 .4-2.1 1.4-2.5z"/>']);
+  if(d.insta)L.push(["Instagram","https://instagram.com/"+encodeURIComponent(d.insta.replace(/^@/,'')),'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#e1306c" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#e1306c" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#e1306c"/>']);
+  if(fone55)L.push(["Ligar","tel:+"+fone55,'<path fill="none" stroke="var(--p)" stroke-width="2" d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>']);
+  if(d.email)L.push(["E-mail","mailto:"+d.email,'<rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="var(--a)" stroke-width="2"/><path d="m22 6-10 7L2 6" fill="none" stroke="var(--a)" stroke-width="2"/>']);
+  if(d.end)L.push(["Como chegar","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.end),'<path fill="none" stroke="#e53935" stroke-width="2" d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="#e53935" stroke-width="2"/>']);
+  if(d.site)L.push(["Site",d.site,'<circle cx="12" cy="12" r="10" fill="none" stroke="var(--p)" stroke-width="2"/><path fill="none" stroke="var(--p)" stroke-width="2" d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>']);
+  const vcf=["BEGIN:VCARD","VERSION:3.0","FN:"+(d.pessoa||d.empresa),"ORG:"+d.empresa+(d.sub?" | "+d.sub:""),fone55?"TEL;TYPE=CELL:+"+fone55:"",d.email?"EMAIL:"+d.email:"",d.end?"ADR;TYPE=WORK:;;"+d.end.replace(/[,;]/g,' ')+";;;;":"",d.site?"URL:"+d.site:"","URL:"+url,"END:VCARD"].filter(Boolean).join("\r\n");
+  const servs=lines(d.servs),hrs=lines(d.hrs);
+  const logo=logoData?`<img src="${logoData}" alt="${esc(d.empresa)}">`:`<b>${ini}</b>`;
+  return `<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(d.empresa)} | Cartão digital</title>
+<meta name="theme-color" content="${d.cP}">
+<meta property="og:title" content="${esc(d.empresa)}"><meta property="og:description" content="${esc(d.sub)}">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:${d.cP};--s:${d.cS};--a:${d.cA};--bg:#f2f4f8;--card:#fff;--ink:#121626;--mut:#5d6580;--line:#e3e7ef}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1120;--card:#161c30;--ink:#eef1fb;--mut:#a6aecb;--line:#283253}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.top{background:linear-gradient(160deg,var(--p),var(--s));color:#fff;padding:30px 16px 90px;text-align:center;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-60px;height:120px;background:var(--bg);border-radius:50% 50% 0 0}
+.logo{width:110px;height:110px;margin:0 auto 14px;border-radius:30px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px #0004;position:relative;z-index:1;overflow:hidden}
+.logo img{max-width:84%;max-height:84%}.logo b{font:700 50px Sora,sans-serif;color:var(--p)}
+h1,h2{font-family:Sora,Inter,sans-serif;margin:0}.top h1{font-size:28px;line-height:1.1;position:relative;z-index:1}
+.top p{margin:6px 0 0;opacity:.92;position:relative;z-index:1}.tag{display:inline-block;margin-top:12px;background:#ffffff26;padding:5px 12px;border-radius:99px;font-size:14px;position:relative;z-index:1}
+.wrap{max-width:480px;margin:-60px auto 0;padding:0 16px 36px;position:relative;z-index:2}
+.save{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:16px;background:var(--a);color:#fff;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 8px 20px #0003}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px}
+.btn svg{width:28px;height:28px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}.box h2{font-size:17px;margin-bottom:10px}
+.pix{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.pix code{flex:1 1 170px;font:600 16px Inter,sans-serif;background:var(--bg);padding:12px;border-radius:12px;overflow-wrap:anywhere}
+.cp{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--p);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--bg);border-radius:99px;padding:6px 12px;font-size:14px}
+.hr{margin:0;padding:0;list-style:none}.hr li{padding:4px 0}.mut{color:var(--mut);font-size:14px;margin:8px 0 0}
+.qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap}#qr{width:130px;height:130px;background:#fff;border-radius:12px;padding:8px}#qr svg{width:100%;height:100%}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
+#t{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;transition:transform .25s}#t.on{transform:translate(-50%,0)}
+</style></head><body>
+<header class="top"><div class="logo">${logo}</div><h1>${esc(d.empresa)}</h1>${d.sub||d.pessoa?`<p>${esc([d.sub,d.pessoa].filter(Boolean).join(' · '))}</p>`:''}${d.cidade?`<div class="tag">${esc(d.cidade)}</div>`:''}</header>
+<main class="wrap">
+<a class="save" href="data:text/vcard;charset=utf-8,${encodeURIComponent(vcf)}" download="${esc(d.slug)}.vcf" title="Funciona no cartão publicado"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Salvar contato</a>
+<nav class="grid">${L.map(([t,h,i])=>`<a class="btn" href="${esc(h)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">${i}</svg>${t}</a>`).join('')}</nav>
+${d.pix?`<section class="box"><h2>Pague com PIX</h2><div class="pix"><code id="k">${esc(d.pix)}</code><button class="cp" onclick="cp(document.getElementById('k').textContent,'Chave PIX copiada')">Copiar chave</button></div></section>`:''}
+${servs.length?`<section class="box"><h2>Serviços</h2><div class="chips">${servs.map(s=>`<span>${esc(s)}</span>`).join('')}</div></section>`:''}
+${hrs.length||d.end?`<section class="box"><h2>Horário e endereço</h2><ul class="hr">${hrs.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${d.end?`<p class="mut">${esc(d.end)}</p>`:''}</section>`:''}
+<section class="box"><h2>Compartilhe este cartão</h2><div class="qr"><div id="qr"></div><div style="flex:1 1 150px"><p class="mut" style="margin-top:0">Aponte a câmera ou envie o link.</p><button class="cp" style="margin-top:10px" onclick="cp('${url}','Link copiado')">Copiar link</button></div></div></section>
+<footer>Cartão digital por Dinamus · Jacobina - BA</footer>
+</main><div id="t"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"><\/script>
+<script>
+function cp(x,m){var t=document.getElementById('t');(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(function(){t.textContent=m},function(){t.textContent=x}).finally(function(){t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)})}
+if(window.qrcode){var q=qrcode(0,'M');q.addData('${url}');q.make();document.getElementById('qr').innerHTML=q.createSvgTag({scalable:true,margin:0})}
+<\/script></body></html>`;
+}
+
+let timer;
+function render(){
+  BASE=siteBase();
+  const d=data();
+  $('slugUrl').textContent=BASE+d.slug+'/';
+  document.documentElement.style.setProperty('--p',d.cP);
+  document.documentElement.style.setProperty('--a',d.cA);
+  clearTimeout(timer);timer=setTimeout(()=>{$('prev').srcdoc=buildCard(d)},120);
+}
+$('f').addEventListener('input',render);
+$('f').addEventListener('submit',e=>e.preventDefault());
+
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(buildCard(data()));toast("Código copiado: cole num arquivo index.html")}catch(e){toast("Não deu para copiar aqui; use Baixar index.html")}};
+$('dl').onclick=()=>{
+  try{const b=new Blob([buildCard(data())],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='index.html';document.body.appendChild(a);a.click();a.remove()}
+  catch(e){toast("Download bloqueado; use Copiar código")}
+};
+
+/* ---------- GitHub ---------- */
+const gh=()=>({u:$('ghUser').value.trim(),r:$('ghRepo').value.trim(),b:$('ghBranch').value.trim()||'main',t:store.get('dn_tok')});
+const b64=s=>{const by=new TextEncoder().encode(s);let x='';for(let i=0;i<by.length;i+=32768)x+=String.fromCharCode.apply(null,by.subarray(i,i+32768));return btoa(x)};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function api(path,opt={}){
+  const g=gh();if(!g.t)throw new Error('Configure o token do GitHub primeiro.');
+  const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(g.u)}/${encodeURIComponent(g.r)}/contents/${path}${opt.method?'':'?ref='+encodeURIComponent(g.b)}`,{...opt,headers:{Authorization:'Bearer '+g.t,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(r.status===404&&!opt.method)return null;
+  if(!r.ok){const m=r.status===401?'Token inválido ou vencido.':r.status===403?'O token não tem permissão de escrita neste repositório.':r.status===409?'Conflito: tente publicar de novo.':'Erro do GitHub ('+r.status+').';throw new Error(m)}
+  return r.json();
+}
+async function putFile(path,content,msg){
+  const old=await api(path);
+  return api(path,{method:'PUT',body:JSON.stringify({message:msg,content:b64(content),branch:gh().b,...(old?.sha?{sha:old.sha}:{})})});
+}
+const res=(html,err)=>{const r=$('res');r.hidden=false;r.className='res'+(err?' err':'');r.innerHTML=html};
+
+$('pub').onclick=async()=>{
+  const d=data();
+  if(!d.empresa){toast("Preencha o nome da empresa");$('empresa').focus();return}
+  const btn=$('pub');btn.disabled=true;btn.textContent='Publicando...';
+  try{
+    const exists=await api(`cartao/${d.slug}/index.html`);
+    if(exists&&!confirmBox(d.slug)){btn.disabled=false;btn.textContent='Publicar cartão';return}
+    await putFile(`cartao/${d.slug}/dados.json`,JSON.stringify({...d,logo:logoData}),`Dados do cartão ${d.slug}`);
+    await putFile(`cartao/${d.slug}/index.html`,buildCard(d),`${exists?'Atualiza':'Cria'} cartão ${d.slug}`);
+    const url=BASE+d.slug+'/';
+    res(`<b>${exists?'Cartão atualizado':'Cartão publicado'}!</b><br>Fica no ar em 1 a 2 minutos:<br><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a><div class="acts"><button type="button" class="bt" id="cpUrl">Copiar link para o NFC</button></div>`);
+    $('cpUrl').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('Link copiado')}catch(e){toast(url)}};
+    pending=null;listar();
+  }catch(e){res(esc(e.message),true)}
+  btn.disabled=false;btn.textContent='Publicar cartão';
+};
+let pending=null;
+function confirmBox(slug){
+  if(pending===slug)return true;
+  pending=slug;
+  res(`Já existe um cartão em <b>cartao/${esc(slug)}/</b>. Toque em <b>Publicar cartão</b> de novo para substituir, ou mude o endereço do cartão.`,true);
+  return false;
+}
+$('slug').addEventListener('input',()=>{pending=null});
+
+async function listar(){
+  const L=$('lista');
+  if(!gh().t){L.innerHTML='<p class="hint">Configure o GitHub abaixo para ver a lista.</p>';return}
+  L.innerHTML='<p class="hint">Carregando...</p>';
+  try{
+    const items=(await api('cartao'))||[];
+    const dirs=items.filter(x=>x.type==='dir');
+    if(!dirs.length){L.innerHTML='<p class="hint">Nenhum cartão publicado ainda.</p>';return}
+    L.innerHTML=dirs.map(x=>`<div class="it"><b>${esc(x.name)}</b><button type="button" data-ed="${esc(x.name)}">Editar</button><button type="button" data-cp="${esc(x.name)}">Copiar link</button></div>`).join('');
+  }catch(e){L.innerHTML=`<p class="hint">${esc(e.message)}</p>`}
+}
+$('lista').addEventListener('click',async e=>{
+  const ed=e.target.dataset.ed,cp=e.target.dataset.cp;
+  if(cp){const u=BASE+cp+'/';try{await navigator.clipboard.writeText(u);toast('Link copiado')}catch(_){toast(u)}}
+  if(ed){
+    try{
+      const f=await api(`cartao/${encodeURIComponent(ed)}/dados.json`);
+      if(!f){toast('Esse cartão não tem dados salvos para editar');return}
+      const o=JSON.parse(unb64(f.content));
+      ids.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});
+      logoData=o.logo||'';
+      if(logoData){$('logoPrev').src=logoData;$('logoPrev').hidden=false;$('dropTxt').innerHTML='Logo carregado<br><small class="hint">Toque para trocar</small>'}
+      else{$('logoPrev').hidden=true}
+      pending=ed;render();window.scrollTo({top:0,behavior:'smooth'});toast('Cartão carregado para edição');
+    }catch(err){toast(err.message)}
+  }
+});
+
+$('ghSave').onclick=()=>{
+  cfgIds.forEach(i=>store.set('dn_'+i,$(i).value.trim()));
+  const t=$('ghTok').value.trim();if(t)store.set('dn_tok',t);
+  $('ghTok').value='';$('ghTok').placeholder=store.get('dn_tok')?'Token salvo neste navegador':'github_pat_...';
+  toast('Configuração salva');render();listar();
+};
+$('ghForget').onclick=()=>{store.set('dn_tok','');$('ghTok').placeholder='github_pat_...';toast('Token apagado deste navegador');listar()};
+if(store.get('dn_tok')){$('ghTok').placeholder='Token salvo neste navegador'}else{$('cfg').open=true}
+listar();
+$('reset').onclick=()=>{
+  ["empresa","sub","pessoa","cidade","whats","email","insta","site","end","pix","servs","hrs","slug"].forEach(i=>$(i).value='');
+  $('cP').value='#0b4fd8';$('cS').value='#073399';$('cA').value='#ff7a00';
+  logoData='';$('logo').value='';$('logoPrev').hidden=true;
+  $('dropTxt').innerHTML='Toque para enviar o logotipo<br><small class="hint">PNG ou JPG, de preferência com fundo transparente</small>';
+  $('cHint').textContent='Ajuste as cores à mão, se quiser, depois de enviar o logo.';
+  render();$('empresa').focus();
+};
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
