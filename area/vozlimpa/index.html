@@ -323,6 +323,8 @@ async function runLocal(){
     if(!rnnLib){setStage('Carregando a IA (só na primeira vez)…',0.02); rnnLib=await (await import(RNN_URL)).Rnnoise.load();}
     setStage('Cortando graves…',0.05);
     let x=await render(orig,(c,s)=>{const h=c.createBiquadFilter();h.type='highpass';h.frequency.value=75;h.Q.value=.7;s.connect(h);return h});
+    // deixa a voz num volume bom para a IA (gravações baixas fazem a IA cortar sílabas)
+    {const r0=speechRms(x); const g0=r0<0?Math.min(31.6,Math.pow(10,(-23-r0)/20)):1; for(let i=0;i<x.length;i++)x[i]=Math.max(-1,Math.min(1,x[i]*g0));}
 
     // IA
     const st=rnnLib.createDenoiseState(), n=x.length, nf=Math.ceil(n/FR)+1;
@@ -337,18 +339,19 @@ async function runLocal(){
     st.destroy();
     // RNNoise atrasa 1 quadro (10 ms): alinhar
     const y=new Float32Array(n);
-    const keep=0.3*(1-clean);
+    const keep=0.06+0.24*(1-clean);   // um pouco do som original disfarça falhas da IA
     for(let i=0;i<n;i++)y[i]=wet[i+FR]*(1-keep)+x[i]*keep;
 
-    // portão suave guiado pela IA (detector de voz)
+    // portão suave guiado pela IA (detector de voz), com antecipação e espera
+    // para não cortar começo nem final das palavras
     setStage('Limpando os silêncios…',0.6); await sleep();
-    const depth=Math.pow(10,-(22*clean)/20);
-    let g=1, sm=0;
-    const att=1-Math.exp(-1/(SR*0.004)), rel=1-Math.exp(-1/(SR*0.12));
+    const depth=Math.pow(10,-(15*clean)/20), HOLD=25, LOOK=6;
+    let g=1, hold=0;
+    const att=1-Math.exp(-1/(SR*0.01)), rel=1-Math.exp(-1/(SR*0.25));
     for(let f=0;f<nf-1;f++){
-      const v=Math.max(vad[f+1],vad[Math.min(nf-1,f+2)]*0.9,vad[f]*0.8);
-      sm=v>sm?v:sm*0.93+v*0.07;
-      const tgt=sm>0.35?1:sm<0.12?depth:depth+(1-depth)*(sm-0.12)/0.23;
+      let v=0; for(let k=1;k<=LOOK;k++)v=Math.max(v,vad[Math.min(nf-1,f+k)]);
+      if(v>0.5)hold=HOLD; else if(hold>0)hold--;
+      const tgt=hold>0?1:v<0.15?depth:depth+(1-depth)*Math.min(1,(v-0.15)/0.35);
       const o=f*FR;
       for(let i=0;i<FR&&o+i<n;i++){g+=(tgt-g)*(tgt>g?att:rel);y[o+i]*=g}
     }
