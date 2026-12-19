@@ -39,7 +39,7 @@ header p{color:var(--mute);margin:12px 0 0;max-width:60ch}
     <a class="back" href="/area/">← Área restrita</a>
   </div>
   <h1>Sua voz com som de estúdio, gravada onde for.</h1>
-  <p>Envie um áudio ou vídeo. A IA tira o ruído de fundo e o eco leve, e a voz sai equalizada, comprimida e no volume certo. No modo Estúdio, uma IA grande reconstrói a voz num servidor; no modo Aparelho, tudo roda no celular, até sem internet.</p>
+  <p>Envie um áudio ou vídeo. A IA tira o ruído de fundo e o eco leve, e a voz sai equalizada, comprimida e no volume certo. Tudo roda no seu celular ou computador: o arquivo não sai do aparelho e funciona até sem internet.</p>
 </header>
 
 <style>
@@ -128,15 +128,6 @@ select{width:100%;margin-top:8px;height:44px;border-radius:10px;background:var(-
 .stage{width:100%;font-size:14px;color:var(--mute);min-height:22px;margin:0}
 </style>
 <section class="wrap" aria-label="Ajustes">
-  <div class="ctl mode">
-    <label id="modeL">Qualidade</label>
-    <div class="seg" role="radiogroup" aria-labelledby="modeL" id="mode">
-      <button type="button" role="radio" data-m="estudio" aria-checked="true"><b>Estúdio</b><small>A melhor</small></button>
-      <button type="button" role="radio" data-m="rapido" aria-checked="false"><b>Rápido</b><small>IA no servidor</small></button>
-      <button type="button" role="radio" data-m="local" aria-checked="false"><b>Aparelho</b><small>Sem internet</small></button>
-    </div>
-    <p id="modeP"></p>
-  </div>
   <div class="controls">
     <div class="ctl">
       <div class="top"><label for="clean">Limpeza do fundo</label><output id="cleanV">85%</output></div>
@@ -216,15 +207,12 @@ audio{display:none}
  <div class="wrap">
   <h2>O que acontece com o seu áudio</h2>
   <div class="steps" id="steps"></div>
-  <p class="note">No modo Aparelho, a remoção de ruído usa o RNNoise, uma rede neural de código aberto que roda direto no navegador. No modo Estúdio, o áudio vai para um servidor com o Resemble Enhance, uma IA que remove ruído e eco e reconstrói a voz; no Rápido, o servidor usa o DeepFilterNet. O arquivo é usado só para o processamento.</p>
+  <p class="note">A remoção de ruído usa o RNNoise, uma rede neural de código aberto que roda direto no navegador. O arquivo é processado no próprio aparelho e não é enviado para nenhum servidor.</p>
  </div>
 </section>
 
 <script>
 {
-// >>> Troque pelo endereço do seu Space no Hugging Face (usuario/nome-do-space)
-const SPACE='diogowm-glitch/voz-limpa';
-const GRADIO_URL='https://cdn.jsdelivr.net/npm/@gradio/client@1.19.1/dist/browser.js';
 const RNN_URL='https://cdn.jsdelivr.net/npm/@shiguredo/rnnoise-wasm@2025.1.5/dist/rnnoise.js';
 const LAME_URL='https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js';
 const SR=48000, FR=480;
@@ -314,52 +302,11 @@ async function startRec(){
 function stopRec(){clearInterval(recTimer); if(mr&&mr.state!=='inactive')mr.stop()}
 
 // ---------- processamento ----------
-let mode='estudio';
-const MODE_TXT={estudio:'Mais próximo do Adobe: tira ruído e eco e reconstrói a voz. Leva de 1 a 4 minutos por minuto de áudio. Até 10 minutos.',
- rapido:'Remove o ruído no servidor em segundos. Até 30 minutos.',
- local:'Processa no próprio celular, sem enviar o arquivo. Bom para ruído; eco melhora pouco.'};
-const modeBtns=[...document.querySelectorAll('#mode button')];
-function setMode(m){mode=m;modeBtns.forEach(b=>b.setAttribute('aria-checked',b.dataset.m===m));$('modeP').textContent=MODE_TXT[m];$('brightBox').style.display=m==='local'?'':'none';try{localStorage.setItem('vozlimpa-modo',m)}catch(e){}}
-modeBtns.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
-let saved=null;try{saved=localStorage.getItem('vozlimpa-modo')}catch(e){}
-setMode(MODE_TXT[saved]?saved:'estudio');
+const mode='local';
+try{localStorage.removeItem('vozlimpa-modo')}catch(e){}
+if($('brightBox'))$('brightBox').style.display='';
 
-$('run').addEventListener('click',()=>mode==='local'?runLocal():runServer(mode));
-
-let gc=null;
-async function runServer(modo){
-  if(!orig||busy)return;
-  busy=true; $('run').disabled=true; stopAll();
-  const clean=$('clean').value/100, target=+$('target').value, fundo=+(0.3*(1-clean)).toFixed(2);
-  try{
-    setStage('Conectando ao servidor de IA…',0.03);
-    const {Client,handle_file}=await import(GRADIO_URL);
-    if(!gc)gc=await Client.connect(SPACE,{events:['data','status'],status_callback:s=>{if(/sleep|build|start/i.test(s.status||'')||s.load_status==='pending')setStage('Acordando o servidor (pode levar 1 a 2 minutos)…',0.05)}});
-    setStage('Enviando o arquivo…',0.07);
-    const job=gc.submit('/aprimorar',[handle_file(file),modo,fundo,target]);
-    let out=null;
-    for await(const ev of job){
-      if(ev.type==='status'){
-        if(ev.stage==='error')throw new Error(ev.message||'');
-        const pd=ev.progress_data&&ev.progress_data[0];
-        if(pd)setStage((pd.desc||'Processando')+'…',0.1+0.75*(pd.progress||0));
-        else if(ev.stage==='pending'&&ev.position>0)setStage('Na fila: '+ev.position+' na sua frente…',0.08);
-        else if(ev.stage==='pending')setStage(modo==='estudio'?'IA aprimorando a voz (pode levar alguns minutos)…':'IA aprimorando a voz…',0.12);
-      }else if(ev.type==='data'){out=ev.data[0];break}
-    }
-    if(!out||!out.url)throw new Error('');
-    setStage('Baixando o resultado…',0.9);
-    mp3Blob=await (await fetch(out.url)).blob();
-    const ab=await new OfflineAudioContext(1,1,SR).decodeAudioData(await mp3Blob.arrayBuffer());
-    enh=ab.getChannelData(0).slice();
-    finish(target);
-  }catch(err){
-    console.error(err);
-    const msg=err&&err.message&&!/fetch|network|load/i.test(err.message)?err.message:'';
-    setStage(msg||'Não consegui falar com o servidor de IA. Confira a internet ou use o modo Aparelho.');
-  }
-  busy=false; $('run').disabled=false;
-}
+$('run').addEventListener('click',()=>runLocal());
 
 function finish(target){
   setPlayers(); draw(); showStats(speechRms(enh),target);
