@@ -34,9 +34,9 @@ form h2:not(:first-child){margin-top:22px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
-input,textarea{display:block;width:100%;margin-top:5px;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input,textarea,select{display:block;width:100%;margin-top:5px;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 textarea{min-height:74px;resize:vertical}
-input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--a);outline-offset:1px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--a);outline-offset:1px}
 .drop{border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;cursor:pointer;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
 .drop.on{border-color:var(--p)}
 .drop img{max-width:90px;max-height:90px;border-radius:12px;background:#fff;padding:6px}
@@ -103,6 +103,14 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
   <label>Endereço<input id="end" value="Rua JJ Seabra, 198, Bairro Estação, Jacobina - BA"></label>
   <label>Chave PIX<input id="pix" value="33.027.344/0001-43"></label>
 
+  <h2>Rede Wi-Fi</h2>
+  <div class="row">
+    <label>Nome da rede<input id="wifiNome" placeholder="Ex.: Dinamus_Clientes"></label>
+    <label>Senha da rede<input id="wifiSenha" placeholder="Deixe vazio se for aberta"></label>
+  </div>
+  <label>Segurança<select id="wifiTipo"><option value="WPA">WPA/WPA2/WPA3 (a mais comum)</option><option value="WEP">WEP (antiga)</option><option value="nopass">Rede aberta, sem senha</option></select></label>
+  <p class="hint" style="margin-top:-6px">A senha fica visível para quem abrir o cartão. O ideal é usar uma rede de visitantes, separada da rede interna do cliente.</p>
+
   <h2>Conteúdo</h2>
   <label>Serviços (um por linha)<textarea id="servs">Suporte técnico
 Celulares e películas
@@ -164,7 +172,7 @@ cfgIds.forEach(i=>{const v=store.get('dn_'+i);if(v)document.getElementById(i).va
 if(!document.getElementById('ghSite').value)document.getElementById('ghSite').value=/^https?:$/.test(location.protocol)&&!/claude|localhost/.test(location.hostname)?location.origin:'https://diogowm-glitch.github.io';
 const siteBase=()=>document.getElementById('ghSite').value.trim().replace(/\/+$/,'')+'/cartao/';
 let BASE=siteBase();
-const ids=["empresa","sub","pessoa","cidade","whats","email","insta","site","end","pix","servs","hrs","slug","cP","cS","cA"];
+const ids=["empresa","sub","pessoa","cidade","whats","email","insta","site","end","pix","wifiNome","wifiSenha","wifiTipo","servs","hrs","slug","cP","cS","cA"];
 let logoData="";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2000)};
@@ -237,6 +245,12 @@ drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){const dt=
 
 /* ---------- cartão ---------- */
 function data(){const o={};ids.forEach(i=>o[i]=$(i).value.trim());o.slug=slugify(o.slug||o.empresa);return o}
+function wifiJs(d){
+  if(!d.wifiNome)return 'null';
+  const e=x=>String(x).replace(/([\\;,:"])/g,'\\$1');
+  const t=d.wifiTipo||'WPA',w='WIFI:T:'+t+';S:'+e(d.wifiNome)+';'+(t!=='nopass'&&d.wifiSenha?'P:'+e(d.wifiSenha)+';':'')+';';
+  return JSON.stringify(w).replace(/</g,'\\u003c');
+}
 function buildCard(d){
   const fone=d.whats.replace(/\D/g,''),fone55=fone?(fone.startsWith('55')?fone:'55'+fone):'';
   const url=BASE+d.slug+'/';
@@ -276,6 +290,7 @@ h1,h2{font-family:Sora,Inter,sans-serif;margin:0}.top h1{font-size:28px;line-hei
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}.box h2{font-size:17px;margin-bottom:10px}
 .pix{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.pix code{flex:1 1 170px;font:600 16px Inter,sans-serif;background:var(--bg);padding:12px;border-radius:12px;overflow-wrap:anywhere}
 .cp{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--p);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.wf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wf div{background:var(--bg);border-radius:12px;padding:10px 12px}.wf small{display:block;color:var(--mut);font-size:13px}.wf b,.wf code{font:600 16px Inter,sans-serif;overflow-wrap:anywhere}.cp.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}#wq{width:130px;height:130px;background:#fff;border-radius:12px;padding:8px}#wq svg{width:100%;height:100%}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--bg);border-radius:99px;padding:6px 12px;font-size:14px}
 .hr{margin:0;padding:0;list-style:none}.hr li{padding:4px 0}.mut{color:var(--mut);font-size:14px;margin:8px 0 0}
 .qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap}#qr{width:130px;height:130px;background:#fff;border-radius:12px;padding:8px}#qr svg{width:100%;height:100%}
@@ -286,6 +301,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
 <main class="wrap">
 <a class="save" href="data:text/vcard;charset=utf-8,${encodeURIComponent(vcf)}" download="${esc(d.slug)}.vcf" title="Funciona no cartão publicado"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Salvar contato</a>
 <nav class="grid">${L.map(([t,h,i])=>`<a class="btn" href="${esc(h)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">${i}</svg>${t}</a>`).join('')}</nav>
+${d.wifiNome?`<section class="box"><h2>Wi-Fi</h2><div class="wf"><div><small>Rede</small><b>${esc(d.wifiNome)}</b></div>${d.wifiTipo!=='nopass'&&d.wifiSenha?`<div><small>Senha</small><code id="ws" data-s="${esc(d.wifiSenha)}">••••••••</code></div></div><div class="pix" style="margin-top:12px"><button class="cp" onclick="cp(document.getElementById('ws').dataset.s,'Senha copiada')">Copiar senha</button><button class="cp alt" onclick="var e=document.getElementById('ws');e.textContent=e.textContent===e.dataset.s?'••••••••':e.dataset.s">Mostrar senha</button></div>`:`<div><small>Senha</small><b>Rede aberta</b></div></div>`}<div class="qr" style="margin-top:14px"><div id="wq"></div><p class="mut" style="flex:1 1 150px;margin:0">Em outro celular, aponte a câmera para este código e toque em conectar.</p></div><p class="mut">No seu celular: copie a senha, abra o Wi-Fi e escolha a rede ${esc(d.wifiNome)}.</p></section>`:''}
 ${d.pix?`<section class="box"><h2>Pague com PIX</h2><div class="pix"><code id="k">${esc(d.pix)}</code><button class="cp" onclick="cp(document.getElementById('k').textContent,'Chave PIX copiada')">Copiar chave</button></div></section>`:''}
 ${servs.length?`<section class="box"><h2>Serviços</h2><div class="chips">${servs.map(s=>`<span>${esc(s)}</span>`).join('')}</div></section>`:''}
 ${hrs.length||d.end?`<section class="box"><h2>Horário e endereço</h2><ul class="hr">${hrs.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${d.end?`<p class="mut">${esc(d.end)}</p>`:''}</section>`:''}
@@ -295,7 +311,7 @@ ${hrs.length||d.end?`<section class="box"><h2>Horário e endereço</h2><ul class
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"><\/script>
 <script>
 function cp(x,m){var t=document.getElementById('t');(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(function(){t.textContent=m},function(){t.textContent=x}).finally(function(){t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)})}
-if(window.qrcode){var q=qrcode(0,'M');q.addData('${url}');q.make();document.getElementById('qr').innerHTML=q.createSvgTag({scalable:true,margin:0})}
+if(window.qrcode){var q=qrcode(0,'M');q.addData('${url}');q.make();document.getElementById('qr').innerHTML=q.createSvgTag({scalable:true,margin:0});var W=${wifiJs(d)};if(W&&document.getElementById('wq')){var w=qrcode(0,'M');w.addData(W);w.make();document.getElementById('wq').innerHTML=w.createSvgTag({scalable:true,margin:0})}}
 <\/script></body></html>`;
 }
 
@@ -397,7 +413,7 @@ $('ghForget').onclick=()=>{store.set('dn_tok','');$('ghTok').placeholder='github
 if(store.get('dn_tok')){$('ghTok').placeholder='Token salvo neste navegador'}else{$('cfg').open=true}
 listar();
 $('reset').onclick=()=>{
-  ["empresa","sub","pessoa","cidade","whats","email","insta","site","end","pix","servs","hrs","slug"].forEach(i=>$(i).value='');
+  ["empresa","sub","pessoa","cidade","whats","email","insta","site","end","pix","wifiNome","wifiSenha","servs","hrs","slug"].forEach(i=>$(i).value='');$('wifiTipo').value='WPA';
   $('cP').value='#0b4fd8';$('cS').value='#073399';$('cA').value='#ff7a00';
   logoData='';$('logo').value='';$('logoPrev').hidden=true;
   $('dropTxt').innerHTML='Toque para enviar o logotipo<br><small class="hint">PNG ou JPG, de preferência com fundo transparente</small>';
