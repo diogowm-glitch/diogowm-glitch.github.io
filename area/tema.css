@@ -1,0 +1,102 @@
+/* =========================================================
+   Tema Dinamus — o mesmo padrão de cores e letras da landing page,
+   aplicado a todos os sistemas da área restrita.
+   Cada página marca <html data-sys="..."> e carrega este arquivo por último.
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap");
+
+:root{
+  --dn-navy:#071226;      /* fundo escuro principal */
+  --dn-navy2:#0B1A33;
+  --dn-navy3:#13284A;
+  --dn-line:#1F3A66;      /* bordas no escuro */
+  --dn-blue:#0A6FD1;      /* azul da marca */
+  --dn-blue-esc:#0857A8;
+  --dn-sky:#38B6F5;
+  --dn-ice:#9FD3F5;
+  --dn-soft:#F3F7FC;      /* fundo claro */
+  --dn-bd:#E2E8F0;
+  --dn-ink:#0B1A33;
+  --dn-mut:#475569;
+  --dn-wa:#25D366;
+  --dn-gold:#FFC21A;
+  --dn-grad:linear-gradient(135deg,#12A3E6,#0A6FD1);
+  --dn-hero:radial-gradient(900px 500px at 85% -10%,#0A6FD14d,transparent 60%),radial-gradient(700px 480px at -10% 110%,#38B6F52e,transparent 60%),#071226;
+  --dn-r:22px;
+  --dn-head:Poppins,Inter,system-ui,sans-serif;
+  --dn-body:Inter,system-ui,sans-serif;
+}
+
+/* =================== PAINEL / LOGIN =================== */
+html[data-sys=painel] body{background:var(--dn-hero);background-attachment:fixed;font-family:var(--dn-body)}
+html[data-sys=painel] h1,html[data-sys=painel] h2,html[data-sys=painel] .app span.ir,html[data-sys=painel] button{font-family:var(--dn-head)}
+html[data-sys=painel] .top{max-width:1180px;width:100%;margin:0 auto;padding:16px 24px}
+html[data-sys=painel] .card{border-radius:24px;box-shadow:0 40px 80px -30px #000c,0 0 0 1px #ffffff14}
+html[data-sys=painel] button{background:var(--dn-grad);box-shadow:0 10px 24px -10px #0A6FD1aa}
+html[data-sys=painel] button.link{background:none;box-shadow:none;color:var(--dn-blue)}
+html[data-sys=painel] .sair{background:#ffffff12;border:1px solid #ffffff33;box-shadow:none;backdrop-filter:blur(6px)}
+html[data-sys=painel] .sair:hover{background:#ffffff22}
+html[data-sys=painel] input{border:1px solid #CBD5E1}
+html[data-sys=painel] input:focus{border-color:var(--dn-blue);box-shadow:0 0 0 4px #0A6FD126;outline:none}
+html[data-sys=painel] .app{border-radius:var(--dn-r);border:1px solid #ffffff14;transition:transform .25s,box-shadow .25s}
+html[data-sys=painel] .app:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px #0A6FD1}
+html[data-sys=painel] .app .ic{background:var(--dn-grad);box-shadow:0 10px 20px -10px #0A6FD1}
+html[data-sys=painel] .app span.ir,html[data-sys=painel] a{color:var(--dn-blue)}
+html[data-sys=painel] .top a.voltar{color:var(--dn-ice)}
+
+/* =================== CAIXA E FINANÇAS =================== */
+html[data-sys=fin]{
+  --teal:light-dark(#0A6FD1,#38B6F5);--teal2:light-dark(#E0F2FE,#0f355c);
+  --navy:#071226;--sky:#38B6F5;--com:light-dark(#0857A8,#9FD3F5)}
+html[data-sys=fin][data-ui=moderno]{
+  --bg:light-dark(#F3F7FC,#071226);--panel:light-dark(#ffffff,#0B1A33);--line:light-dark(#E2E8F0,#1F3A66);
+  --mut:light-dark(#475569,#9fb4ce);--ink:light-dark(#0B1A33,#e9f2fc);--teal2:light-dark(#E0F2FE,#0f355c)}
+html[data-sys=fin] body,html[data-sys=fin][data-ui=moderno] body{font-family:var(--dn-body)}
+html[data-sys=fin] h2,html[data-sys=fin][data-ui=moderno] h2,html[data-sys=fin] h3,html[data-sys=fin] .kpi strong,html[data-sys=fin] .total strong{font-family:var(--dn-head)}
+html[data-sys=fin] header.band,html[data-sys=fin][data-ui=moderno] header.band{background:var(--dn-hero)}
+html[data-sys=fin][data-ui=moderno] .card{border-radius:var(--dn-r)}
+html[data-sys=fin][data-ui=moderno] .kpi{border-radius:18px}
+html[data-sys=fin] button.primary,html[data-sys=fin][data-ui=moderno] button.primary{background:var(--dn-grad);border:0;box-shadow:0 10px 24px -10px #0A6FD1aa;font-family:var(--dn-head)}
+html[data-sys=fin][data-ui=moderno] nav a.on{background:#38B6F526;box-shadow:inset 3px 0 0 var(--dn-sky)}
+@media(max-width:999px){html[data-sys=fin][data-ui=moderno] nav a.on{box-shadow:none;background:var(--teal2);color:var(--teal)}}
+
+/* =================== DOCUMENTOS =================== */
+html[data-sys=doc]{
+  --tinta:#0B1A33;--marca:#0A6FD1;--marca-esc:#0857A8;--marca-cl:#E0F2FE;--canvas:#F3F7FC;--linha:#E2E8F0;--suave:#475569;
+  --azul:#0B1A33;--azul-m:#0A6FD1;--azul-cl:#E0F2FE;--cinza:#475569;--cinza-cl:#F6F9FD;--borda:#E2E8F0;--texto:#0B1A33;
+  --fonte-titulo:Poppins,Inter,system-ui,sans-serif;--fonte:Inter,system-ui,sans-serif}
+html[data-sys=doc] header{background:var(--dn-hero);padding:16px 28px}
+html[data-sys=doc] .h-logo{font-family:var(--dn-head);font-weight:800}
+html[data-sys=doc] .aba.ativa{background:var(--dn-grad);box-shadow:0 8px 18px -8px #0A6FD1}
+html[data-sys=doc] .card{border-radius:var(--dn-r)}
+html[data-sys=doc] .card-header{font-family:var(--dn-head)}
+html[data-sys=doc] .btn-g{border-radius:14px;font-family:var(--dn-head)}
+html[data-sys=doc] .btn-word{background:var(--dn-grad);box-shadow:0 10px 22px -10px #0A6FD1aa}
+html[data-sys=doc] .btn-word:hover{background:linear-gradient(135deg,#0E92D0,#0857A8)}
+html[data-sys=doc] input:focus,html[data-sys=doc] textarea:focus,html[data-sys=doc] select:focus{box-shadow:0 0 0 4px #0A6FD126}
+
+/* =================== GERADOR DE CARTÕES / PLAQUINHAS =================== */
+html[data-sys=cartoes]{--bg:light-dark(#F3F7FC,#071226);--card:light-dark(#fff,#0B1A33);--ink:light-dark(#0B1A33,#eef1fb);--mut:light-dark(#475569,#a6b6cf);--line:light-dark(#E2E8F0,#1F3A66)}
+html[data-sys=cartoes] body{font-family:var(--dn-body)}
+html[data-sys=cartoes] h1,html[data-sys=cartoes] h2{font-family:var(--dn-head);letter-spacing:-.02em}
+html[data-sys=cartoes] .hd{background:var(--dn-hero)!important;padding:28px 16px}
+html[data-sys=cartoes] form,html[data-sys=cartoes] .out{border-radius:var(--dn-r)}
+html[data-sys=cartoes] .bt{background:var(--dn-grad);font-family:var(--dn-head);border-radius:14px;box-shadow:0 10px 22px -12px #0A6FD1aa}
+html[data-sys=cartoes] .bt.alt{background:var(--dn-wa);color:#05210F;box-shadow:0 10px 22px -12px #25D366aa}
+html[data-sys=cartoes] .bt.gh{background:transparent;box-shadow:none}
+html[data-sys=cartoes] .phone{border-color:#0b0f1c;border-radius:42px;box-shadow:0 40px 80px -30px #0B1A33aa}
+
+/* =================== ESTÚDIO =================== */
+html[data-sys=estudio]{--bg:#071226;--panel:#0B1A33;--line:#1F3A66;--ink:#EEF4FB;--mute:#9fb4ce;--acc:#0A6FD1}
+html[data-sys=estudio] body{font-family:var(--dn-body);background:var(--dn-hero);background-attachment:fixed}
+html[data-sys=estudio] header{background:#0B1A33e6;backdrop-filter:blur(10px)}
+html[data-sys=estudio] header h1{font-family:var(--dn-head);letter-spacing:-.01em}
+html[data-sys=estudio] header h1 span{color:var(--dn-sky)}
+html[data-sys=estudio] button{background:#13284A;border-color:var(--dn-line);border-radius:10px}
+html[data-sys=estudio] button:hover{background:#1a3560}
+html[data-sys=estudio] button.on{background:var(--dn-grad);border-color:transparent}
+html[data-sys=estudio] .abas button,html[data-sys=estudio] .abas button.on{background:none;border-radius:0}
+html[data-sys=estudio] .abas button.on{border-bottom-color:var(--dn-sky)}
+html[data-sys=estudio] select,html[data-sys=estudio] input[type=text],html[data-sys=estudio] textarea,html[data-sys=estudio] .res,html[data-sys=estudio] .medidor{background:#06101F}
+html[data-sys=estudio] .barra,html[data-sys=estudio] .tela{border-radius:16px}
+html[data-sys=estudio] aside{background:#0B1A33cc}
