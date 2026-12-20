@@ -82,7 +82,7 @@ body.so9 #t9{width:100%;max-width:calc(70vh*9/16);margin:auto}
 .rbar .row button{flex:1}
 #rStatus{font-weight:600;text-align:center}
 @media(max-width:980px){main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:640px){.telas{grid-template-columns:1fr}.palco{padding:8px}header{padding:8px 10px;gap:8px}header h1{font-size:16px}.dica.atalhos{display:none}#prompter{left:4%;right:4%}#t9{max-width:calc(70vh*9/16);margin:auto;width:100%}}
+@media(max-width:640px){.telas{grid-template-columns:minmax(0,1fr) minmax(0,.32fr);gap:6px}.tela .tag{font-size:10px;padding:1px 5px;left:4px;top:4px}.palco{padding:8px}header{padding:8px 10px;gap:8px}header h1{font-size:16px}.dica.atalhos{display:none}#prompter{left:4%;right:4%}body.so9 #t9{max-width:calc(70vh*9/16);margin:auto;width:100%}}
 </style>
 <link rel="stylesheet" href="/area/tema.css">
 </head>
@@ -109,6 +109,9 @@ body.so9 #t9{width:100%;max-width:calc(70vh*9/16);margin:auto}
   </div>
 
   <div class="barra">
+    <b>Formato</b>
+    <button data-fmt="ambos">16:9 + 9:16</button><button data-fmt="16">Só 16:9</button><button data-fmt="9">Só 9:16</button>
+    <span style="flex-basis:100%;height:0"></span>
     <b>Cena</b>
     <button data-lay="camera" class="on">1 · Só câmera</button>
     <button data-lay="pip">2 · Conteúdo + câmera</button>
@@ -334,7 +337,7 @@ let actx=null, ganhoN=null, analis=null, destino=null, recs=[], gravando=false, 
 // ---------- preferências salvas ----------
 const LS='estudioDinamus';
 let pref={}; try{pref=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
-if(pref.fmt==null&&matchMedia('(max-width:700px)').matches)pref.fmt='9';
+if(!pref.fmtV2){if(pref.fmt==='9')pref.fmt='ambos';pref.fmtV2=1;try{localStorage.setItem(LS,JSON.stringify(pref))}catch(e){}}
 if(pref.tam==null&&matchMedia('(max-width:700px)').matches)pref.tam='22';
 function salvar(){try{localStorage.setItem(LS,JSON.stringify(pref))}catch(e){}}
 ['nome','sub','titulo','cor','roteiro','vel','tam','fundo','qual','fmt','trans','tdur','arroba','modulo','estilo','fimTxt','fimSub','seloTxt'].forEach(id=>{
@@ -356,8 +359,9 @@ function tamanho(){
   c16.width=W;c16.height=H;c9.width=H;c9.height=W;cont.width=W;cont.height=H;ink.width=W;ink.height=H;
   if(old.width) xi.drawImage(old,0,0,W,H);
 }
-function formato(){const f=$('#fmt').value;document.body.classList.toggle('so9',f==='9');document.body.classList.toggle('so16',f==='16');
+function formato(){const f=$('#fmt').value;$$('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===f));document.body.classList.toggle('so9',f==='9');document.body.classList.toggle('so16',f==='16');
   const t=f==='9'?$('#t9'):$('#t16');t.append($('#prompter'),$('#contagem'))}
+$$('[data-fmt]').forEach(b=>b.onclick=()=>{if(gravando){status('Pare a gravação para mudar o formato.');return}$('#fmt').value=b.dataset.fmt;pref.fmt=b.dataset.fmt;salvar();formato()});
 formato();$('#fmt').addEventListener('change',()=>{if(gravando){status('Pare a gravação para mudar o formato.');return}formato()});
 tamanho(); $('#qual').addEventListener('change',()=>{if(gravando){status('Pare a gravação para mudar a qualidade.');return}tamanho()});
 
