@@ -4,277 +4,528 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dinamus Informática e Papelaria | Jacobina - BA</title>
-<meta name="description" content="Dinamus Multi Informática e Papelaria em Jacobina - BA: suporte técnico, celular, INSS, certidões, CRLV, Gov.br, xerox, impressão e papelaria. Chame no WhatsApp.">
+<meta name="description" content="Dinamus Multi Informática e Papelaria em Jacobina - BA: suporte técnico, celular, INSS, certidões, CRLV, Gov.br, xerox, impressão, papelaria e cartão de visita digital NFC. Chame no WhatsApp.">
 <meta property="og:title" content="Dinamus Informática e Papelaria">
-<meta property="og:description" content="Dinamus Multi Informática e Papelaria em Jacobina - BA: suporte técnico, celular, INSS, certidões, CRLV, Gov.br, xerox, impressão e papelaria. Chame no WhatsApp.">
+<meta property="og:description" content="Tecnologia, documentos, papelaria e o novo Cartão Digital NFC, tudo em um só lugar em Jacobina - BA.">
 <meta property="og:image" content="logo-dinamus.png">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#071226">
 <link rel="icon" href="logo-dinamus.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0}
-a{color:#1565C0}a:hover{color:#0D47A1}
+:root{
+  --navy:#071226;--navy2:#0B1A33;--navy3:#13284A;--line:#1F3A66;
+  --blue:#0A6FD1;--blue2:#1565C0;--sky:#38B6F5;--ice:#9FD3F5;
+  --wa:#25D366;--gold:#FFC21A;--ink:#0B1A33;--mut:#475569;--soft:#F3F7FC;--bd:#E2E8F0;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+a{color:var(--blue2)}a:hover{color:#0D47A1}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sec{padding:96px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2)}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.h2{font-size:clamp(30px,3.8vw,46px);font-weight:800}
+.lead{font-size:19px;color:var(--mut);max-width:640px}
+.grad{background:linear-gradient(90deg,#38B6F5,#7DD3FC 45%,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;font:700 16px/1 Poppins,sans-serif;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#05210F;box-shadow:0 10px 30px -10px #25D366aa}
+.btn-wa:hover{color:#05210F;box-shadow:0 16px 36px -12px #25D366cc}
+.btn-ghost{background:#ffffff12;color:#fff;border:1px solid #ffffff33;backdrop-filter:blur(6px)}
+.btn-ghost:hover{color:#fff;background:#ffffff22}
+.btn-blue{background:linear-gradient(135deg,#12A3E6,#0A6FD1);color:#fff;box-shadow:0 10px 28px -10px #0A6FD1aa}
+.btn-blue:hover{color:#fff}
+.btn-line{background:#fff;color:var(--ink);border:1px solid #CBD5E1}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:10px}
+
+/* ---------- topo ---------- */
+.top{position:sticky;top:0;z-index:50;background:#ffffffd9;backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid #e2e8f0b0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.top .logo img{height:56px;width:auto}
+.menu{display:flex;align-items:center;gap:6px 22px;font:500 15px Poppins,sans-serif}
+.menu a{color:#1E293B;text-decoration:none;padding:8px 0}
+.menu a:hover{color:var(--blue2)}
+.menu .nfc-link{color:var(--blue2);font-weight:700}
+.menu .btn{min-height:44px;padding:0 18px;font-size:15px}
+.burger{display:none}
+@media(max-width:980px){
+  .burger{display:block;position:relative}
+  .burger summary{list-style:none;cursor:pointer;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--bd);background:#fff}
+  .burger summary::-webkit-details-marker{display:none}
+  .burger[open] .menu{display:flex}
+  .menu-desk{display:none}
+  .burger .menu{display:none;position:absolute;right:0;top:58px;flex-direction:column;align-items:stretch;gap:2px;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:10px;min-width:250px;box-shadow:0 24px 60px -20px #0b1a3366}
+  .burger .menu a{padding:12px 14px;border-radius:10px}
+  .burger .menu a:hover{background:var(--soft)}
+  .burger .menu .btn{margin-top:6px}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:radial-gradient(900px 500px at 80% 10%,#0A6FD155,transparent 60%),radial-gradient(700px 500px at 0% 100%,#38B6F533,transparent 60%),var(--navy);color:#fff;overflow:hidden}
+.hero .circ{position:absolute;inset:0;width:100%;height:100%;opacity:.35;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-top:80px;padding-bottom:96px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:56px}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;border:1px solid #38B6F566;background:#38B6F514;color:var(--ice);font:600 14px Poppins,sans-serif}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px #25D36633}
+.hero h1{font-size:clamp(34px,5.4vw,66px);font-weight:800;margin:22px 0 20px}
+.hero .lead{color:#CBD5E1}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:36px;color:#CBD5E1;font-size:15px}
+.trust b{display:block;font:800 26px Poppins,sans-serif;color:#fff}
+.photo{position:relative;justify-self:center;width:min(400px,100%)}
+.photo .frame{border-radius:30px;overflow:hidden;aspect-ratio:52/93;background:linear-gradient(160deg,#E8F4FC,#cfe8fa);box-shadow:0 40px 80px -30px #000,0 0 0 1px #ffffff22}
+.photo .frame img{width:100%;height:100%;object-fit:cover}
+.photo::before{content:"";position:absolute;inset:-30px;background:radial-gradient(closest-side,#38B6F555,transparent);z-index:-1;filter:blur(10px)}
+.float{position:absolute;display:flex;align-items:center;gap:10px;background:#ffffffee;color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px -16px #000a;font:600 14px Poppins,sans-serif;text-decoration:none}
+.float:hover{color:var(--ink)}
+.float.f1{left:-34px;bottom:70px}
+.float.f2{right:-26px;top:46px}
+.float .big{font:800 26px Poppins,sans-serif}
+.float .stars{color:#B45309;letter-spacing:2px;font-size:14px}
+.float .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#12A3E6,#0A6FD1);color:#fff}
+@media(max-width:520px){.float.f1{left:-6px}.float.f2{right:-6px}}
+@media(prefers-reduced-motion:no-preference){.float{animation:bob 5s ease-in-out infinite}.float.f2{animation-delay:-2.5s}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* ---------- faixa ---------- */
+.strip{background:var(--navy2);color:#CFE6F8;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12;overflow:hidden}
+.strip .row{display:flex;gap:44px;padding:18px 0;width:max-content;font:600 15px Poppins,sans-serif;white-space:nowrap}
+.strip span{display:inline-flex;align-items:center;gap:10px}
+.strip span::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--sky);transform:rotate(45deg)}
+@media(prefers-reduced-motion:no-preference){.strip .row{animation:mq 38s linear infinite}}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- serviços ---------- */
+.serv{background:var(--soft)}
+.head{display:flex;flex-direction:column;gap:14px;max-width:720px;margin-bottom:44px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:20px}
+.card{position:relative;background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px #0A6FD199;border-color:#bfdcf3}
+.card .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#12A3E6,#0A6FD1);box-shadow:0 10px 20px -10px #0A6FD1}
+.card h3{font-size:20px}
+.card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;color:#334155;font-size:16px}
+.card li{display:flex;gap:10px;align-items:flex-start}
+.card li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:6px;background:#E0F2FE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A6FD1' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.serv .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:960px){.serv .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.serv .cards{grid-template-columns:minmax(0,1fr)}}
+.card.wide{grid-column:span 2;background:linear-gradient(135deg,#0B1A33,#0A2A5E 60%,#0A6FD1);color:#fff;border:0}
+.card.wide ul{color:#DCEBFA}.card.wide li::before{background-color:#fff}
+@media(max-width:620px){.card.wide{grid-column:auto}}
+.card .new{position:absolute;top:18px;right:18px;background:var(--gold);color:var(--ink);font:700 12px Poppins,sans-serif;padding:4px 10px;border-radius:99px}
+
+/* ---------- NFC ---------- */
+.nfc{position:relative;background:radial-gradient(800px 500px at 100% 0%,#7C3AED33,transparent 60%),radial-gradient(800px 500px at 0% 100%,#0A6FD155,transparent 60%),var(--navy);color:#fff;overflow:hidden}
+.nfc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+@media(max-width:960px){.nfc .wrap{grid-template-columns:minmax(0,1fr)}}
+.nfc .eyebrow{color:var(--sky)}
+.nfc .h2{margin:16px 0}
+.nfc .lead{color:#CBD5E1}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:30px 0}
+@media(max-width:520px){.feats{grid-template-columns:minmax(0,1fr)}}
+.feat{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.feat .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#38B6F522;color:var(--sky)}
+.feat b{display:block;font:700 15px Poppins,sans-serif;margin-bottom:2px}
+.feat span{font-size:14px;color:#B8C7DB;line-height:1.45}
+.nfc .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.nfc .note{margin-top:14px;font-size:14px;color:#94A3B8}
+/* palco: cartão + celular */
+.stage{position:relative;min-height:600px;display:flex;align-items:center;justify-content:center}
+.phone{position:relative;z-index:2;width:290px;height:592px;border-radius:46px;background:#0b0f1c;padding:12px;box-shadow:0 50px 100px -30px #000,inset 0 0 0 2px #2a3352,0 0 0 1px #ffffff14}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:99px;background:#000;z-index:3}
+.screen{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#f2f4f8;color:#121626;font-family:Inter,sans-serif;position:relative}
+.screen .scroll{height:100%;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.stage.on .screen .inner{animation:rol 14s 1.2s ease-in-out infinite}}
+@keyframes rol{0%,22%{transform:translateY(0)}48%,72%{transform:translateY(-300px)}96%,100%{transform:translateY(0)}}
+.ms-top{background:linear-gradient(160deg,#0A6FD1,#0B1A33);color:#fff;padding:52px 14px 74px;text-align:center;position:relative;overflow:hidden}
+.ms-top::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-50px;height:100px;background:#f2f4f8;border-radius:50% 50% 0 0}
+.ms-logo{width:78px;height:78px;margin:0 auto 10px;border-radius:22px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 24px #0005;position:relative;z-index:1;overflow:hidden}
+.ms-logo img{width:86%}
+.ms-top h4{margin:0;font:700 19px Poppins,sans-serif;position:relative;z-index:1}
+.ms-top p{font-size:12px;opacity:.9;position:relative;z-index:1;margin-top:2px}
+.ms-tag{display:inline-block;margin-top:8px;background:#ffffff26;padding:3px 10px;border-radius:99px;font-size:11px;position:relative;z-index:1}
+.ms-wrap{margin-top:-48px;padding:0 12px 16px;position:relative;z-index:2}
+.ms-save{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:12px;background:#25A85A;color:#fff;font:600 13px Inter,sans-serif;box-shadow:0 8px 16px #0003}
+.ms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.ms-btn{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:9px 4px;text-align:center;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ms-btn svg{width:20px;height:20px}
+.ms-box{background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:11px;margin-top:9px}
+.ms-box h5{margin:0 0 7px;font:700 12.5px Poppins,sans-serif}
+.ms-pix{display:flex;gap:6px;align-items:center}.ms-pix code{flex:1;font:600 11px Inter,sans-serif;background:#f2f4f8;padding:8px;border-radius:8px}
+.ms-pix span{font-size:10.5px;font-weight:600;background:#0A6FD1;color:#fff;padding:8px 10px;border-radius:8px}
+.ms-chips{display:flex;flex-wrap:wrap;gap:5px}.ms-chips span{background:#f2f4f8;border-radius:99px;padding:3px 9px;font-size:10.5px}
+.ms-qr{display:flex;gap:10px;align-items:center;font-size:10.5px;color:#5d6580}
+.ms-qr svg{width:64px;height:64px;flex:none}
+/* cartão NFC físico */
+.nfc-card{position:absolute;z-index:3;left:-6px;bottom:40px;width:300px;aspect-ratio:1.586;border-radius:18px;padding:20px;color:#fff;background:linear-gradient(135deg,#0B1A33 0%,#0A2A5E 55%,#0A6FD1 100%);box-shadow:0 30px 60px -20px #000,inset 0 0 0 1px #ffffff26;transform:rotate(-12deg);overflow:hidden}
+.nfc-card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff2e 45%,transparent 60%);transform:translateX(-100%)}
+@media(prefers-reduced-motion:no-preference){.stage.on .nfc-card{animation:tap 7s 1s ease-in-out infinite}.nfc-card::before{animation:shine 4.5s 1.5s ease-in-out infinite}}
+@keyframes tap{0%,100%{transform:rotate(-12deg) translate(0,0)}35%,55%{transform:rotate(-6deg) translate(46px,-60px)}}
+@keyframes shine{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
+.nfc-card .lg{display:flex;align-items:center;gap:8px}.nfc-card .lg img{height:30px;width:auto;filter:brightness(0) invert(1)}.nfc-card .lg img+img{height:20px}
+.nfc-card .wv{position:absolute;right:18px;top:18px;width:34px;height:34px;color:#7DD3FC}
+.nfc-card .nm{position:absolute;left:20px;bottom:18px}
+.nfc-card .nm b{display:block;font:700 18px Poppins,sans-serif}
+.nfc-card .nm span{font-size:12px;color:#BFDBF7}
+.ring{position:absolute;z-index:1;left:50%;top:45%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:2px solid #38B6F5;opacity:0}
+@media(prefers-reduced-motion:no-preference){.stage.on .ring{animation:pulse 3.5s ease-out infinite}.stage.on .ring.r2{animation-delay:1.15s}.stage.on .ring.r3{animation-delay:2.3s}}
+@keyframes pulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.1);opacity:0}}
+@media(max-width:520px){.stage{min-height:560px;transform:scale(.9)}.nfc-card{width:240px;left:-14px;bottom:20px}}
+.nfc .wrap.solo{display:block}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:64px}
+@media(max-width:760px){.steps3{grid-template-columns:minmax(0,1fr)}}
+.st{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:20px;padding:22px;display:flex;gap:14px;align-items:flex-start}
+.st .n{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 18px Poppins,sans-serif;background:linear-gradient(135deg,#12A3E6,#7C3AED)}
+.st b{display:block;font:700 16px Poppins,sans-serif;margin-bottom:4px}
+.st span{font-size:14.5px;color:#B8C7DB}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.who span{font-size:13.5px;padding:6px 12px;border-radius:99px;background:#ffffff10;border:1px solid #ffffff22;color:#DCEBFA}
+
+/* ---------- destaques ---------- */
+.dest .cards .dk{background:linear-gradient(160deg,#0B1A33,#13284A);color:#fff;border:0}
+.dest .cards .dk p{color:#CBD5E1}
+.badge{align-self:flex-start;background:var(--gold);color:var(--ink);font:700 12.5px Poppins,sans-serif;padding:4px 12px;border-radius:99px}
+
+/* ---------- avaliações ---------- */
+.rev{background:var(--soft)}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
+.score{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--bd);border-radius:20px;padding:14px 22px}
+.score b{font:800 46px/1 Poppins,sans-serif}
+.score .s{color:#B45309;font-size:20px;letter-spacing:3px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.q{margin:0;background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px}
+.q .s{color:#B45309;letter-spacing:2px}
+.q blockquote{margin:0;font-size:17px;color:#1E293B}
+.q figcaption{font:600 15px Poppins,sans-serif;margin-top:auto}
+.revcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+/* ---------- como funciona ---------- */
+.how .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+@media(max-width:760px){.how .grid3{grid-template-columns:minmax(0,1fr)}}
+.how .it{text-align:center;padding:10px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.how .it .n{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:800 24px Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,#12A3E6,#0A6FD1);box-shadow:0 12px 24px -12px #0A6FD1}
+.how .it p{color:var(--mut)}
+
+/* ---------- contato ---------- */
+.cta{background:radial-gradient(700px 400px at 100% 0%,#0A6FD155,transparent 60%),var(--navy);color:#fff}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+@media(max-width:900px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+.info{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:24px;padding:28px;display:grid;gap:18px}
+.info small{display:block;color:#94A3B8;font-size:14px}
+.info a,.info span{color:#fff;text-decoration:none;font:600 17px Poppins,sans-serif;overflow-wrap:anywhere}
+.info a:hover{color:var(--ice)}
+footer{background:#040B18;color:#94A3B8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:26px;padding-bottom:26px}
+footer a{color:var(--ice);text-decoration:none}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#05210F;box-shadow:0 14px 30px -8px #000a}
+.fab:hover{color:#05210F;transform:scale(1.06)}
+
+/* ---------- aparecer ao rolar ---------- */
+@media(prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .rv.on{opacity:1;transform:none}
+}
 </style>
-<style>html{scroll-behavior:smooth}</style>
 </head>
 <body>
-<div style="font-family: Poppins, system-ui, sans-serif; color: #0B1A33; background: #FFFFFF; line-height: 1.55">
 
-<header style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0">
-<div style="max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#inicio" style="display: flex; align-items: center; text-decoration: none">
-<img src="logo-dinamus.png" alt="Dinamus Multi Informática e Papelaria" style="height: 64px; width: auto; display: block">
-</a>
-<nav aria-label="Menu principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 15px; font-weight: 500">
-<a href="#servicos" style="text-decoration: none; color: #1E293B">Serviços</a>
-<a href="#destaques" style="text-decoration: none; color: #1E293B">Destaques</a>
-<a href="#avaliacoes" style="text-decoration: none; color: #1E293B">Avaliações</a>
-<a href="suporte-remoto/" style="text-decoration: none; color: #1E293B">Suporte remoto</a>
-<a href="#contato" style="text-decoration: none; color: #1E293B">Contato</a>
-<a href="/area/" style="text-decoration: none; color: #1E293B">🔒 Área restrita</a>
-<a href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dinamus." style="text-decoration: none; background: #1565C0; color: #FFFFFF; padding: 12px 20px; border-radius: 12px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg>
-WhatsApp</a>
-</nav>
-</div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><img src="logo-dinamus.png" alt="Dinamus Multi Informática e Papelaria"></a>
+    <nav class="menu menu-desk" aria-label="Menu principal">
+      <a href="#servicos">Serviços</a>
+      <a class="nfc-link" href="#cartao-nfc">Cartão NFC</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="suporte-remoto/">Suporte remoto</a>
+      <a href="#contato">Contato</a>
+      <a href="/area/">🔒 Área restrita</a>
+      <a class="btn btn-wa" href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dinamus.">WhatsApp</a>
+    </nav>
+    <details class="burger">
+      <summary aria-label="Abrir menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1A33" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu" aria-label="Menu principal (celular)">
+        <a href="#servicos">Serviços</a>
+        <a class="nfc-link" href="#cartao-nfc">Cartão NFC</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="suporte-remoto/">Suporte remoto</a>
+        <a href="#contato">Contato</a>
+        <a href="/area/">🔒 Área restrita</a>
+        <a class="btn btn-wa" href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dinamus.">Chamar no WhatsApp</a>
+      </nav>
+    </details>
+  </div>
 </header>
 
-<section id="inicio" style="background: #0B1A33; color: #FFFFFF">
-<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div style="flex: 999 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<span style="align-self: flex-start; border: 1px solid #3B82C4; color: #9FD3F5; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px">Multi | Informática e Papelaria</span>
-<h1 style="margin: 0; font-weight: 800; font-size: clamp(36px, 5vw, 60px); line-height: 1.08; letter-spacing: -0.02em">Pare de perder tempo procurando soluções em <span style="color: #38B6F5">lugares diferentes.</span></h1>
-<p style="margin: 0; font-size: 19px; color: #CBD5E1; max-width: 600px">Tecnologia, papelaria, impressões e documentos no mesmo lugar. Na Dinamus você resolve tudo de uma vez, com atendimento que fala a sua língua.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dinamus." style="text-decoration: none; background: #25D366; color: #0B1A33; padding: 16px 28px; border-radius: 12px; font-weight: 700; font-size: 17px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box">
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg>
-Chamar no WhatsApp</a>
-<a href="#servicos" style="text-decoration: none; background: transparent; color: #FFFFFF; border: 1px solid #64748B; padding: 16px 28px; border-radius: 12px; font-weight: 600; font-size: 17px; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box">Ver serviços</a>
-</div>
-</div>
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: center">
-<div style="width: 100%; max-width: 420px; aspect-ratio: 52 / 93; border-radius: 24px; overflow: hidden; background: #E8F4FC">
-<img src="diogo.jpg" alt="Diogo, da Dinamus Informática e Papelaria" style="width: 100%; height: 100%; object-fit: cover; display: block">
-</div>
-<a href="#avaliacoes" style="text-decoration: none; background: #FFFFFF; color: #0B1A33; border-radius: 16px; padding: 14px 20px; display: flex; align-items: center; gap: 12px; margin-top: -48px; box-shadow: 0 8px 24px rgba(0,0,0,0.25)">
-<span style="font-size: 28px; font-weight: 800">5,0</span>
-<span style="display: flex; flex-direction: column; line-height: 1.25">
-<span style="color: #B45309; font-size: 16px; letter-spacing: 2px" aria-hidden="true">★★★★★</span>
-<span style="font-size: 14px; font-weight: 600">156 avaliações no Google</span>
-</span>
-</a>
-</div>
-</div>
+<main>
+<!-- ================= HERO ================= -->
+<section id="inicio" class="hero">
+  <svg class="circ" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#3fa9e8" stroke-width="1.6"><path d="M560 80h200l40 40h220l30-30h200"/><path d="M640 230h140l35-35h200"/><path d="M700 620h160l30-30h340"/><path d="M0 520h180l40-40h160"/><path d="M1040 300v60l40 40h160"/></g><g fill="#7dcff5"><circle cx="560" cy="80" r="5"/><circle cx="640" cy="230" r="5"/><circle cx="1015" cy="195" r="5"/><circle cx="700" cy="620" r="5"/><circle cx="380" cy="480" r="5"/><circle cx="1040" cy="300" r="5"/></g></svg>
+  <div class="wrap">
+    <div class="rv">
+      <span class="pill"><i></i>Jacobina - BA · Seg a sáb</span>
+      <h1>Pare de perder tempo procurando soluções em <span class="grad">lugares diferentes.</span></h1>
+      <p class="lead">Tecnologia, papelaria, impressões, documentos e agora o <b style="color:#fff">Cartão de Visita Digital NFC</b>. Na Dinamus você resolve tudo de uma vez, com atendimento que fala a sua língua.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dinamus."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Chamar no WhatsApp</a>
+        <a class="btn btn-ghost" href="#cartao-nfc">Conhecer o Cartão NFC</a>
+      </div>
+      <div class="trust">
+        <div><b>5,0 ★</b>no Google</div>
+        <div><b>156</b>avaliações de clientes</div>
+        <div><b>+20</b>serviços num só lugar</div>
+      </div>
+    </div>
+    <div class="photo rv">
+      <div class="frame"><img src="diogo.jpg" alt="Diogo, da Dinamus Informática e Papelaria" width="520" height="930"></div>
+      <a class="float f1" href="#avaliacoes"><span class="big">5,0</span><span><span class="stars" aria-hidden="true">★★★★★</span><br>156 avaliações no Google</span></a>
+      <a class="float f2" href="#cartao-nfc"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg></span>Novo: Cartão NFC</a>
+    </div>
+  </div>
 </section>
 
-<section id="servicos" style="background: #F3F7FC">
-<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 700px">
-<span style="color: #1565C0; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em">Nossos serviços</span>
-<h2 style="margin: 0; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15">Tudo o que você não esperava, em um só lugar</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
+<div class="strip" aria-hidden="true"><div class="row">
+  <span>Suporte técnico</span><span>Cartão Digital NFC</span><span>Gov.br e INSS</span><span>CRLV</span><span>Certidões</span><span>Xerox e impressão</span><span>Películas</span><span>Reparo de carcaça</span><span>Encadernação</span><span>Plastificação</span><span>Papelaria</span><span>Lan-house</span>
+  <span>Suporte técnico</span><span>Cartão Digital NFC</span><span>Gov.br e INSS</span><span>CRLV</span><span>Certidões</span><span>Xerox e impressão</span><span>Películas</span><span>Reparo de carcaça</span><span>Encadernação</span><span>Plastificação</span><span>Papelaria</span><span>Lan-house</span>
+</div></div>
 
-<div style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; border: 1px solid #E2E8F0">
-<span style="width: 52px; height: 52px; border-radius: 14px; background: #1565C0; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
-</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Informática e celular</h3>
-<ul style="margin: 0; padding-left: 20px; color: #334155; display: flex; flex-direction: column; gap: 6px">
-<li>Suporte técnico especializado</li>
-<li><a href="suporte-remoto/">Suporte remoto, sem sair de casa</a></li>
-<li>Remoção de vírus em celular Android, sem formatar</li>
-<li>Reparos de carcaça</li>
-<li>Películas de hidrogel e Película Diamond</li>
-<li>Hardware e periféricos</li>
-</ul>
-</div>
-
-<div style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; border: 1px solid #E2E8F0">
-<span style="width: 52px; height: 52px; border-radius: 14px; background: #1565C0; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg>
-</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Documentos e serviços digitais</h3>
-<ul style="margin: 0; padding-left: 20px; color: #334155; display: flex; flex-direction: column; gap: 6px">
-<li>Serviços do INSS</li>
-<li>Emissão de certidões</li>
-<li>Emissão de CRLV</li>
-<li>Gov.br: recuperação de acesso e nível Prata ou Ouro</li>
-<li>2ª via de boletos</li>
-<li>Contratos</li>
-</ul>
-</div>
-
-<div style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; border: 1px solid #E2E8F0">
-<span style="width: 52px; height: 52px; border-radius: 14px; background: #1565C0; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M6 14h12v7H6z"></path></svg>
-</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Impressão e acabamento</h3>
-<ul style="margin: 0; padding-left: 20px; color: #334155; display: flex; flex-direction: column; gap: 6px">
-<li>Xerox</li>
-<li>Impressão</li>
-<li>Scanner e envio de documentos digitais</li>
-<li>Encadernação</li>
-<li>Plastificação</li>
-</ul>
-</div>
-
-<div style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; border: 1px solid #E2E8F0">
-<span style="width: 52px; height: 52px; border-radius: 14px; background: #1565C0; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
-</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Papelaria e lan-house</h3>
-<ul style="margin: 0; padding-left: 20px; color: #334155; display: flex; flex-direction: column; gap: 6px">
-<li>Papelaria para estudos</li>
-<li>Material de escritório</li>
-<li>Serviços de lan-house</li>
-</ul>
-</div>
-
-</div>
-</div>
+<!-- ================= SERVIÇOS ================= -->
+<section id="servicos" class="sec serv">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Nossos serviços</span>
+      <h2 class="h2">Tudo o que você não esperava, em um só lugar</h2>
+    </div>
+    <div class="cards">
+      <article class="card rv">
+        <span class="ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <h3>Informática e celular</h3>
+        <ul>
+          <li>Suporte técnico especializado</li>
+          <li><a href="suporte-remoto/">Suporte remoto, sem sair de casa</a></li>
+          <li>Remoção de vírus em celular Android</li>
+          <li>Reparos de carcaça</li>
+          <li>Películas de hidrogel e Película Diamond</li>
+          <li>Hardware e periféricos</li>
+        </ul>
+      </article>
+      <article class="card rv">
+        <span class="ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+        <h3>Documentos e serviços digitais</h3>
+        <ul>
+          <li>Serviços do INSS</li>
+          <li>Emissão de certidões</li>
+          <li>Emissão de CRLV</li>
+          <li>Gov.br: recuperação de acesso e nível Prata ou Ouro</li>
+          <li>2ª via de boletos</li>
+          <li>Contratos</li>
+        </ul>
+      </article>
+      <article class="card rv">
+        <span class="ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span>
+        <h3>Impressão e acabamento</h3>
+        <ul>
+          <li>Xerox</li>
+          <li>Impressão</li>
+          <li>Scanner e envio de documentos digitais</li>
+          <li>Encadernação</li>
+          <li>Plastificação</li>
+        </ul>
+      </article>
+      <article class="card rv">
+        <span class="ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+        <h3>Papelaria e lan-house</h3>
+        <ul>
+          <li>Papelaria para estudos</li>
+          <li>Material de escritório</li>
+          <li>Serviços de lan-house</li>
+        </ul>
+      </article>
+      <article class="card wide rv">
+        <span class="new">Novidade</span>
+        <span class="ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M14 10.5a2.5 2.5 0 0 1 0 3M16.5 9a5 5 0 0 1 0 6"/></svg></span>
+        <h3>Cartão de Visita Digital NFC</h3>
+        <ul>
+          <li>Mini site com seus contatos e redes</li>
+          <li>Cartão NFC: aproxime e pronto</li>
+          <li>QR Code para quem não tem NFC</li>
+        </ul>
+        <a class="btn btn-wa" href="#cartao-nfc" style="margin-top:auto;min-height:46px;align-self:flex-start">Ver como funciona</a>
+      </article>
+    </div>
+  </div>
 </section>
 
-<section id="destaques" style="background: #FFFFFF">
-<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 700px">
-<span style="color: #1565C0; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em">Destaques</span>
-<h2 style="margin: 0; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15">A burocracia trava a sua vida. A gente destrava.</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<!-- ================= CARTÃO NFC ================= -->
+<section id="cartao-nfc" class="sec nfc">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Novidade na Dinamus</span>
+      <h2 class="h2">Seu cartão de visita agora é <span class="grad">digital, moderno e com NFC</span></h2>
+      <p class="lead">Chega de cartão de papel que vai para o lixo. Seu cliente aproxima o celular do cartão e abre na hora um mini site com o seu WhatsApp, Instagram, Pix, endereço e tudo o que você oferece.</p>
+      <div class="feats">
+        <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg></span><div><b>Aproximou, abriu</b><span>Sem aplicativo: é só encostar o cartão no celular.</span></div></div>
+        <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><div><b>Salvar contato</b><span>Seu cliente salva seu número na agenda com um toque.</span></div></div>
+        <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg></span><div><b>QR Code incluso</b><span>Para celulares sem NFC e para divulgar no balcão.</span></div></div>
+        <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div><b>Sempre atualizado</b><span>Mudou o número ou o Instagram? A gente atualiza, sem trocar o cartão.</span></div></div>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Cart%C3%A3o%20de%20Visita%20Digital%20NFC."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Quero meu cartão digital</a>
+        <a class="btn btn-ghost" href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20do%20Cart%C3%A3o%20NFC%20para%20minha%20empresa%2Fequipe.">Orçamento para empresas</a>
+      </div>
+      <p class="note">Funciona na maioria dos celulares com NFC. Nos demais, o QR Code do cartão abre o mesmo mini site.</p>
+      <div class="who" aria-label="Ideal para"><span>Autônomos</span><span>Lojas e comércios</span><span>Salões e barbearias</span><span>Profissionais de saúde</span><span>Corretores e vendedores</span><span>Igrejas e eventos</span></div>
+    </div>
 
-<div style="background: #0B1A33; color: #FFFFFF; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<span style="align-self: flex-start; background: #FFC21A; color: #0B1A33; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px">Celular</span>
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">Celular lento ou com propagandas?</h3>
-<p style="margin: 0; color: #CBD5E1">Removemos vírus e adwares do seu Android sem formatar e sem perder seus arquivos e fotos.</p>
-</div>
+    <div class="stage rv" aria-label="Exemplo de cartão NFC e do mini site aberto no celular">
+      <span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span><span class="ring r3" aria-hidden="true"></span>
+      <div class="phone" aria-hidden="true">
+        <div class="screen"><div class="scroll"><div class="inner">
+          <div class="ms-top"><div class="ms-logo"><img src="logo-dinamus.png" alt=""></div><h4>Dinamus</h4><p>Multi · Informática e Papelaria</p><span class="ms-tag">Jacobina - BA</span></div>
+          <div class="ms-wrap">
+            <div class="ms-save"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Salvar contato</div>
+            <div class="ms-grid">
+              <div class="ms-btn"><svg viewBox="0 0 24 24"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M9 7.5c.3 0 .5.1.6.4l.8 1.9c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.6c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.4.3.7-.3 1-1.2 1.6-2.2 1.4A7.5 7.5 0 0 1 7.6 10c-.2-1 .4-2.1 1.4-2.5z"/></svg>WhatsApp</div>
+              <div class="ms-btn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#e1306c" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#e1306c" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#e1306c"/></svg>Instagram</div>
+              <div class="ms-btn"><svg viewBox="0 0 24 24"><path fill="none" stroke="#0A6FD1" stroke-width="2" d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Ligar</div>
+              <div class="ms-btn"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="#7C3AED" stroke-width="2"/><path d="m22 6-10 7L2 6" fill="none" stroke="#7C3AED" stroke-width="2"/></svg>E-mail</div>
+              <div class="ms-btn"><svg viewBox="0 0 24 24"><path fill="none" stroke="#e53935" stroke-width="2" d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="#e53935" stroke-width="2"/></svg>Como chegar</div>
+              <div class="ms-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#0A6FD1" stroke-width="2"/><path fill="none" stroke="#0A6FD1" stroke-width="2" d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>Site</div>
+            </div>
+            <div class="ms-box"><h5>Pague com PIX</h5><div class="ms-pix"><code>sua-chave-pix</code><span>Copiar</span></div></div>
+            <div class="ms-box"><h5>Serviços</h5><div class="ms-chips"><span>Informática</span><span>Gov.br</span><span>Impressão</span><span>Películas</span><span>Cartão NFC</span></div></div>
+            <div class="ms-box"><h5>Horário e endereço</h5><div style="font-size:11px;line-height:1.5">Seg a sex · 08h–12h e 13h30–17h50<br>Sáb · 08h–12h<br><span style="color:#5d6580">Rua JJ Seabra, 198 · Estação</span></div></div>
+            <div class="ms-box"><h5>Compartilhe este cartão</h5><div class="ms-qr"><svg viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/><path fill="#121626" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#121626" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 1h1v2H8zM10 0h2v1h-2zM9 4h2v2H9zM12 3h1v3h-1zM8 8h2v1H8zM11 8h3v2h-3zM15 8h2v1h-2zM18 9h3v1h-3zM8 10h1v3H8zM10 11h2v2h-2zM14 11h1v3h-1zM16 11h2v1h-2zM19 12h2v2h-2zM8 14h3v1H8zM12 15h2v2h-2zM16 14h2v3h-2zM9 16h2v3H9zM8 19h1v2H8zM12 18h3v1h-3zM16 18h1v3h-1zM18 18h3v1h-3zM19 20h2v1h-2zM0 8h2v1H0zM3 9h2v2H3zM0 11h1v2H0zM5 12h2v1H5z"/></svg><span>Aponte a câmera ou envie o link do seu cartão.</span></div></div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="nfc-card" aria-hidden="true">
+        <div class="lg"><img src="img/dinamus-icone.png" alt=""><img src="img/dinamus-marca.png" alt=""></div>
+        <svg class="wv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg>
+        <div class="nm"><b>Seu Nome</b><span>Sua empresa · aproxime o celular</span></div>
+      </div>
+    </div>
+  </div>
 
-<div style="background: #0B1A33; color: #FFFFFF; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<span style="align-self: flex-start; background: #FFC21A; color: #0B1A33; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px">Gov.br</span>
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">Perdeu o acesso ao Gov.br?</h3>
-<p style="margin: 0; color: #CBD5E1">Recuperamos o acesso, criamos sua senha, aumentamos o nível da conta para Prata ou Ouro e ativamos a verificação em duas etapas.</p>
-</div>
-
-<div style="background: #0B1A33; color: #FFFFFF; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<span style="align-self: flex-start; background: #FFC21A; color: #0B1A33; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px">Veículos</span>
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">Emissão de CRLV 2026</h3>
-<p style="margin: 0; color: #CBD5E1">Rápido, seguro e sem complicação. Você sai com o documento em mãos.</p>
-</div>
-
-</div>
-</div>
+  <div class="wrap solo">
+    <div class="steps3">
+      <div class="st rv"><span class="n">1</span><div><b>Você envia seus dados</b><span>Logo, cores, WhatsApp, Instagram, Pix, endereço e serviços.</span></div></div>
+      <div class="st rv"><span class="n">2</span><div><b>A gente cria seu mini site</b><span>Bonito, rápido, com a sua marca e um endereço só seu.</span></div></div>
+      <div class="st rv"><span class="n">3</span><div><b>Você recebe o cartão NFC</b><span>É só aproximar do celular do cliente e pronto.</span></div></div>
+    </div>
+  </div>
 </section>
 
-<section id="avaliacoes" style="background: #FFFFFF">
-<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
-<span style="color: #1565C0; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em">Avaliações no Google</span>
-<h2 style="margin: 0; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15">Nota 5,0 com 156 avaliações de clientes</h2>
-</div>
-<div style="display: flex; align-items: center; gap: 14px">
-<span style="font-size: 48px; font-weight: 800; line-height: 1">5,0</span>
-<span style="display: flex; flex-direction: column">
-<span style="color: #B45309; font-size: 22px; letter-spacing: 3px" aria-hidden="true">★★★★★</span>
-<span style="font-size: 14px; color: #475569">156 avaliações</span>
-</span>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
-<figure style="margin: 0; background: #F3F7FC; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span style="color: #B45309; font-size: 18px; letter-spacing: 2px" role="img" aria-label="5 estrelas">★★★★★</span>
-<blockquote style="margin: 0; font-size: 17px; color: #1E293B">“Pc tava bem sujo, voltou pra casa limpinho. Além do ótimo atendimento, tanto virtual quanto presencial.”</blockquote>
-<figcaption style="font-weight: 600; color: #0B1A33">Ariane B.</figcaption>
-</figure>
-<figure style="margin: 0; background: #F3F7FC; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span style="color: #B45309; font-size: 18px; letter-spacing: 2px" role="img" aria-label="5 estrelas">★★★★★</span>
-<blockquote style="margin: 0; font-size: 17px; color: #1E293B">“Levei meu notebook pra instalação de um ssd e foi muito rápido o trabalho!!”</blockquote>
-<figcaption style="font-weight: 600; color: #0B1A33">Cliente no Google</figcaption>
-</figure>
-<figure style="margin: 0; background: #F3F7FC; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span style="color: #B45309; font-size: 18px; letter-spacing: 2px" role="img" aria-label="5 estrelas">★★★★★</span>
-<blockquote style="margin: 0; font-size: 17px; color: #1E293B">“Ótimo trabalho, além da agilidade no atendimento. Experiência muito positiva.”</blockquote>
-<figcaption style="font-weight: 600; color: #0B1A33">Danielle S.</figcaption>
-</figure>
-<figure style="margin: 0; background: #F3F7FC; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span style="color: #B45309; font-size: 18px; letter-spacing: 2px" role="img" aria-label="5 estrelas">★★★★★</span>
-<blockquote style="margin: 0; font-size: 17px; color: #1E293B">“Profissional excelente, atendimento top e rápido nos serviços específicos.”</blockquote>
-<figcaption style="font-weight: 600; color: #0B1A33">Cliente no Google</figcaption>
-</figure>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Dinamus+Inform%C3%A1tica+e+Papelaria+Jacobina" style="text-decoration: none; background: #FFFFFF; color: #0B1A33; border: 1px solid #CBD5E1; padding: 14px 24px; border-radius: 12px; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box">Ver todas no Google</a>
-<a href="https://g.page/r/CelIWKxqzZHyEBE/review" style="text-decoration: none; background: #1565C0; color: #FFFFFF; padding: 14px 24px; border-radius: 12px; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box">Já é cliente? Deixe sua avaliação</a>
-</div>
-</div>
+<!-- ================= DESTAQUES ================= -->
+<section id="destaques" class="sec dest">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Destaques</span>
+      <h2 class="h2">A burocracia trava a sua vida. A gente destrava.</h2>
+    </div>
+    <div class="cards">
+      <article class="card dk rv">
+        <span class="badge">Celular</span>
+        <h3>Celular lento ou com propagandas?</h3>
+        <p>Fazemos a limpeza de vírus e propagandas do seu Android. Se for preciso formatar, avisamos antes e orientamos o backup das suas fotos e arquivos.</p>
+      </article>
+      <article class="card dk rv">
+        <span class="badge">Gov.br</span>
+        <h3>Perdeu o acesso ao Gov.br?</h3>
+        <p>Recuperamos o acesso, criamos sua senha, aumentamos o nível da conta para Prata ou Ouro e ativamos a verificação em duas etapas.</p>
+      </article>
+      <article class="card dk rv">
+        <span class="badge">Veículos</span>
+        <h3>Emissão de CRLV 2026</h3>
+        <p>Rápido, seguro e sem complicação. Você sai com o documento em mãos.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
-<section id="como-funciona" style="background: #F3F7FC">
-<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
-<h2 style="margin: 0; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; text-align: center">Como funciona</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding: 8px">
-<span style="width: 56px; height: 56px; border-radius: 999px; background: #1565C0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 24px">1</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Chame no WhatsApp</h3>
-<p style="margin: 0; color: #475569">Ou venha direto à loja. Conte qual serviço ou documento você precisa resolver.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding: 8px">
-<span style="width: 56px; height: 56px; border-radius: 999px; background: #1565C0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 24px">2</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">A gente orienta</h3>
-<p style="margin: 0; color: #475569">Explicamos o que é preciso, o valor e o prazo, sem complicação.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding: 8px">
-<span style="width: 56px; height: 56px; border-radius: 999px; background: #1565C0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 24px">3</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Problema resolvido</h3>
-<p style="margin: 0; color: #475569">Você ganha tempo no seu dia e resolve tudo em um só lugar.</p>
-</div>
-</div>
-</div>
+<!-- ================= AVALIAÇÕES ================= -->
+<section id="avaliacoes" class="sec rev">
+  <div class="wrap">
+    <div class="rhead rv">
+      <div class="head" style="margin:0">
+        <span class="eyebrow">Avaliações no Google</span>
+        <h2 class="h2">Nota 5,0 com 156 avaliações de clientes</h2>
+      </div>
+      <div class="score"><b>5,0</b><div><div class="s" aria-hidden="true">★★★★★</div><span style="font-size:14px;color:var(--mut)">156 avaliações</span></div></div>
+    </div>
+    <div class="quotes">
+      <figure class="q rv"><span class="s" role="img" aria-label="5 estrelas">★★★★★</span><blockquote>“Pc tava bem sujo, voltou pra casa limpinho. Além do ótimo atendimento, tanto virtual quanto presencial.”</blockquote><figcaption>Ariane B.</figcaption></figure>
+      <figure class="q rv"><span class="s" role="img" aria-label="5 estrelas">★★★★★</span><blockquote>“Levei meu notebook pra instalação de um ssd e foi muito rápido o trabalho!!”</blockquote><figcaption>Cliente no Google</figcaption></figure>
+      <figure class="q rv"><span class="s" role="img" aria-label="5 estrelas">★★★★★</span><blockquote>“Ótimo trabalho, além da agilidade no atendimento. Experiência muito positiva.”</blockquote><figcaption>Danielle S.</figcaption></figure>
+      <figure class="q rv"><span class="s" role="img" aria-label="5 estrelas">★★★★★</span><blockquote>“Profissional excelente, atendimento top e rápido nos serviços específicos.”</blockquote><figcaption>Cliente no Google</figcaption></figure>
+    </div>
+    <div class="revcta">
+      <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Dinamus+Inform%C3%A1tica+e+Papelaria+Jacobina">Ver todas no Google</a>
+      <a class="btn btn-blue" href="https://g.page/r/CelIWKxqzZHyEBE/review">Já é cliente? Deixe sua avaliação</a>
+    </div>
+  </div>
 </section>
 
-<section id="contato" style="background: #0B1A33; color: #FFFFFF">
-<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15">Qual documento ou serviço você precisa resolver hoje?</h2>
-<p style="margin: 0; font-size: 18px; color: #CBD5E1">Manda aí! Respondemos pelo WhatsApp.</p>
-<a href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dinamus." style="align-self: flex-start; text-decoration: none; background: #25D366; color: #0B1A33; padding: 18px 30px; border-radius: 12px; font-weight: 700; font-size: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg>
-Chamar no WhatsApp</a>
-</div>
-<div style="flex: 1 1 340px; min-width: 0; background: #13284A; border: 1px solid #1F3A66; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 14px; color: #94A3B8">WhatsApp</span>
-<a href="https://wa.me/5574999718952" style="font-size: 18px; font-weight: 600; color: #FFFFFF; text-decoration: none">(74) 99971-8952</a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 14px; color: #94A3B8">E-mail</span>
-<a href="mailto:informaticadinamus@gmail.com" style="font-size: 18px; font-weight: 600; color: #FFFFFF; text-decoration: none; overflow-wrap: anywhere">informaticadinamus@gmail.com</a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 14px; color: #94A3B8">Instagram</span>
-<a href="https://instagram.com/dinamusinformatica" style="font-size: 18px; font-weight: 600; color: #FFFFFF; text-decoration: none">@dinamusinformatica</a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 14px; color: #94A3B8">Endereço</span>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Dinamus+Inform%C3%A1tica+e+Papelaria+Jacobina" style="font-size: 18px; font-weight: 600; color: #FFFFFF; text-decoration: none">Rua JJ Seabra, 198, Bairro Estação, Jacobina - BA</a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 14px; color: #94A3B8">Horário de atendimento</span>
-<span style="font-size: 17px; font-weight: 600">Segunda a sexta: 08h às 12h e 13h30 às 17h50</span>
-<span style="font-size: 17px; font-weight: 600">Sábado: 08h às 12h</span>
-</div>
-</div>
-</div>
+<!-- ================= COMO FUNCIONA ================= -->
+<section id="como-funciona" class="sec how">
+  <div class="wrap">
+    <div class="head rv" style="margin-inline:auto;text-align:center;align-items:center">
+      <span class="eyebrow">Simples assim</span>
+      <h2 class="h2">Como funciona</h2>
+    </div>
+    <div class="grid3">
+      <div class="it rv"><span class="n">1</span><h3>Chame no WhatsApp</h3><p>Ou venha direto à loja. Conte qual serviço ou documento você precisa resolver.</p></div>
+      <div class="it rv"><span class="n">2</span><h3>A gente orienta</h3><p>Explicamos o que é preciso, o valor e o prazo, sem complicação.</p></div>
+      <div class="it rv"><span class="n">3</span><h3>Problema resolvido</h3><p>Você ganha tempo no seu dia e resolve tudo em um só lugar.</p></div>
+    </div>
+  </div>
 </section>
 
-<footer style="background: #07111F; color: #94A3B8">
-<div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px">
-<span>© Dinamus Multi | Informática e Papelaria · Jacobina - BA</span>
-<span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="https://instagram.com/dinamusinformatica" style="color: #9FD3F5; text-decoration: none">@dinamusinformatica</a><a href="/area/" style="color: #9FD3F5; text-decoration: none">🔒 Área restrita</a></span>
-</div>
+<!-- ================= CONTATO ================= -->
+<section id="contato" class="sec cta">
+  <div class="wrap">
+    <div class="rv" style="display:flex;flex-direction:column;gap:20px">
+      <h2 class="h2">Qual documento ou serviço você precisa resolver hoje?</h2>
+      <p class="lead" style="color:#CBD5E1">Manda aí! Respondemos pelo WhatsApp.</p>
+      <a class="btn btn-wa" style="align-self:flex-start" href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dinamus."><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Chamar no WhatsApp</a>
+    </div>
+    <div class="info rv">
+      <div><small>WhatsApp</small><a href="https://wa.me/5574999718952">(74) 99971-8952</a></div>
+      <div><small>E-mail</small><a href="mailto:informaticadinamus@gmail.com">informaticadinamus@gmail.com</a></div>
+      <div><small>Instagram</small><a href="https://instagram.com/dinamusinformatica">@dinamusinformatica</a></div>
+      <div><small>Endereço</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Dinamus+Inform%C3%A1tica+e+Papelaria+Jacobina">Rua JJ Seabra, 198, Bairro Estação, Jacobina - BA</a></div>
+      <div><small>Horário de atendimento</small><span>Segunda a sexta: 08h às 12h e 13h30 às 17h50</span><br><span>Sábado: 08h às 12h</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Dinamus Multi | Informática e Papelaria · Jacobina - BA</span>
+    <span style="display:flex;gap:20px;flex-wrap:wrap"><a href="https://instagram.com/dinamusinformatica">@dinamusinformatica</a><a href="#cartao-nfc">Cartão NFC</a><a href="/area/">🔒 Área restrita</a></span>
+  </div>
 </footer>
 
-</div>
+<a class="fab" href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dinamus." aria-label="Chamar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></a>
+
+<script>
+// aparece ao rolar + liga as animações do cartão NFC só quando estiver na tela
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+  // fecha o menu do celular ao tocar num link
+  document.querySelectorAll('.burger .menu a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').removeAttribute('open')})});
+})();
+</script>
 </body>
 </html>
