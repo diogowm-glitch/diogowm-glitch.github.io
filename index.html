@@ -199,12 +199,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .stagebox{display:flex;flex-direction:column;align-items:center;width:100%}
 .stage{width:520px;max-width:none;flex:none}
 @media(max-width:600px){.stage{transform:scale(.66);transform-origin:top center;margin-bottom:-205px}}
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:64px}
+.nfc .wrap.solo{display:block}
+.steps-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-top:80px}
+.steps-head .eyebrow{color:var(--sky)}
+.steps-head h3{font-size:clamp(26px,3vw,36px);font-weight:800}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
 @media(max-width:760px){.steps3{grid-template-columns:minmax(0,1fr)}}
-.st{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:20px;padding:22px;display:flex;gap:14px;align-items:flex-start}
-.st .n{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 18px Poppins,sans-serif;background:linear-gradient(135deg,#12A3E6,#7C3AED)}
-.st b{display:block;font:700 16px Poppins,sans-serif;margin-bottom:4px}
-.st span{font-size:14.5px;color:#B8C7DB}
+.st{text-align:center;padding:10px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.st .n{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:800 24px Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,#12A3E6,#7C3AED);box-shadow:0 12px 24px -12px #12A3E6}
+.st h4{margin:0;font:700 20px Poppins,sans-serif;letter-spacing:-.01em}
+.st p{color:#B8C7DB;max-width:320px}
 .who{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .who span{font-size:13.5px;padding:6px 12px;border-radius:99px;background:#ffffff10;border:1px solid #ffffff22;color:#DCEBFA}
 
@@ -442,10 +446,11 @@ footer a{color:var(--ice);text-decoration:none}
   </div>
 
   <div class="wrap solo">
+    <div class="steps-head rv"><span class="eyebrow">Em 3 passos</span><h3>Como funciona a plaquinha</h3></div>
     <div class="steps3">
-      <div class="st rv"><span class="n">1</span><div><b>Você envia seus dados</b><span>Logo, cores, WhatsApp, Instagram, Pix, endereço e serviços, e escolhe acrílico ou MDF.</span></div></div>
-      <div class="st rv"><span class="n">2</span><div><b>A gente cria seu mini site</b><span>Bonito, rápido, com a sua marca e um endereço só seu.</span></div></div>
-      <div class="st rv"><span class="n">3</span><div><b>Você recebe a plaquinha</b><span>Coloque no balcão: o cliente aproxima o celular ou aponta a câmera e pronto.</span></div></div>
+      <div class="st rv"><span class="n">1</span><h4>Você envia seus dados</h4><p>Logo, cores, WhatsApp, Instagram, Pix, endereço e serviços, e escolhe acrílico ou MDF.</p></div>
+      <div class="st rv"><span class="n">2</span><h4>A gente cria seu mini site</h4><p>Bonito, rápido, com a sua marca e um endereço só seu.</p></div>
+      <div class="st rv"><span class="n">3</span><h4>Você recebe a plaquinha</h4><p>Coloque no balcão: o cliente aproxima o celular ou aponta a câmera e pronto.</p></div>
     </div>
   </div>
 </section>
