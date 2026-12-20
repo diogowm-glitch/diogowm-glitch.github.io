@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dinamus Informática e Papelaria | Jacobina - BA</title>
-<meta name="description" content="Dinamus Multi Informática e Papelaria em Jacobina - BA: suporte técnico, celular, INSS, certidões, CRLV, Gov.br, xerox, impressão, papelaria e cartão de visita digital NFC. Chame no WhatsApp.">
+<meta name="description" content="Dinamus Multi Informática e Papelaria em Jacobina - BA: suporte técnico, celular, INSS, certidões, CRLV, Gov.br, xerox, impressão, papelaria e plaquinha digital NFC para balcão. Chame no WhatsApp.">
 <meta property="og:title" content="Dinamus Informática e Papelaria">
-<meta property="og:description" content="Tecnologia, documentos, papelaria e o novo Cartão Digital NFC, tudo em um só lugar em Jacobina - BA.">
+<meta property="og:description" content="Tecnologia, documentos, papelaria e a nova Plaquinha Digital NFC para o seu balcão, tudo em um só lugar em Jacobina - BA.">
 <meta property="og:image" content="logo-dinamus.png">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#071226">
@@ -137,7 +137,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .feat span{font-size:14px;color:#B8C7DB;line-height:1.45}
 .nfc .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .nfc .note{margin-top:14px;font-size:14px;color:#94A3B8}
-/* palco: cartão + celular */
+/* palco: plaquinha + celular */
 .stage{position:relative;min-height:600px;display:flex;align-items:center;justify-content:center}
 .phone{position:relative;z-index:2;width:290px;height:592px;border-radius:46px;background:#0b0f1c;padding:12px;box-shadow:0 50px 100px -30px #000,inset 0 0 0 2px #2a3352,0 0 0 1px #ffffff14}
 .phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:99px;background:#000;z-index:3}
@@ -164,22 +164,41 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .ms-chips{display:flex;flex-wrap:wrap;gap:5px}.ms-chips span{background:#f2f4f8;border-radius:99px;padding:3px 9px;font-size:10.5px}
 .ms-qr{display:flex;gap:10px;align-items:center;font-size:10.5px;color:#5d6580}
 .ms-qr svg{width:64px;height:64px;flex:none}
-/* cartão NFC físico */
-.nfc-card{position:absolute;z-index:3;left:-6px;bottom:40px;width:300px;aspect-ratio:1.586;border-radius:18px;padding:20px;color:#fff;background:linear-gradient(135deg,#0B1A33 0%,#0A2A5E 55%,#0A6FD1 100%);box-shadow:0 30px 60px -20px #000,inset 0 0 0 1px #ffffff26;transform:rotate(-12deg);overflow:hidden}
-.nfc-card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff2e 45%,transparent 60%);transform:translateX(-100%)}
-@media(prefers-reduced-motion:no-preference){.stage.on .nfc-card{animation:tap 7s 1s ease-in-out infinite}.nfc-card::before{animation:shine 4.5s 1.5s ease-in-out infinite}}
-@keyframes tap{0%,100%{transform:rotate(-12deg) translate(0,0)}35%,55%{transform:rotate(-6deg) translate(46px,-60px)}}
-@keyframes shine{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
-.nfc-card .lg{display:flex;align-items:center;gap:8px}.nfc-card .lg img{height:30px;width:auto;filter:brightness(0) invert(1)}.nfc-card .lg img+img{height:20px}
-.nfc-card .wv{position:absolute;right:18px;top:18px;width:34px;height:34px;color:#7DD3FC}
-.nfc-card .nm{position:absolute;left:20px;bottom:18px}
-.nfc-card .nm b{display:block;font:700 18px Poppins,sans-serif}
-.nfc-card .nm span{font-size:12px;color:#BFDBF7}
-.ring{position:absolute;z-index:1;left:50%;top:45%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:2px solid #38B6F5;opacity:0}
+/* plaquinha de balcão (acrílico ou MDF) */
+.stage{justify-content:flex-end;padding-right:10px}
+.plaque{position:absolute;z-index:3;left:0;bottom:36px;width:215px}
+.plaque .panel{position:relative;aspect-ratio:3/4.1;border-radius:18px;padding:16px 14px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:8px;transform:perspective(800px) rotateY(14deg);transform-origin:left center;overflow:hidden;transition:background .4s,color .4s}
+.plaque .panel::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff40 45%,transparent 60%);transform:translateX(-120%);pointer-events:none}
+.plaque .lg{display:flex;align-items:center;gap:6px}.plaque .lg img{height:28px;width:auto}.plaque .lg img+img{height:18px}
+.plaque .call{font:700 14px/1.2 Poppins,sans-serif;display:flex;align-items:center;gap:6px}
+.plaque .call svg{width:22px;height:22px;flex:none}
+.plaque .qrbox{background:#fff;border-radius:10px;padding:7px;width:96px;height:96px}
+.plaque .qrbox svg{width:100%;height:100%}
+.plaque small{font-size:11.5px;opacity:.85}
+.plaque .base{height:18px;margin:-6px 6px 0;border-radius:4px 4px 12px 12px;transform:perspective(800px) rotateY(14deg);transform-origin:left center}
+.plaque.acr .panel{background:linear-gradient(140deg,#ffffff40,#ffffff12 55%,#38B6F51f);border:1.5px solid #ffffffb0;backdrop-filter:blur(8px);color:#fff;box-shadow:inset 0 0 0 1px #ffffff40,0 30px 50px -20px #000}
+.plaque.acr .lg img{filter:brightness(0) invert(1)}
+.plaque.acr .call svg{color:#7DD3FC}
+.plaque.acr .base{background:linear-gradient(#e2e8f0,#94a3b8);box-shadow:0 14px 20px -8px #000}
+.plaque.mdf .panel{background:repeating-linear-gradient(97deg,#0000 0 9px,#5a32141a 9px 11px,#0000 11px 23px),linear-gradient(90deg,#c99560,#b37b44 45%,#d4a46d);border:0;color:#3b2310;box-shadow:inset 0 0 0 2px #00000014,0 30px 50px -20px #000}
+.plaque.mdf .lg img{filter:brightness(0);opacity:.78}
+.plaque.mdf .call svg{color:#3b2310}
+.plaque.mdf .base{background:linear-gradient(#a8743f,#6e4520);box-shadow:0 14px 20px -8px #000}
+@media(prefers-reduced-motion:no-preference){
+  .stage.on .phone{animation:tapph 7s 1.2s ease-in-out infinite}
+  .stage.on .plaque .panel::after{animation:shine 5s 1.5s ease-in-out infinite}
+}
+@keyframes tapph{0%,100%{transform:none}35%,55%{transform:translate(-70px,18px) rotate(-9deg)}}
+@keyframes shine{0%{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
+.ring{position:absolute;z-index:1;left:108px;top:58%;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;border:2px solid #38B6F5;opacity:0}
 @media(prefers-reduced-motion:no-preference){.stage.on .ring{animation:pulse 3.5s ease-out infinite}.stage.on .ring.r2{animation-delay:1.15s}.stage.on .ring.r3{animation-delay:2.3s}}
 @keyframes pulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.1);opacity:0}}
-@media(max-width:520px){.stage{min-height:560px;transform:scale(.9)}.nfc-card{width:240px;left:-14px;bottom:20px}}
-.nfc .wrap.solo{display:block}
+.mat{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff22;margin-bottom:14px}
+.mat button{font:600 14px Poppins,sans-serif;color:#CFE0F3;background:transparent;border:0;border-radius:10px;padding:8px 16px;min-height:40px;cursor:pointer}
+.mat button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.stagebox{display:flex;flex-direction:column;align-items:center;width:100%}
+.stage{width:520px;max-width:none;flex:none}
+@media(max-width:600px){.stage{transform:scale(.66);transform-origin:top center;margin-bottom:-205px}}
 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:64px}
 @media(max-width:760px){.steps3{grid-template-columns:minmax(0,1fr)}}
 .st{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:20px;padding:22px;display:flex;gap:14px;align-items:flex-start}
@@ -242,7 +261,7 @@ footer a{color:var(--ice);text-decoration:none}
     <a class="logo" href="#inicio"><img src="logo-dinamus.png" alt="Dinamus Multi Informática e Papelaria"></a>
     <nav class="menu menu-desk" aria-label="Menu principal">
       <a href="#servicos">Serviços</a>
-      <a class="nfc-link" href="#cartao-nfc">Cartão NFC</a>
+      <a class="nfc-link" href="#cartao-nfc">Plaquinha NFC</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="suporte-remoto/">Suporte remoto</a>
       <a href="#contato">Contato</a>
@@ -253,7 +272,7 @@ footer a{color:var(--ice);text-decoration:none}
       <summary aria-label="Abrir menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1A33" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
       <nav class="menu" aria-label="Menu principal (celular)">
         <a href="#servicos">Serviços</a>
-        <a class="nfc-link" href="#cartao-nfc">Cartão NFC</a>
+        <a class="nfc-link" href="#cartao-nfc">Plaquinha NFC</a>
         <a href="#avaliacoes">Avaliações</a>
         <a href="suporte-remoto/">Suporte remoto</a>
         <a href="#contato">Contato</a>
@@ -272,10 +291,10 @@ footer a{color:var(--ice);text-decoration:none}
     <div class="rv">
       <span class="pill"><i></i>Jacobina - BA · Seg a sáb</span>
       <h1>Pare de perder tempo procurando soluções em <span class="grad">lugares diferentes.</span></h1>
-      <p class="lead">Tecnologia, papelaria, impressões, documentos e agora o <b style="color:#fff">Cartão de Visita Digital NFC</b>. Na Dinamus você resolve tudo de uma vez, com atendimento que fala a sua língua.</p>
+      <p class="lead">Tecnologia, papelaria, impressões, documentos e agora a <b style="color:#fff">Plaquinha Digital NFC</b> para o balcão da sua loja. Na Dinamus você resolve tudo de uma vez, com atendimento que fala a sua língua.</p>
       <div class="ctas">
         <a class="btn btn-wa" href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dinamus."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Chamar no WhatsApp</a>
-        <a class="btn btn-ghost" href="#cartao-nfc">Conhecer o Cartão NFC</a>
+        <a class="btn btn-ghost" href="#cartao-nfc">Conhecer a Plaquinha NFC</a>
       </div>
       <div class="trust">
         <div><b>5,0 ★</b>no Google</div>
@@ -286,14 +305,14 @@ footer a{color:var(--ice);text-decoration:none}
     <div class="photo rv">
       <div class="frame"><img src="diogo.jpg" alt="Diogo, da Dinamus Informática e Papelaria" width="520" height="930"></div>
       <a class="float f1" href="#avaliacoes"><span class="big">5,0</span><span><span class="stars" aria-hidden="true">★★★★★</span><br>156 avaliações no Google</span></a>
-      <a class="float f2" href="#cartao-nfc"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg></span>Novo: Cartão NFC</a>
+      <a class="float f2" href="#cartao-nfc"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg></span>Novo: Plaquinha NFC</a>
     </div>
   </div>
 </section>
 
 <div class="strip" aria-hidden="true"><div class="row">
-  <span>Suporte técnico</span><span>Cartão Digital NFC</span><span>Gov.br e INSS</span><span>CRLV</span><span>Certidões</span><span>Xerox e impressão</span><span>Películas</span><span>Reparo de carcaça</span><span>Encadernação</span><span>Plastificação</span><span>Papelaria</span><span>Lan-house</span>
-  <span>Suporte técnico</span><span>Cartão Digital NFC</span><span>Gov.br e INSS</span><span>CRLV</span><span>Certidões</span><span>Xerox e impressão</span><span>Películas</span><span>Reparo de carcaça</span><span>Encadernação</span><span>Plastificação</span><span>Papelaria</span><span>Lan-house</span>
+  <span>Suporte técnico</span><span>Plaquinha Digital NFC</span><span>Gov.br e INSS</span><span>CRLV</span><span>Certidões</span><span>Xerox e impressão</span><span>Películas</span><span>Reparo de carcaça</span><span>Encadernação</span><span>Plastificação</span><span>Papelaria</span><span>Lan-house</span>
+  <span>Suporte técnico</span><span>Plaquinha Digital NFC</span><span>Gov.br e INSS</span><span>CRLV</span><span>Certidões</span><span>Xerox e impressão</span><span>Películas</span><span>Reparo de carcaça</span><span>Encadernação</span><span>Plastificação</span><span>Papelaria</span><span>Lan-house</span>
 </div></div>
 
 <!-- ================= SERVIÇOS ================= -->
@@ -351,11 +370,11 @@ footer a{color:var(--ice);text-decoration:none}
       <article class="card wide rv">
         <span class="new">Novidade</span>
         <span class="ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M14 10.5a2.5 2.5 0 0 1 0 3M16.5 9a5 5 0 0 1 0 6"/></svg></span>
-        <h3>Cartão de Visita Digital NFC</h3>
+        <h3>Plaquinha Digital NFC para balcão</h3>
         <ul>
-          <li>Mini site com seus contatos e redes</li>
-          <li>Cartão NFC: aproxime e pronto</li>
-          <li>QR Code para quem não tem NFC</li>
+          <li>Plaquinha em acrílico ou MDF com a sua marca</li>
+          <li>Aproxime o celular ou aponte a câmera (QR Code)</li>
+          <li>Abre um mini site com WhatsApp, Instagram, Pix e mais</li>
         </ul>
         <a class="btn btn-wa" href="#cartao-nfc" style="margin-top:auto;min-height:46px;align-self:flex-start">Ver como funciona</a>
       </article>
@@ -368,23 +387,25 @@ footer a{color:var(--ice);text-decoration:none}
   <div class="wrap">
     <div class="rv">
       <span class="eyebrow">Novidade na Dinamus</span>
-      <h2 class="h2">Seu cartão de visita agora é <span class="grad">digital, moderno e com NFC</span></h2>
-      <p class="lead">Chega de cartão de papel que vai para o lixo. Seu cliente aproxima o celular do cartão e abre na hora um mini site com o seu WhatsApp, Instagram, Pix, endereço e tudo o que você oferece.</p>
+      <h2 class="h2">Seu balcão agora tem uma <span class="grad">plaquinha digital com NFC</span></h2>
+      <p class="lead">Uma plaquinha em acrílico ou MDF com a sua marca, que fica no balcão. O cliente aproxima o celular ou aponta a câmera para o QR Code e abre na hora um mini site com o seu WhatsApp, Instagram, Pix, endereço e tudo o que você oferece.</p>
       <div class="feats">
-        <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg></span><div><b>Aproximou, abriu</b><span>Sem aplicativo: é só encostar o cartão no celular.</span></div></div>
+        <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg></span><div><b>Aproximou, abriu</b><span>Sem aplicativo: é só encostar o celular na plaquinha.</span></div></div>
         <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><div><b>Salvar contato</b><span>Seu cliente salva seu número na agenda com um toque.</span></div></div>
-        <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg></span><div><b>QR Code incluso</b><span>Para celulares sem NFC e para divulgar no balcão.</span></div></div>
-        <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div><b>Sempre atualizado</b><span>Mudou o número ou o Instagram? A gente atualiza, sem trocar o cartão.</span></div></div>
+        <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg></span><div><b>QR Code na plaquinha</b><span>Quem não tem NFC só aponta a câmera.</span></div></div>
+        <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div><b>Sempre atualizada</b><span>Mudou o número ou o Instagram? A gente atualiza o mini site, sem trocar a plaquinha.</span></div></div>
       </div>
       <div class="ctas">
-        <a class="btn btn-wa" href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Cart%C3%A3o%20de%20Visita%20Digital%20NFC."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Quero meu cartão digital</a>
-        <a class="btn btn-ghost" href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20do%20Cart%C3%A3o%20NFC%20para%20minha%20empresa%2Fequipe.">Orçamento para empresas</a>
+        <a class="btn btn-wa" href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Plaquinha%20Digital%20NFC%20para%20balc%C3%A3o."><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Quero minha plaquinha NFC</a>
+        <a class="btn btn-ghost" href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20plaquinhas%20NFC%20para%20minha%20empresa%2Fequipe.">Orçamento para empresas</a>
       </div>
-      <p class="note">Funciona na maioria dos celulares com NFC. Nos demais, o QR Code do cartão abre o mesmo mini site.</p>
-      <div class="who" aria-label="Ideal para"><span>Autônomos</span><span>Lojas e comércios</span><span>Salões e barbearias</span><span>Profissionais de saúde</span><span>Corretores e vendedores</span><span>Igrejas e eventos</span></div>
+      <p class="note">Funciona na maioria dos celulares com NFC. Nos demais, o QR Code da plaquinha abre o mesmo mini site.</p>
+      <div class="who" aria-label="Ideal para"><span>Autônomos</span><span>Lojas e comércios</span><span>Salões e barbearias</span><span>Profissionais de saúde</span><span>Corretores e vendedores</span><span>Restaurantes e lanchonetes</span><span>Igrejas e eventos</span></div>
     </div>
 
-    <div class="stage rv" aria-label="Exemplo de cartão NFC e do mini site aberto no celular">
+    <div class="stagebox rv">
+    <div class="mat" role="group" aria-label="Material da plaquinha"><button type="button" data-m="acr" aria-pressed="true">Acrílico</button><button type="button" data-m="mdf" aria-pressed="false">MDF</button></div>
+    <div class="stage rv" aria-label="Exemplo da plaquinha NFC no balcão e do mini site aberto no celular">
       <span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span><span class="ring r3" aria-hidden="true"></span>
       <div class="phone" aria-hidden="true">
         <div class="screen"><div class="scroll"><div class="inner">
@@ -400,25 +421,31 @@ footer a{color:var(--ice);text-decoration:none}
               <div class="ms-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#0A6FD1" stroke-width="2"/><path fill="none" stroke="#0A6FD1" stroke-width="2" d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>Site</div>
             </div>
             <div class="ms-box"><h5>Pague com PIX</h5><div class="ms-pix"><code>sua-chave-pix</code><span>Copiar</span></div></div>
-            <div class="ms-box"><h5>Serviços</h5><div class="ms-chips"><span>Informática</span><span>Gov.br</span><span>Impressão</span><span>Películas</span><span>Cartão NFC</span></div></div>
+            <div class="ms-box"><h5>Serviços</h5><div class="ms-chips"><span>Informática</span><span>Gov.br</span><span>Impressão</span><span>Películas</span><span>Plaquinha NFC</span></div></div>
             <div class="ms-box"><h5>Horário e endereço</h5><div style="font-size:11px;line-height:1.5">Seg a sex · 08h–12h e 13h30–17h50<br>Sáb · 08h–12h<br><span style="color:#5d6580">Rua JJ Seabra, 198 · Estação</span></div></div>
-            <div class="ms-box"><h5>Compartilhe este cartão</h5><div class="ms-qr"><svg viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/><path fill="#121626" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#121626" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 1h1v2H8zM10 0h2v1h-2zM9 4h2v2H9zM12 3h1v3h-1zM8 8h2v1H8zM11 8h3v2h-3zM15 8h2v1h-2zM18 9h3v1h-3zM8 10h1v3H8zM10 11h2v2h-2zM14 11h1v3h-1zM16 11h2v1h-2zM19 12h2v2h-2zM8 14h3v1H8zM12 15h2v2h-2zM16 14h2v3h-2zM9 16h2v3H9zM8 19h1v2H8zM12 18h3v1h-3zM16 18h1v3h-1zM18 18h3v1h-3zM19 20h2v1h-2zM0 8h2v1H0zM3 9h2v2H3zM0 11h1v2H0zM5 12h2v1H5z"/></svg><span>Aponte a câmera ou envie o link do seu cartão.</span></div></div>
+            <div class="ms-box"><h5>Compartilhe</h5><div class="ms-qr"><svg viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/><path fill="#121626" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#121626" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 1h1v2H8zM10 0h2v1h-2zM9 4h2v2H9zM12 3h1v3h-1zM8 8h2v1H8zM11 8h3v2h-3zM15 8h2v1h-2zM18 9h3v1h-3zM8 10h1v3H8zM10 11h2v2h-2zM14 11h1v3h-1zM16 11h2v1h-2zM19 12h2v2h-2zM8 14h3v1H8zM12 15h2v2h-2zM16 14h2v3h-2zM9 16h2v3H9zM8 19h1v2H8zM12 18h3v1h-3zM16 18h1v3h-1zM18 18h3v1h-3zM19 20h2v1h-2zM0 8h2v1H0zM3 9h2v2H3zM0 11h1v2H0zM5 12h2v1H5z"/></svg><span>Aponte a câmera ou envie o link para um amigo.</span></div></div>
           </div>
         </div></div></div>
       </div>
-      <div class="nfc-card" aria-hidden="true">
-        <div class="lg"><img src="img/dinamus-icone.png" alt=""><img src="img/dinamus-marca.png" alt=""></div>
-        <svg class="wv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg>
-        <div class="nm"><b>Seu Nome</b><span>Sua empresa · aproxime o celular</span></div>
+      <div class="plaque acr" id="plaque" aria-hidden="true">
+        <div class="panel">
+          <div class="lg"><img src="img/dinamus-icone.png" alt=""><img src="img/dinamus-marca.png" alt=""></div>
+          <div class="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg>Aproxime o celular</div>
+          <div class="qrbox"><svg viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/><path fill="#121626" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#121626" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 1h1v2H8zM10 0h2v1h-2zM9 4h2v2H9zM12 3h1v3h-1zM8 8h2v1H8zM11 8h3v2h-3zM15 8h2v1h-2zM18 9h3v1h-3zM8 10h1v3H8zM10 11h2v2h-2zM14 11h1v3h-1zM16 11h2v1h-2zM19 12h2v2h-2zM8 14h3v1H8zM12 15h2v2h-2zM16 14h2v3h-2zM9 16h2v3H9zM8 19h1v2H8zM12 18h3v1h-3zM16 18h1v3h-1zM18 18h3v1h-3zM19 20h2v1h-2zM0 8h2v1H0zM3 9h2v2H3zM0 11h1v2H0zM5 12h2v1H5z"/></svg></div>
+          <small>ou aponte a câmera</small>
+        </div>
+        <div class="base"></div>
       </div>
+    </div>
+    </div>
     </div>
   </div>
 
   <div class="wrap solo">
     <div class="steps3">
-      <div class="st rv"><span class="n">1</span><div><b>Você envia seus dados</b><span>Logo, cores, WhatsApp, Instagram, Pix, endereço e serviços.</span></div></div>
+      <div class="st rv"><span class="n">1</span><div><b>Você envia seus dados</b><span>Logo, cores, WhatsApp, Instagram, Pix, endereço e serviços, e escolhe acrílico ou MDF.</span></div></div>
       <div class="st rv"><span class="n">2</span><div><b>A gente cria seu mini site</b><span>Bonito, rápido, com a sua marca e um endereço só seu.</span></div></div>
-      <div class="st rv"><span class="n">3</span><div><b>Você recebe o cartão NFC</b><span>É só aproximar do celular do cliente e pronto.</span></div></div>
+      <div class="st rv"><span class="n">3</span><div><b>Você recebe a plaquinha</b><span>Coloque no balcão: o cliente aproxima o celular ou aponta a câmera e pronto.</span></div></div>
     </div>
   </div>
 </section>
@@ -510,19 +537,21 @@ footer a{color:var(--ice);text-decoration:none}
 <footer>
   <div class="wrap">
     <span>© Dinamus Multi | Informática e Papelaria · Jacobina - BA</span>
-    <span style="display:flex;gap:20px;flex-wrap:wrap"><a href="https://instagram.com/dinamusinformatica">@dinamusinformatica</a><a href="#cartao-nfc">Cartão NFC</a><a href="/area/">🔒 Área restrita</a></span>
+    <span style="display:flex;gap:20px;flex-wrap:wrap"><a href="https://instagram.com/dinamusinformatica">@dinamusinformatica</a><a href="#cartao-nfc">Plaquinha NFC</a><a href="/area/">🔒 Área restrita</a></span>
   </div>
 </footer>
 
 <a class="fab" href="https://wa.me/5574999718952?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dinamus." aria-label="Chamar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></a>
 
 <script>
-// aparece ao rolar + liga as animações do cartão NFC só quando estiver na tela
+// aparece ao rolar + liga as animações da plaquinha NFC só quando estiver na tela
 (function(){
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
   els.forEach(function(e){io.observe(e)});
+  // troca o material da plaquinha (acrílico / MDF)
+  document.querySelectorAll('.mat button').forEach(function(b){b.addEventListener('click',function(){var pl=document.getElementById('plaque');pl.className='plaque '+b.dataset.m;document.querySelectorAll('.mat button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})})});
   // fecha o menu do celular ao tocar num link
   document.querySelectorAll('.burger .menu a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').removeAttribute('open')})});
 })();
