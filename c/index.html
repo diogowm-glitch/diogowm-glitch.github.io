@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartão digital</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f2f4f8;color:#121626;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}
+@media(prefers-color-scheme:dark){body{background:#0d1120;color:#eef1fb}}
+.sp{width:42px;height:42px;border:4px solid #0b4fd833;border-top-color:#0b4fd8;border-radius:50%;margin:0 auto 14px;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sp{animation:none}}
+</style>
+</head>
+<body>
+<div id="m"><div class="sp"></div>Abrindo cartão...</div>
+<script src="/c/cartao.js"></script>
+<script>
+(function(){
+  var PROJ="dinamus-sistema",KEY="AIzaSyC_qyLd__2kd5s-f_U3DiSF9z_CzM29eOY";
+  var slug=decodeURIComponent((location.search.slice(1).split('&')[0]||location.hash.slice(1)||'')).toLowerCase().replace(/[^a-z0-9-]/g,'');
+  var m=document.getElementById('m');
+  function erro(t){m.innerHTML='';var p=document.createElement('p');p.textContent=t;m.appendChild(p);var a=document.createElement('a');a.href='https://dinamusinformatica.com.br/';a.textContent='Cartões digitais Dinamus';m.appendChild(a)}
+  if(!slug){erro('Endereço de cartão incompleto.');return}
+  fetch('https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/cartoes/'+encodeURIComponent(slug)+'?key='+KEY)
+    .then(function(r){if(r.status===404)throw 'n';if(!r.ok)throw 'e';return r.json()})
+    .then(function(doc){
+      var d=JSON.parse(doc.fields.dados.stringValue);
+      d.url=location.origin+'/c/?'+slug;
+      var html=DNCartao.build(d);
+      document.open();document.write(html);document.close();
+    })
+    .catch(function(e){erro(e==='n'?'Este cartão não foi encontrado.':'Não foi possível abrir o cartão agora. Tente de novo em instantes.')});
+})();
+</script>
+</body>
+</html>
