@@ -53,6 +53,9 @@ pre{white-space:pre-wrap;word-break:break-all;background:var(--panel);padding:8p
  </section>
  <section id="painel" hidden>
   <div class="kpis"><div><b id="kA">0</b>assinantes ativos</div><div><b id="kV">0</b>vencem em 7 dias</div><div><b id="kI">0</b>inativos</div><div><b id="kT">0</b>no total</div></div>
+  <div class="box"><h2>Resumo de vendas</h2>
+   <div class="kpis" style="margin-bottom:8px"><div><b id="vM">0</b>no Mensal</div><div><b id="vA">0</b>no Anual</div><div><b id="vC">0</b>cortesias e testes</div><div><b id="vR">R$ 0</b>receita estimada por mês</div><div><b id="vY">R$ 0</b>receita estimada por ano</div></div>
+   <p class="small muted" id="vNota"></p></div>
   <div class="box"><h2>Liberar ou renovar acesso</h2>
    <div class="row"><input type="email" id="ne" placeholder="e-mail do assinante"><select id="nd"><option value="35">Mensal (35 dias)</option><option value="370">Anual (370 dias)</option><option value="7">Teste (7 dias)</option><option value="3650">Cortesia (10 anos)</option></select><button class="pri" id="nb">Liberar</button></div>
    <p class="small muted">Use para cortesias, pastores, testes ou para corrigir algo. As vendas da Eduzz são liberadas sozinhas.</p></div>
@@ -88,6 +91,12 @@ async function carregar(){
  $('#kA').textContent=ALL.filter(ativo).length;
  $('#kV').textContent=ALL.filter(x=>ativo(x)&&x.validade.toMillis()<sem).length;
  $('#kI').textContent=ALL.filter(x=>!ativo(x)).length;$('#kT').textContent=ALL.length;
+ const pm=+(window.HYP_CFG.precoMensal||20),pa=+(window.HYP_CFG.precoAnual||200);
+ const at=ALL.filter(ativo),m=at.filter(x=>x.plano==='mensal').length,an=at.filter(x=>x.plano==='anual').length;
+ const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+ $('#vM').textContent=m;$('#vA').textContent=an;$('#vC').textContent=at.length-m-an;
+ $('#vR').textContent=brl(m*pm+an*pa/12);$('#vY').textContent=brl(m*pm*12+an*pa);
+ $('#vNota').textContent=`Conta só os assinantes ativos agora, com Mensal a ${brl(pm)} e Anual a ${brl(pa)} (o anual entra dividido por 12 na conta do mês). Cortesias e testes não entram. É o valor bruto, antes das taxas da Eduzz.`;
  desenhar();
  const lg=await fs.collection('eduzz_log').orderBy('quando','desc').limit(15).get().catch(()=>null);
  if(lg&&!lg.empty)$('#log').innerHTML=lg.docs.map(d=>{const x=d.data();return `<details style="margin-bottom:6px"><summary>${x.quando?esc(x.quando.toDate().toLocaleString('pt-BR')):''} · ${esc(x.email||'sem e-mail')} · <b>${esc(x.resultado)}</b></summary><pre>${esc(x.bruto)}</pre></details>`}).join('');
